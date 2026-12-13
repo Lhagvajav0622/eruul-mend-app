@@ -31,17 +31,17 @@ class TeadTag extends StatelessWidget {
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: onTap != null ? 44 : (large ? 32 : 28)),
+          child: SizedBox(
+            height: large ? 32 : 28,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: large ? 14 : 10, vertical: 6),
+              padding: EdgeInsets.symmetric(horizontal: large ? 12 : 10),
               child: Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if ((selected && !expand) || icon != null) ...[
                     Icon(icon ?? TeadIcons.check, size: 16, color: fg),
-                    const SizedBox(width: 4),
+                    SizedBox(width: large ? 6 : 4),
                   ],
                   Flexible(
                     child: Text(label, style: (large ? TeadText.labelMedium : TeadText.labelSmall).copyWith(color: fg), overflow: TextOverflow.ellipsis),
@@ -74,13 +74,13 @@ class TeadBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final (bg, fg) = switch (color) {
-      BadgeColor.gray => (c.bgSubtle, c.textSecondary),
-      BadgeColor.brand => (c.bgBrandSubtle, c.textBrand),
-      BadgeColor.success => (c.bgSuccessSubtle, c.textSuccess),
-      BadgeColor.warning => (c.bgWarningSubtle, c.textWarning),
-      BadgeColor.error => (c.bgErrorSubtle, c.textError),
-      BadgeColor.info => (c.bgInfoSubtle, c.textInfo),
+    final (bg, fg, border) = switch (color) {
+      BadgeColor.gray => (c.bgSubtle, c.textSecondary, c.borderDefault),
+      BadgeColor.brand => (c.bgBrandSubtle, c.textBrand, c.borderBrandSubtle),
+      BadgeColor.success => (c.bgSuccessSubtle, c.textSuccess, c.borderSuccessSubtle),
+      BadgeColor.warning => (c.bgWarningSubtle, c.textWarning, c.borderWarningSubtle),
+      BadgeColor.error => (c.bgErrorSubtle, c.textError, c.borderErrorSubtle),
+      BadgeColor.info => (c.bgInfoSubtle, c.textInfo, c.borderInfoSubtle),
     };
     final style = (large ? TeadText.labelMedium : TeadText.labelSmall).copyWith(color: fg);
     final body = Padding(
@@ -96,7 +96,7 @@ class TeadBadge extends StatelessWidget {
     );
     return Material(
       color: bg,
-      shape: const StadiumBorder(),
+      shape: StadiumBorder(side: BorderSide(color: border)),
       child: onTap == null
           ? body
           : InkWell(
@@ -129,11 +129,11 @@ class DateChip extends StatelessWidget {
       child: Material(
         color: disabled ? c.bgDisabled : (selected ? c.bgBrand : c.bgSurface),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(TeadSize.radiusMd),
-          side: BorderSide(color: selected ? c.borderBrand : c.borderDefault),
+          borderRadius: BorderRadius.circular(TeadSize.radiusLg),
+          side: BorderSide(color: disabled ? c.borderDisabled : (selected ? c.bgBrand : c.borderDefault)),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(TeadSize.radiusMd),
+          borderRadius: BorderRadius.circular(TeadSize.radiusLg),
           onTap: disabled ? null : onTap,
           child: SizedBox(
             width: 56,
@@ -141,7 +141,7 @@ class DateChip extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(weekday, style: TeadText.caption.copyWith(color: selected ? c.textOnBrand : c.textSecondary)),
+                Text(weekday, style: TeadText.caption.copyWith(color: disabled ? c.textDisabled : (selected ? c.textOnBrand : c.textTertiary))),
                 const SizedBox(height: 2),
                 Text(day, style: TeadText.labelLarge.copyWith(color: fg)),
               ],
@@ -172,20 +172,19 @@ class TimeSlot extends StatelessWidget {
       child: Material(
         color: disabled ? c.bgDisabled : (selected ? c.bgBrand : c.bgSurface),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(TeadSize.radiusSm),
-          side: BorderSide(color: selected ? c.borderBrand : c.borderDefault),
+          borderRadius: BorderRadius.circular(TeadSize.radiusMd),
+          side: BorderSide(color: disabled ? c.borderDisabled : (selected ? c.bgBrand : c.borderStrong)),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(TeadSize.radiusSm),
+          borderRadius: BorderRadius.circular(TeadSize.radiusMd),
           onTap: disabled ? null : onTap,
           child: SizedBox(
-            height: 44,
+            height: 40,
             child: Center(
               child: Text(
                 time,
                 style: TeadText.labelMedium.copyWith(
                   color: disabled ? c.textDisabled : (selected ? c.textOnBrand : c.textPrimary),
-                  decoration: disabled ? TextDecoration.lineThrough : null,
                 ),
               ),
             ),
@@ -219,9 +218,12 @@ class TeadSwitch extends StatelessWidget {
           width: 20,
           height: 20,
           decoration: BoxDecoration(
-            color: c.bgSurface,
+            color: c.iconOnBrand,
             shape: BoxShape.circle,
-            boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 2, offset: Offset(0, 1))],
+            boxShadow: const [
+              BoxShadow(color: Color(0x1A000000), blurRadius: 3, offset: Offset(0, 1)),
+              BoxShadow(color: Color(0x1A000000), blurRadius: 2, spreadRadius: -1, offset: Offset(0, 1)),
+            ],
           ),
         ),
       ),
@@ -340,7 +342,7 @@ class TeadStepper extends StatelessWidget {
               decoration: BoxDecoration(
                 color: done ? c.bgBrand : (active ? c.bgBrandSubtle : c.bgSurface),
                 shape: BoxShape.circle,
-                border: Border.all(color: done || active ? c.borderBrand : c.borderDefault, width: active ? 2 : 1),
+                border: done ? null : Border.all(color: active ? c.borderBrand : c.borderDefault, width: active ? 2 : 1),
               ),
               child: done
                   ? Icon(TeadIcons.check, size: 16, color: c.iconOnBrand)
@@ -350,7 +352,7 @@ class TeadStepper extends StatelessWidget {
             Text(
               steps[i],
               textAlign: TextAlign.center,
-              style: TeadText.caption.copyWith(color: done || active ? c.textPrimary : c.textTertiary),
+              style: TeadText.caption.copyWith(color: active ? c.textPrimary : (done ? c.textSecondary : c.textTertiary)),
             ),
           ],
         ),
@@ -392,11 +394,11 @@ class OptionCard extends StatelessWidget {
       child: Material(
         color: selected ? c.bgSelected : c.bgSurface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(TeadSize.radiusLg),
+          borderRadius: BorderRadius.circular(TeadSize.radiusXl),
           side: BorderSide(color: selected ? c.borderSelected : c.borderDefault, width: selected ? 2 : 1),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(TeadSize.radiusLg),
+          borderRadius: BorderRadius.circular(TeadSize.radiusXl),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -422,9 +424,14 @@ class OptionCard extends StatelessWidget {
                     color: selected ? c.bgBrand : c.bgSurface,
                     shape: multi ? BoxShape.rectangle : BoxShape.circle,
                     borderRadius: multi ? BorderRadius.circular(4) : null,
-                    border: Border.all(color: selected ? c.borderBrand : c.borderStrong),
+                    border: selected ? null : Border.all(color: c.borderStrong),
                   ),
-                  child: selected ? Icon(TeadIcons.check, size: 14, color: c.iconOnBrand) : null,
+                  alignment: Alignment.center,
+                  child: !selected
+                      ? null
+                      : multi
+                          ? Icon(TeadIcons.check, size: 14, color: c.iconOnBrand)
+                          : Container(width: 8, height: 8, decoration: BoxDecoration(color: c.iconOnBrand, shape: BoxShape.circle)),
                 ),
               ],
             ),
@@ -465,7 +472,7 @@ class PainScale extends StatelessWidget {
                   child: Material(
                     color: value == i ? c.bgBrand : c.bgSurface,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(TeadSize.radiusSm / 2),
+                      borderRadius: BorderRadius.circular(TeadSize.radiusSm),
                       side: BorderSide(color: value == i ? c.borderBrand : c.borderDefault),
                     ),
                     child: InkWell(
@@ -511,7 +518,7 @@ class TeadSegment extends StatelessWidget {
     final c = context.colors;
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: c.bgMuted, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+      decoration: BoxDecoration(color: c.bgMuted, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
       child: Row(
         children: [
           for (var i = 0; i < labels.length; i++)
@@ -521,12 +528,14 @@ class TeadSegment extends StatelessWidget {
                 selected: i == index,
                 child: Material(
                   color: i == index ? c.bgSurface : Colors.transparent,
+                  elevation: i == index ? 1 : 0,
+                  shadowColor: const Color(0x33000000),
                   borderRadius: BorderRadius.circular(9),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(9),
                     onTap: () => onChanged(i),
                     child: SizedBox(
-                      height: 44,
+                      height: 40,
                       child: Center(
                         child: Text(labels[i], style: TeadText.labelMedium.copyWith(color: i == index ? c.textPrimary : c.textSecondary)),
                       ),

@@ -289,6 +289,58 @@
     "chart/grid": {
       "light": "#e5e7eb",
       "dark": "#1f2937"
+    },
+    "bg/surface-hover": {
+      "light": "#f9fafb",
+      "dark": "#1f2937"
+    },
+    "bg/error-hover": {
+      "light": "#b91c1c",
+      "dark": "#b91c1c"
+    },
+    "border/disabled": {
+      "light": "#e5e7eb",
+      "dark": "#1f2937"
+    },
+    "border/brand-subtle": {
+      "light": "#bee4f0",
+      "dark": "#024959"
+    },
+    "border/success-subtle": {
+      "light": "#bbf7d0",
+      "dark": "#166534"
+    },
+    "border/warning-subtle": {
+      "light": "#fde68a",
+      "dark": "#92400e"
+    },
+    "border/error-subtle": {
+      "light": "#fecaca",
+      "dark": "#991b1b"
+    },
+    "border/info-subtle": {
+      "light": "#bfdbfe",
+      "dark": "#1e40af"
+    },
+    "icon/tertiary": {
+      "light": "#9ca3af",
+      "dark": "#6b7280"
+    },
+    "urgency/emergency/bar": {
+      "light": "#dc2626",
+      "dark": "#ef4444"
+    },
+    "urgency/today/bar": {
+      "light": "#b45309",
+      "dark": "#fbbf24"
+    },
+    "urgency/soon/bar": {
+      "light": "#1d4ed8",
+      "dark": "#60a5fa"
+    },
+    "urgency/self-care/bar": {
+      "light": "#15803d",
+      "dark": "#4ade80"
     }
   },
   "dimension": {

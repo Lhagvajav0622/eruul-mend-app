@@ -25,7 +25,7 @@ class FloatingTabBar extends StatelessWidget {
 
     return SafeArea(
       top: false,
-      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+      minimum: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       child: Row(
         children: [
           Expanded(
@@ -39,10 +39,12 @@ class FloatingTabBar extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  for (var i = 0; i < tabs.length; i++)
+                  for (var i = 0; i < tabs.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 4),
                     Expanded(
                       child: _Tab(icon: tabs[i].$1, label: tabs[i].$2, selected: index == i, onTap: () => onTap(i), position: '${i + 1}/4'),
                     ),
+                  ],
                 ],
               ),
             ),
@@ -102,6 +104,7 @@ class _Tab extends StatelessWidget {
         borderRadius: BorderRadius.circular(TeadSize.radiusFull),
         child: Container(
           constraints: const BoxConstraints(minHeight: 56),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           decoration: BoxDecoration(
             color: selected ? c.bgBrandSubtle : Colors.transparent,
             borderRadius: BorderRadius.circular(TeadSize.radiusFull),
@@ -110,7 +113,8 @@ class _Tab extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(icon, color: color),
+              Icon(icon, color: color, size: 24),
+              const SizedBox(height: 2),
               Text(label, style: TeadText.labelXSmall.copyWith(color: selected ? c.textBrand : c.textSecondary), maxLines: 1, overflow: TextOverflow.ellipsis),
             ],
           ),

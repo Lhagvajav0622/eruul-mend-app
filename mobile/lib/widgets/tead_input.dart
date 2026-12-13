@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
+import 'tead_inputs.dart';
 
-/// Tead Input (Figma: Inputs -> Input). Label + талбар + support text (икон, fill width).
+/// Tead Input (Figma: Inputs -> Input · md). Label + 44px талбар + support text.
 class TeadInput extends StatelessWidget {
   const TeadInput({
     super.key,
@@ -43,40 +44,35 @@ class TeadInput extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(label, style: TeadText.labelMedium.copyWith(color: c.textPrimary)),
+        Text(label, style: TeadText.labelMedium.copyWith(color: c.textSecondary)),
         const SizedBox(height: 6),
-        TextField(
-          controller: controller,
-          keyboardType: keyboardType,
-          onChanged: onChanged,
-          autofocus: autofocus,
-          maxLength: maxLength,
-          style: TeadText.bodyLarge.copyWith(color: c.textPrimary),
-          decoration: InputDecoration(
-            hintText: hint,
-            hintStyle: TeadText.bodyLarge.copyWith(color: c.textPlaceholder),
-            prefixText: prefixText,
-            counterText: '',
-            filled: true,
-            fillColor: c.bgSurface,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-            enabledBorder: border(hasError ? c.borderError : c.borderDefault),
-            focusedBorder: border(hasError ? c.borderError : c.borderFocus, 2),
+        DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(TeadSize.radiusInput),
+            boxShadow: const [BoxShadow(color: Color(0x0D000000), blurRadius: 2, offset: Offset(0, 1))],
+          ),
+          child: TextField(
+            controller: controller,
+            keyboardType: keyboardType,
+            onChanged: onChanged,
+            autofocus: autofocus,
+            maxLength: maxLength,
+            style: TeadText.bodyMedium.copyWith(color: c.textPrimary),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: TeadText.bodyMedium.copyWith(color: c.textPlaceholder),
+              prefixText: prefixText,
+              counterText: '',
+              isDense: true,
+              filled: true,
+              fillColor: c.bgSurface,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              enabledBorder: border(hasError ? c.borderError : c.borderStrong),
+              focusedBorder: border(hasError ? c.borderError : c.borderBrand, 2),
+            ),
           ),
         ),
-        if (helper != null || hasError) ...[
-          const SizedBox(height: 6),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(hasError ? Icons.error_outline : Icons.info_outline, size: 16, color: hasError ? c.iconError : c.iconSecondary),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(error ?? helper!, style: TeadText.caption.copyWith(color: hasError ? c.textError : c.textSecondary)),
-              ),
-            ],
-          ),
-        ],
+        if (helper != null || hasError) ...[const SizedBox(height: 6), SupportText(error ?? helper!, error: hasError)],
       ],
     );
   }

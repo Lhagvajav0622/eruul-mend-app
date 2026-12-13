@@ -51,6 +51,28 @@ ThemeData buildTheme(Brightness brightness, {bool highContrast = false}) {
       labelMedium: TeadText.labelMedium,
       labelSmall: TeadText.labelSmall,
     ).apply(bodyColor: c.textPrimary, displayColor: c.textPrimary),
+    // Figma Button icon · Tertiary · md (40x40, 8 радиус, 20 икон)
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+        fixedSize: const Size(40, 40),
+        minimumSize: const Size(40, 40),
+        padding: EdgeInsets.zero,
+        iconSize: 20,
+        foregroundColor: c.textSecondary,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
+      ),
+    ),
+    // Figma Button · Link
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        foregroundColor: c.textBrand,
+        textStyle: TeadText.buttonSmall,
+        minimumSize: const Size(40, 36),
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
+      ),
+    ),
+    dividerTheme: DividerThemeData(color: c.borderDefault, thickness: 1, space: 1),
     // Харааны бэрхшээлтэй хэрэглэгчид: focus-ийг тод харуулна
     focusColor: c.borderFocus.withValues(alpha: 0.25),
     materialTapTargetSize: MaterialTapTargetSize.padded,

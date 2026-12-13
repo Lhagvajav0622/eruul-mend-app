@@ -21,6 +21,7 @@ class SectionHeader extends StatelessWidget {
           if (action != null)
             TextButton(
               onPressed: onAction,
+              style: TextButton.styleFrom(minimumSize: const Size(32, 26), padding: const EdgeInsets.symmetric(horizontal: 4), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               child: Text(action!, style: TeadText.labelMedium.copyWith(color: c.textBrand)),
             ),
         ],
