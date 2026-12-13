@@ -607,5 +607,14 @@
   "listening": "Listening…",
   "tap_the_mic_and_describe_your_symptoms": "Tap the mic and describe your symptoms",
   "copied": "Copied",
-  "type_instead": "Type instead"
+  "type_instead": "Type instead",
+  "morning_slots": "Morning",
+  "second_letter": "2nd letter",
+  "no_upcoming_bookings": "No upcoming bookings",
+  "no_past_bookings": "No past bookings",
+  "cancelled": "Cancelled",
+  "pending": "Pending",
+  "completed": "Completed",
+  "child": "Child",
+  "mother": "Mother"
 }

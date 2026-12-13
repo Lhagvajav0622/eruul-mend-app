@@ -607,5 +607,14 @@
   "listening": "Сонсож байна…",
   "tap_the_mic_and_describe_your_symptoms": "Микрофон дээр дарж шинж тэмдгээ хэлнэ үү",
   "copied": "Хуулсан",
-  "type_instead": "Бичиж оруулах"
+  "type_instead": "Бичиж оруулах",
+  "morning_slots": "Үдээс өмнө",
+  "second_letter": "2-р үсэг",
+  "no_upcoming_bookings": "Удахгүй болох захиалга алга",
+  "no_past_bookings": "Өмнөх захиалга алга",
+  "cancelled": "Цуцлагдсан",
+  "pending": "Хүлээгдэж буй",
+  "completed": "Дууссан",
+  "child": "Хүүхэд",
+  "mother": "Ээж"
 }

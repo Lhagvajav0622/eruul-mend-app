@@ -401,3 +401,138 @@ class ChatInput extends StatelessWidget {
     );
   }
 }
+
+/// Хайлтын талбар (Figma: Input + search icon) — 1.1, 3.1, 3.2, 6.6
+class TeadSearchField extends StatelessWidget {
+  const TeadSearchField({super.key, required this.hint, this.controller, this.onChanged, this.onSubmitted, this.autofocus = false});
+
+  final String hint;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
+  final bool autofocus;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    OutlineInputBorder border(Color color, [double w = 1]) =>
+        OutlineInputBorder(borderRadius: BorderRadius.circular(TeadSize.radiusInput), borderSide: BorderSide(color: color, width: w));
+    return TextField(
+      controller: controller,
+      onChanged: onChanged,
+      onSubmitted: onSubmitted,
+      autofocus: autofocus,
+      textInputAction: TextInputAction.search,
+      style: TeadText.bodyMedium.copyWith(color: c.textPrimary),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TeadText.bodyMedium.copyWith(color: c.textPlaceholder),
+        prefixIcon: Icon(TeadIcons.search, color: c.iconSecondary, size: 20),
+        filled: true,
+        fillColor: c.bgSurface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        enabledBorder: border(c.borderStrong),
+        focusedBorder: border(c.borderFocus, 2),
+      ),
+    );
+  }
+}
+
+/// Регистрийн 2 үсэг сонгох sheet (Figma: 3.8b). Хоёр үсгийг дарааллаар сонгуулна.
+/// ```dart
+/// final letters = await pickRegisterLetters(context, title: ..., labels: [..1-р үсэг, ..2-р үсэг], doneLabel: ...);
+/// ```
+Future<List<String>?> pickRegisterLetters(
+  BuildContext context, {
+  required String title,
+  required List<String> labels,
+  required String hint,
+  required String doneLabel,
+  List<String> current = const ['', ''],
+}) {
+  const alphabet = 'АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ';
+  final picked = [...current];
+  var index = 0;
+  return showModalBottomSheet<List<String>>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    backgroundColor: context.colors.bgSurface,
+    builder: (context) => StatefulBuilder(
+      builder: (context, setState) {
+        final c = context.colors;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  for (var i = 0; i < 2; i++) ...[
+                    if (i > 0) const SizedBox(width: 8),
+                    GestureDetector(
+                      onTap: () => setState(() => index = i),
+                      child: Container(
+                        width: 64,
+                        height: 48,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(TeadSize.radiusInput),
+                          border: Border.all(color: i == index ? c.borderFocus : c.borderDefault, width: i == index ? 2 : 1),
+                        ),
+                        child: Text(picked[i].isEmpty ? '–' : picked[i], style: TeadText.bodyLargeSemibold.copyWith(color: c.textPrimary)),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(labels[index], style: TeadText.labelMedium.copyWith(color: c.textSecondary)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  for (final l in alphabet.split(''))
+                    SizedBox(
+                      width: 44,
+                      height: 44,
+                      child: OutlinedButton(
+                        onPressed: () => setState(() {
+                          picked[index] = l;
+                          if (index == 0) index = 1;
+                        }),
+                        style: OutlinedButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          backgroundColor: picked[index] == l ? c.bgBrandSubtle : null,
+                          side: BorderSide(color: picked[index] == l ? c.borderBrand : c.borderDefault),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                        ),
+                        child: Text(l, style: TeadText.labelLarge.copyWith(color: c.textPrimary)),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(hint, style: TeadText.caption.copyWith(color: c.textSecondary)),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: picked.every((s) => s.isNotEmpty) ? () => Navigator.pop(context, picked) : null,
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.bgBrand,
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
+                ),
+                child: Text(doneLabel, style: TeadText.buttonMedium.copyWith(color: c.textOnBrand)),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+}

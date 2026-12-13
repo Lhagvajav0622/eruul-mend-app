@@ -753,3 +753,37 @@ class InfoRow extends StatelessWidget {
     );
   }
 }
+
+/// Хураангуй карт: «Огноо — Пү, 11/12 · 14:00» мөрүүд, хооронд нь зураас (3.4, 3.11, 3.13, 4.3d г.м.)
+class SummaryCard extends StatelessWidget {
+  const SummaryCard({super.key, required this.rows, this.dashed = false});
+
+  /// (шошго, утга, утгын өнгө)
+  final List<(String, String, Color?)> rows;
+  final bool dashed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return TeadCard(
+      child: Column(
+        children: [
+          for (var i = 0; i < rows.length; i++) ...[
+            if (i > 0) Divider(height: 20, color: c.borderSubtle),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: Text(rows[i].$1, style: TeadText.bodyMedium.copyWith(color: c.textSecondary))),
+                const SizedBox(width: 12),
+                Flexible(
+                  flex: 2,
+                  child: Text(rows[i].$2, textAlign: TextAlign.right, style: TeadText.bodyMediumSemibold.copyWith(color: rows[i].$3 ?? c.textPrimary)),
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}

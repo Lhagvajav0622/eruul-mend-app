@@ -497,3 +497,46 @@ class PainScale extends StatelessWidget {
     );
   }
 }
+
+/// Segment control (Figma: Segment) — «Шинэ цаг | Миний захиалгууд»
+class TeadSegment extends StatelessWidget {
+  const TeadSegment({super.key, required this.labels, required this.index, required this.onChanged});
+
+  final List<String> labels;
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: c.bgMuted, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+      child: Row(
+        children: [
+          for (var i = 0; i < labels.length; i++)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: i == index,
+                child: Material(
+                  color: i == index ? c.bgSurface : Colors.transparent,
+                  borderRadius: BorderRadius.circular(9),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(9),
+                    onTap: () => onChanged(i),
+                    child: SizedBox(
+                      height: 44,
+                      child: Center(
+                        child: Text(labels[i], style: TeadText.labelMedium.copyWith(color: i == index ? c.textPrimary : c.textSecondary)),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}

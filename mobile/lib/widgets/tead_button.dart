@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-enum TeadButtonType { primary, secondary, tertiary, destructive }
+/// destructive — улаан дэвсгэртэй, danger — улаан текст (Tertiary + Destructive)
+enum TeadButtonType { primary, secondary, tertiary, destructive, danger }
 
 /// Tead Button (Figma: Buttons → Button). Өндөр 48 (xl) — touch target ≥ 44.
 class TeadButton extends StatelessWidget {
@@ -31,6 +32,7 @@ class TeadButton extends StatelessWidget {
       TeadButtonType.secondary => (c.bgSurface, c.textPrimary, c.borderDefault),
       TeadButtonType.tertiary => (Colors.transparent, c.textBrand, Colors.transparent),
       TeadButtonType.destructive => (c.bgError, c.textOnBrand, Colors.transparent),
+      TeadButtonType.danger => (Colors.transparent, c.textError, Colors.transparent),
     };
     final child = loading
         ? SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2, color: fg))

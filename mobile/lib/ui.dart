@@ -10,6 +10,7 @@ export 'package:go_router/go_router.dart';
 
 export 'core/api/api_client.dart' show ApiException;
 export 'core/config.dart';
+export 'core/i18n/format.dart';
 export 'core/i18n/strings.dart';
 export 'core/state/app_state.dart';
 export 'core/state/flows.dart';

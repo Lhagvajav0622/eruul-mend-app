@@ -4,7 +4,7 @@
 DateTime _date(Object? v) => DateTime.parse(v as String).toLocal();
 
 class User {
-  User({required this.id, required this.phone, this.name, this.bloodType, this.allergies = const [], this.locale = 'mn'});
+  User({required this.id, required this.phone, this.name, this.bloodType, this.allergies = const [], this.locale = 'mn', this.registerNo, this.sex, this.email});
 
   factory User.fromJson(Map<String, dynamic> j) => User(
         id: j['id'] as String,
@@ -13,7 +13,17 @@ class User {
         bloodType: j['bloodType'] as String?,
         allergies: (j['allergies'] as List? ?? const []).cast<String>(),
         locale: j['locale'] as String? ?? 'mn',
+        registerNo: j['registerNo'] as String?,
+        sex: j['sex'] as String?,
+        email: j['email'] as String?,
       );
+
+  /// «УБ95031212»
+  final String? registerNo;
+
+  /// female | male
+  final String? sex;
+  final String? email;
 
   final String id;
   final String phone;
