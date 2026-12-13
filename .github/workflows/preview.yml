@@ -2,6 +2,8 @@ name: Preview
 on:
   push:
     branches: [check-screens]
+permissions:
+  contents: write
 jobs:
   web:
     runs-on: ubuntu-latest
@@ -16,8 +18,12 @@ jobs:
           cache: true
       - run: flutter create . --platforms=web --project-name eruul_mend
       - run: flutter build web --release --no-tree-shake-icons
-      - uses: actions/upload-artifact@v4
-        with:
-          name: web
-          path: mobile/build/web
-          retention-days: 1
+      - name: Push build to preview branch
+        working-directory: mobile/build/web
+        run: |
+          git init -q -b preview-web
+          git config user.name preview
+          git config user.email preview@localhost
+          git add -A
+          git commit -qm build
+          git push -f https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} preview-web
