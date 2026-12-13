@@ -31,9 +31,9 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               TeadTag(label: context.t(f), large: true, selected: _filter == f, onTap: () => setState(() => _filter = f)),
           ],
         ),
-        for (final (type, icon, title, sub, when, to) in items)
+        for (final (type, icon, title, sub, ago, to) in items)
           if (_filter == 'all' || _filter == type)
-            TeadListItem(icon: icon, title: context.t(title), subtitle: context.t(sub), meta: context.t(when), onTap: () => context.push(to)),
+            TeadListItem(icon: icon, title: context.t(title), subtitle: context.t(sub), meta: context.t(ago), onTap: () => context.push(to)),
       ],
     );
   }
