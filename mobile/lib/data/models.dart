@@ -1,0 +1,178 @@
+// Backend-ийн JSON-ийг Dart объект болгох загварууд.
+// Шинэ талбар хэрэгтэй бол backend-ийн src/db/schema.ts-ээс харж нэмнэ.
+
+DateTime _date(Object? v) => DateTime.parse(v as String).toLocal();
+
+class User {
+  User({required this.id, required this.phone, this.name, this.bloodType, this.allergies = const [], this.locale = 'mn'});
+
+  factory User.fromJson(Map<String, dynamic> j) => User(
+        id: j['id'] as String,
+        phone: j['phone'] as String,
+        name: j['name'] as String?,
+        bloodType: j['bloodType'] as String?,
+        allergies: (j['allergies'] as List? ?? const []).cast<String>(),
+        locale: j['locale'] as String? ?? 'mn',
+      );
+
+  final String id;
+  final String phone;
+  final String? name;
+  final String? bloodType;
+  final List<String> allergies;
+  final String locale;
+}
+
+class Department {
+  Department({required this.id, required this.slug, required this.name, required this.doctorCount});
+
+  factory Department.fromJson(Map<String, dynamic> j) => Department(
+        id: j['id'] as String,
+        slug: j['slug'] as String,
+        name: j['name'] as String,
+        doctorCount: j['doctorCount'] as int? ?? 0,
+      );
+
+  final String id;
+  final String slug;
+  final String name;
+  final int doctorCount;
+}
+
+class Doctor {
+  Doctor({required this.id, required this.name, required this.department, required this.hospital, required this.fee, required this.rating, this.room});
+
+  factory Doctor.fromJson(Map<String, dynamic> j) => Doctor(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        department: (j['department'] as Map<String, dynamic>?)?['nameMn'] as String? ?? '',
+        hospital: (j['hospital'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+        fee: j['fee'] as int? ?? 0,
+        rating: (j['rating'] as num? ?? 0).toDouble(),
+        room: j['room'] as String?,
+      );
+
+  final String id;
+  final String name;
+  final String department;
+  final String hospital;
+  final int fee;
+  final double rating;
+  final String? room;
+}
+
+class Slot {
+  Slot(this.startsAt, this.endsAt);
+
+  factory Slot.fromJson(Map<String, dynamic> j) => Slot(_date(j['startsAt']), _date(j['endsAt']));
+
+  final DateTime startsAt;
+  final DateTime endsAt;
+}
+
+class Appointment {
+  Appointment({required this.id, required this.startsAt, required this.status, required this.doctorId, this.doctorName, this.reason});
+
+  factory Appointment.fromJson(Map<String, dynamic> j) => Appointment(
+        id: j['id'] as String,
+        startsAt: _date(j['startsAt']),
+        status: j['status'] as String,
+        doctorId: j['doctorId'] as String,
+        doctorName: (j['doctor'] as Map<String, dynamic>?)?['name'] as String?,
+        reason: j['reason'] as String?,
+      );
+
+  final String id;
+  final DateTime startsAt;
+
+  /// PENDING | CONFIRMED | ARRIVED | COMPLETED | CANCELLED | NO_SHOW
+  final String status;
+  final String doctorId;
+  final String? doctorName;
+  final String? reason;
+}
+
+/// AI үнэлгээний асуулт
+class TriageQuestion {
+  TriageQuestion({required this.id, required this.type, required this.text, this.options = const [], this.min, this.max});
+
+  factory TriageQuestion.fromJson(Map<String, dynamic> j) => TriageQuestion(
+        id: j['id'] as String,
+        type: j['type'] as String,
+        text: (j['text'] as Map<String, dynamic>).cast<String, String>(),
+        options: (j['options'] as List? ?? const []).cast<Map<String, dynamic>>(),
+        min: j['min'] as int?,
+        max: j['max'] as int?,
+      );
+
+  final String id;
+
+  /// text | single | multi | scale
+  final String type;
+
+  /// {'mn': '...', 'en': '...'}
+  final Map<String, String> text;
+
+  /// [{'value': 'head', 'mn': 'Толгой', 'en': 'Head'}]
+  final List<Map<String, dynamic>> options;
+  final int? min;
+  final int? max;
+}
+
+class TriageProgress {
+  TriageProgress(this.current, this.total, this.remaining);
+
+  factory TriageProgress.fromJson(Map<String, dynamic> j) =>
+      TriageProgress(j['current'] as int, j['total'] as int, j['remaining'] as int);
+
+  final int current;
+  final int total;
+  final int remaining;
+}
+
+/// Эмийн өдрийн хуваарийн нэг тун (4.2 Эм · өнөөдөр)
+class MedDose {
+  MedDose({required this.medicationId, required this.name, required this.time, required this.scheduledAt, required this.period, required this.status, this.strength});
+
+  factory MedDose.fromJson(Map<String, dynamic> j) => MedDose(
+        medicationId: j['medicationId'] as String,
+        name: j['name'] as String,
+        strength: j['strength'] as String?,
+        time: j['time'] as String,
+        scheduledAt: _date(j['scheduledAt']),
+        period: j['period'] as String,
+        status: j['status'] as String,
+      );
+
+  final String medicationId;
+  final String name;
+  final String? strength;
+  final String time;
+  final DateTime scheduledAt;
+
+  /// morning | afternoon | evening
+  final String period;
+
+  /// TO_TAKE | TAKEN | SKIPPED
+  final String status;
+}
+
+class GlucoseReading {
+  GlucoseReading({required this.value, required this.level, required this.takenAt, required this.source});
+
+  factory GlucoseReading.fromJson(Map<String, dynamic> j) => GlucoseReading(
+        value: (j['value'] as num).toDouble(),
+        level: j['level'] as String,
+        takenAt: _date(j['takenAt']),
+        source: j['source'] as String,
+      );
+
+  final double value;
+
+  /// LOW | NORMAL | HIGH
+  final String level;
+  final DateTime takenAt;
+
+  /// NFC | MANUAL
+  final String source;
+}

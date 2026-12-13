@@ -1,0 +1,93 @@
+import 'package:flutter/widgets.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../data/repositories.dart';
+import '../api/api_client.dart';
+import '../i18n/strings.dart';
+import '../theme/app_theme.dart';
+
+/// Апп даяар хэрэгтэй төлөв: хэл, хүртээмж, нэвтрэлт.
+/// Энгийн байлгахын тулд ChangeNotifier + InheritedNotifier ашигласан.
+class AppState extends ChangeNotifier {
+  AppState(this._prefs, this.strings)
+      : _locale = Locale(_prefs.getString('locale') ?? 'mn'),
+        _textSize = TextSizeOption.values[_prefs.getInt('textSize') ?? 0],
+        _highContrast = _prefs.getBool('highContrast') ?? false,
+        _readAloud = _prefs.getBool('readAloud') ?? false,
+        _token = _prefs.getString('token'),
+        _onboardingSeen = _prefs.getBool('onboardingSeen') ?? false {
+    api = Api(ApiClient(tokenProvider: () => _token));
+  }
+
+  /// Backend API. Жишээ: `AppScope.read(context).api.doctors()`
+  late final Api api;
+
+  final SharedPreferences _prefs;
+  final AppStrings strings;
+
+  Locale _locale;
+  TextSizeOption _textSize;
+  bool _highContrast;
+  bool _readAloud;
+  String? _token;
+  bool _onboardingSeen;
+
+  Locale get locale => _locale;
+  TextSizeOption get textSize => _textSize;
+  bool get highContrast => _highContrast;
+  bool get readAloud => _readAloud;
+  String? get token => _token;
+  bool get isSignedIn => _token != null;
+  bool get onboardingSeen => _onboardingSeen;
+
+  void setLocale(String code) {
+    _locale = Locale(code);
+    _prefs.setString('locale', code);
+    notifyListeners();
+  }
+
+  void setTextSize(TextSizeOption v) {
+    _textSize = v;
+    _prefs.setInt('textSize', v.index);
+    notifyListeners();
+  }
+
+  void setHighContrast(bool v) {
+    _highContrast = v;
+    _prefs.setBool('highContrast', v);
+    notifyListeners();
+  }
+
+  void setReadAloud(bool v) {
+    _readAloud = v;
+    _prefs.setBool('readAloud', v);
+    notifyListeners();
+  }
+
+  void finishOnboarding() {
+    _onboardingSeen = true;
+    _prefs.setBool('onboardingSeen', true);
+    notifyListeners();
+  }
+
+  void signIn(String token) {
+    _token = token;
+    _prefs.setString('token', token);
+    notifyListeners();
+  }
+
+  void signOut() {
+    _token = null;
+    _prefs.remove('token');
+    notifyListeners();
+  }
+}
+
+class AppScope extends InheritedNotifier<AppState> {
+  const AppScope({super.key, required AppState state, required super.child}) : super(notifier: state);
+
+  static AppState of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<AppScope>()!.notifier!;
+
+  /// Rebuild хийлгэхгүйгээр унших (товч дарах үед гэх мэт)
+  static AppState read(BuildContext context) => context.getInheritedWidgetOfExactType<AppScope>()!.notifier!;
+}
