@@ -86,7 +86,7 @@ class _MedsTodayScreenState extends State<MedsTodayScreen> {
         ),
       ],
       bottom: [
-        TeadButton(label: context.t('add_medication'), type: TeadButtonType.secondary, icon: TeadIcons.plus, onPressed: () => context.push('/health/meds/add')),
+        TeadButton(label: context.t('add_medication'), type: TeadButtonType.secondary, onPressed: () => context.push('/health/meds/add')),
       ],
     );
   }
@@ -107,27 +107,19 @@ class _MedLogRow extends StatelessWidget {
     final taken = dose.status == 'TAKEN';
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: c.bgSurface,
-        borderRadius: BorderRadius.circular(TeadSize.radiusLg),
-        border: Border.all(color: toTake ? c.borderDefault : c.borderSubtle),
-      ),
+      decoration: BoxDecoration(color: c.bgSurface, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
       child: Column(
         children: [
           Row(
             children: [
-              Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(color: taken ? c.bgSuccessSubtle : c.bgSubtle, shape: BoxShape.circle),
-                child: Icon(TeadIcons.pill, size: 18, color: taken ? c.iconSuccess : c.iconSecondary),
-              ),
+              Container(width: 36, height: 36, decoration: BoxDecoration(color: toTake ? c.bgBrandSubtle : c.bgSubtle, shape: BoxShape.circle)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(dose.name, style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+                    const SizedBox(height: 2),
                     if (dose.strength != null) Text(dose.strength!, style: TeadText.caption.copyWith(color: c.textSecondary)),
                   ],
                 ),
@@ -139,7 +131,7 @@ class _MedLogRow extends StatelessWidget {
                     const SizedBox(width: 4),
                     Text(
                       taken ? context.tr('taken_08_04', {'08:04': dose.time}) : context.t('skipped'),
-                      style: TeadText.caption.copyWith(color: taken ? c.textSuccess : c.textSecondary),
+                      style: TeadText.labelSmall.copyWith(color: taken ? c.textSuccess : c.textSecondary),
                     ),
                   ],
                 ),
@@ -149,13 +141,42 @@ class _MedLogRow extends StatelessWidget {
             const SizedBox(height: 12),
             Row(
               children: [
-                Expanded(child: TeadButton(label: context.t('skip'), type: TeadButtonType.secondary, onPressed: onSkip)),
-                const SizedBox(width: 8),
-                Expanded(child: TeadButton(label: context.t('taken_2'), onPressed: onTaken)),
+                Expanded(child: _PillAction(label: context.t('skip'), onTap: onSkip)),
+                const SizedBox(width: 6),
+                Expanded(child: _PillAction(label: context.t('taken_2'), onTap: onTaken, primary: true)),
               ],
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// Med log row-ийн дугуй товч (44px, r9999)
+class _PillAction extends StatelessWidget {
+  const _PillAction({required this.label, required this.onTap, this.primary = false});
+
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      button: true,
+      child: Material(
+        color: primary ? c.bgBrand : c.bgSubtle,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: SizedBox(
+            height: 44,
+            child: Center(child: Text(label, style: TeadText.labelMedium.copyWith(color: primary ? c.textOnBrand : c.textPrimary))),
+          ),
+        ),
       ),
     );
   }

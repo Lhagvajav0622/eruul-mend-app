@@ -139,7 +139,7 @@ class AiResultScreen extends StatelessWidget {
           <Widget>[
             SectionHeader(title: context.t('call_103_if_you_notice')),
             BulletCard(items: [context.t('stiff_neck'), context.t('rash_that_doesn_t_fade'), context.t('confusion')]),
-            PackageCard(icon: TeadIcons.info, title: context.t('why_this_result'), onTap: () => context.push('/ai/why')),
+            PackageCard(icon: null, title: context.t('why_this_result'), onTap: () => context.push('/ai/why')),
           ],
           <Widget>[
             disclaimer,

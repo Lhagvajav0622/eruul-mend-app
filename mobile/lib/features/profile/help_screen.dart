@@ -25,7 +25,7 @@ class HelpScreen extends StatelessWidget {
           ? [
               TeadButton(
                 label: context.t('sign_out'),
-                type: TeadButtonType.danger,
+                type: TeadButtonType.tertiary,
                 onPressed: () {
                   app.signOut();
                   context.go('/home');

@@ -59,8 +59,7 @@ class _GlucoseScreenState extends State<GlucoseScreen> {
         ),
       ],
       bottom: [
-        TeadButton(label: context.t('measure_glucose'), icon: TeadIcons.smartphoneNfc, onPressed: () => context.pushReplacement('/health/glucose/scan')),
-        TeadButton(label: context.t('enter_manually'), type: TeadButtonType.secondary, onPressed: () => context.push('/health/glucose/manual')),
+        TeadButton(label: context.t('add_note'), type: TeadButtonType.secondary, onPressed: () => context.push('/health/glucose/manual')),
       ],
     );
   }
@@ -120,9 +119,6 @@ class _ChartPainter extends CustomPainter {
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke;
     canvas.drawPath(Path()..addPolygon(pts, false), p);
-    for (final o in pts) {
-      canvas.drawCircle(o, 5, Paint()..color = line);
-    }
   }
 
   @override

@@ -359,10 +359,12 @@ class EmergencyBanner extends StatelessWidget {
 
 /// Tead Symptom check card (Figma: Symptom check card) - нүүрний "Бие тань тавгүй байна уу?"
 class SymptomCheckCard extends StatelessWidget {
-  const SymptomCheckCard({super.key, required this.title, required this.description, required this.buttonLabel, required this.onPressed});
+  const SymptomCheckCard({super.key, required this.title, this.description, required this.buttonLabel, required this.onPressed});
 
   final String title;
-  final String description;
+
+  /// Type=Guest үед л тайлбар харагдана (Logged in-д null)
+  final String? description;
   final String buttonLabel;
   final VoidCallback onPressed;
 
@@ -386,8 +388,10 @@ class SymptomCheckCard extends StatelessWidget {
               Expanded(child: Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary))),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(description, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          if (description != null) ...[
+            const SizedBox(height: 12),
+            Text(description!, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          ],
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: onPressed,

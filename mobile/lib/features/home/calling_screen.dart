@@ -106,7 +106,7 @@ class _CallingScreenState extends State<CallingScreen> {
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+              decoration: BoxDecoration(color: white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -145,7 +145,7 @@ class _CallingScreenState extends State<CallingScreen> {
                 children: [
                   control(TeadIcons.volume, 'speaker', _speaker, () => setState(() => _speaker = !_speaker)),
                   control(TeadIcons.mic, 'mute', _mute, () => setState(() => _mute = !_mute)),
-                  control(TeadIcons.mapPin, 'location', true, () {}),
+                  control(TeadIcons.mapPin, 'location', false, () {}),
                 ],
               ),
               const SizedBox(height: 20),

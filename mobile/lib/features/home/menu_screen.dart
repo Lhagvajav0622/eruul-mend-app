@@ -29,13 +29,15 @@ class _MenuScreenState extends State<MenuScreen> {
           leading: Icon(icon, size: 22, color: c.iconPrimary),
           title: Text(context.t(key), style: TeadText.bodyLarge.copyWith(color: c.textPrimary)),
           trailing: Icon(TeadIcons.chevronRight, size: 18, color: c.iconSecondary),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
           onTap: () => context.pushReplacement(to),
         );
+    Widget gap() => const SizedBox(height: 16);
 
     Widget tile(IconData icon, String label, String value, Color bg) => Expanded(
           child: Container(
             padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+            decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -94,13 +96,18 @@ class _MenuScreenState extends State<MenuScreen> {
                       ],
                       const SizedBox(height: 16),
                       item(TeadIcons.user, 'profile', '/profile'),
+                      gap(),
                       item(TeadIcons.users, 'family_members', '/profile/family'),
+                      gap(),
                       item(TeadIcons.calendarCheck, 'my_bookings', '/book/mine'),
+                      gap(),
                       item(TeadIcons.eye, 'accessibility', '/profile/accessibility'),
+                      gap(),
                       item(TeadIcons.bell, 'notifications', '/profile/notifications'),
+                      gap(),
                       item(TeadIcons.shieldCheck, 'help_privacy', '/profile/help'),
                       if (app.isSignedIn) ...[
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 40),
                         ListTile(
                           contentPadding: const EdgeInsets.symmetric(horizontal: 8),
                           leading: Icon(TeadIcons.logOut, color: c.iconError),

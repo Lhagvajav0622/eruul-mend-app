@@ -17,7 +17,7 @@ class NoInternetScreen extends StatelessWidget {
           body: context.t('check_your_connection_and_try_again'),
           action: TeadButton(
             label: context.t('start_assessment'),
-            type: TeadButtonType.secondary,
+            size: TeadButtonSize.md,
             icon: TeadIcons.assistant,
             expand: false,
             onPressed: () => context.go('/ai'),

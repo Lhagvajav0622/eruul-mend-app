@@ -5,6 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 /// Figma дээр `Icon/heart-pulse` гэж байвал кодонд `TeadIcons.heartPulse`.
 abstract final class TeadIcons {
   static const IconData alertCircle = LucideIcons.circleAlert;
+  static const IconData activity = LucideIcons.activity;
   static const IconData alertTriangle = LucideIcons.triangleAlert;
   static const IconData ambulance = LucideIcons.ambulance;
   static const IconData arrowLeft = LucideIcons.arrowLeft;

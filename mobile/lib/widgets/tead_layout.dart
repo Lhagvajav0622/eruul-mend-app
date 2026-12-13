@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
@@ -187,7 +188,26 @@ class ProgressHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Padding(
+    final canPop = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+    final parent = canPop ? null : parentPath(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 4, 8, 4),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: canPop || parent != null
+                ? IconButton(
+                    onPressed: () => canPop ? Navigator.maybePop(context) : context.go(parent!),
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: Icon(TeadIcons.arrowLeft, color: c.textSecondary),
+                  )
+                : const SizedBox(height: 40),
+          ),
+        ),
+        Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
       child: Row(
         children: [
@@ -201,11 +221,14 @@ class ProgressHeader extends StatelessWidget {
             const SizedBox(width: 16),
             TextButton(
               onPressed: onSkip,
+              style: TextButton.styleFrom(minimumSize: const Size(32, 32), padding: const EdgeInsets.symmetric(horizontal: 4), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               child: Text(skipLabel!, style: TeadText.labelMedium.copyWith(color: c.textBrand)),
             ),
           ],
         ],
       ),
+        ),
+      ],
     );
   }
 }

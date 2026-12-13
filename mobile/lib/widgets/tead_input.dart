@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
 import 'tead_inputs.dart';
@@ -17,6 +18,7 @@ class TeadInput extends StatelessWidget {
     this.onChanged,
     this.autofocus = false,
     this.maxLength,
+    this.inputFormatters,
   });
 
   final String label;
@@ -33,6 +35,7 @@ class TeadInput extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final bool autofocus;
   final int? maxLength;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -57,13 +60,14 @@ class TeadInput extends StatelessWidget {
             onChanged: onChanged,
             autofocus: autofocus,
             maxLength: maxLength,
+            inputFormatters: inputFormatters,
             style: TeadText.bodyMedium.copyWith(color: c.textPrimary),
             decoration: InputDecoration(
               hintText: hint,
               hintStyle: TeadText.bodyMedium.copyWith(color: c.textPlaceholder),
               prefixText: prefixText,
               counterText: '',
-              isDense: true,
+              constraints: const BoxConstraints(minHeight: 44),
               filled: true,
               fillColor: c.bgSurface,
               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

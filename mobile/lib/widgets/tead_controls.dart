@@ -422,8 +422,7 @@ class OptionCard extends StatelessWidget {
                   height: 20,
                   decoration: BoxDecoration(
                     color: selected ? c.bgBrand : c.bgSurface,
-                    shape: multi ? BoxShape.rectangle : BoxShape.circle,
-                    borderRadius: multi ? BorderRadius.circular(4) : null,
+                    shape: BoxShape.circle,
                     border: selected ? null : Border.all(color: c.borderStrong),
                   ),
                   alignment: Alignment.center,

@@ -52,21 +52,16 @@ class _GlucoseManualScreenState extends State<GlucoseManualScreen> {
       children: [
         Text(context.t('blood_glucose_level'), textAlign: TextAlign.center, style: TeadText.headingH3.copyWith(color: c.textPrimary)),
         Text(context.t('enter_the_reading_in_mmol_l'), textAlign: TextAlign.center, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
-        TextField(
+        TeadInput(
+          label: context.t('reading_mmol_l'),
           controller: _value,
           autofocus: true,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
           inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-          textAlign: TextAlign.center,
-          style: TeadText.displayMedium.copyWith(color: c.textPrimary),
+          hint: '6.8',
+          helper: context.t('e_g_6_8'),
+          error: _error,
           onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            labelText: context.t('reading_mmol_l'),
-            hintText: '6.8',
-            helperText: context.t('e_g_6_8'),
-            errorText: _error,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(TeadSize.radiusInput)),
-          ),
         ),
       ],
       bottom: [TeadButton(label: context.t('save_reading'), loading: _saving, onPressed: _parsed == null ? null : _save)],

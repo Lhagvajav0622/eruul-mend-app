@@ -93,13 +93,14 @@ class _OtpInputState extends State<OtpInput> {
               onTap: () => _focus.requestFocus(),
               child: ExcludeSemantics(
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     for (var i = 0; i < widget.length; i++) ...[
                       if (i > 0) const SizedBox(width: 8),
-                      Expanded(
+                      Flexible(
                         child: Container(
                           height: 56,
-                          constraints: const BoxConstraints(maxWidth: 48),
+                          width: 48,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: c.bgSurface,
@@ -430,7 +431,7 @@ class TeadSearchField extends StatelessWidget {
         hintStyle: TeadText.bodyMedium.copyWith(color: c.textPlaceholder),
         prefixIcon: Padding(padding: const EdgeInsets.only(left: 16, right: 8), child: Icon(TeadIcons.search, color: c.iconSecondary, size: 20)),
         prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 20),
-        isDense: true,
+        constraints: const BoxConstraints(minHeight: 44, maxHeight: 44),
         filled: true,
         fillColor: c.bgSurface,
         contentPadding: const EdgeInsets.fromLTRB(0, 10, 16, 10),

@@ -17,9 +17,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
     // Жишээ өгөгдөл (Figma). Backend-д түүхийн API нэмэгдмэгц солино.
     final items = [
       ('visits', TeadIcons.clipboardList, 'internal_medicine_dr_bat_erdene', '11_05_visit'),
-      ('ai_assessments', TeadIcons.heartPulse, 'headache_today', '11_05_ai_assessment'),
+      ('ai_assessments', TeadIcons.activity, 'headache_today', '11_05_ai_assessment'),
       ('visits', TeadIcons.clipboardList, 'dentist_dr_enkhjin', '10_12_visit'),
-      ('ai_assessments', TeadIcons.heartPulse, 'cough_home_care', '09_30_ai_assessment'),
+      ('ai_assessments', TeadIcons.activity, 'cough_home_care', '09_30_ai_assessment'),
     ];
     return TeadPage(
       title: context.t('medical_history'),
@@ -44,7 +44,6 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   subtitle: context.t(sub),
                   onTap: () => context.push(type == 'visits' ? '/health/visit' : '/ai/result'),
                 ),
-                const SizedBox(height: 12),
               ],
           ],
         ),

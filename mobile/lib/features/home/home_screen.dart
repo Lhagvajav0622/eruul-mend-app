@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
         SymptomCheckCard(
           title: context.t('not_feeling_well'),
-          description: context.t('describe_your_symptoms_and_learn_how_urg'),
+          description: signedIn ? null : context.t('describe_your_symptoms_and_learn_how_urg'),
           buttonLabel: context.t('check_symptoms'),
           onPressed: () {
             TriageSession.instance.reset();
