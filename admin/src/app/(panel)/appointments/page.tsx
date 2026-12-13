@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { api, type AdminAppointment, type AppointmentStatus } from "@/lib/api";
-import { STATUS_LABEL, URGENCY_LABEL } from "@/lib/i18n";
+import { STATUS_LABEL } from "@/lib/i18n";
+import { Page, StatusBadge, Urgency } from "@/components/ui";
 
 const today = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 const time = (iso: string) => new Date(iso).toLocaleTimeString("mn-MN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ulaanbaatar" });
@@ -27,9 +28,8 @@ export default function Appointments() {
   }
 
   return (
-    <>
-      <h1 className="page-title t-heading-h2">Цаг захиалгууд</h1>
-      <div style={{ display: "flex", gap: 12, marginBottom: 16 }}>
+    <Page title="Цаг захиалгууд">
+      <div style={{ display: "flex", gap: 12 }}>
         <div className="field">
           <label htmlFor="date">Огноо</label>
           <input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
@@ -72,11 +72,11 @@ export default function Appointments() {
               <td title={r.doctor.name}>
                 {r.doctor.department.nameMn} · {r.doctor.name}
               </td>
-              <td>{r.assessment?.urgency ? URGENCY_LABEL[r.assessment.urgency] : "—"}</td>
               <td>
-                <span className="badge" style={{ background: "var(--status-confirmed-bg)", color: "var(--status-confirmed-text)" }}>
-                  {STATUS_LABEL[r.status]}
-                </span>
+                <Urgency level={r.assessment?.urgency} />
+              </td>
+              <td>
+                <StatusBadge status={r.status} />
               </td>
               <td>
                 {r.status === "CONFIRMED" && (
@@ -89,6 +89,6 @@ export default function Appointments() {
           ))}
         </tbody>
       </table>
-    </>
+    </Page>
   );
 }

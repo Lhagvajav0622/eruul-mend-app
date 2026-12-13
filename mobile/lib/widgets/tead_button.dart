@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-enum TeadButtonType { primary, secondary, tertiary, destructive }
+/// destructive — улаан дэвсгэртэй, danger — улаан текст (Tertiary + Destructive)
+enum TeadButtonType { primary, secondary, tertiary, destructive, danger }
 
 /// Tead Button (Figma: Buttons → Button). Өндөр 48 (xl) — touch target ≥ 44.
 class TeadButton extends StatelessWidget {
@@ -31,14 +32,16 @@ class TeadButton extends StatelessWidget {
       TeadButtonType.secondary => (c.bgSurface, c.textPrimary, c.borderDefault),
       TeadButtonType.tertiary => (Colors.transparent, c.textBrand, Colors.transparent),
       TeadButtonType.destructive => (c.bgError, c.textOnBrand, Colors.transparent),
+      TeadButtonType.danger => (Colors.transparent, c.textError, Colors.transparent),
     };
+    final fgNow = onPressed == null && !loading ? c.textDisabled : fg;
     final child = loading
         ? SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2, color: fg))
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[Icon(icon, size: 20, color: fg), const SizedBox(width: 8)],
-              Flexible(child: Text(label, style: TeadText.buttonMedium.copyWith(color: fg), textAlign: TextAlign.center)),
+              if (icon != null) ...[Icon(icon, size: 20, color: fgNow), const SizedBox(width: 8)],
+              Flexible(child: Text(label, style: TeadText.buttonMedium.copyWith(color: fgNow), textAlign: TextAlign.center)),
             ],
           );
 

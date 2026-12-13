@@ -106,6 +106,7 @@ class _Tab extends StatelessWidget {
             borderRadius: BorderRadius.circular(TeadSize.radiusFull),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(icon, color: color),

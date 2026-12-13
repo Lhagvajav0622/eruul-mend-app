@@ -24,6 +24,17 @@ class Api {
 
   Future<User> updateMe(Map<String, dynamic> patch) async => User.fromJson(await _c.patch('/api/me', patch) as Map<String, dynamic>);
 
+  /// Гэр бүлийн гишүүд (5.3, 3.9b)
+  Future<List<FamilyMember>> family() async =>
+      (await _c.get('/api/me/family') as List).map((e) => FamilyMember.fromJson(e as Map<String, dynamic>)).toList();
+
+  Future<FamilyMember> addFamilyMember({required String name, required String relation, String? registerNo}) async =>
+      FamilyMember.fromJson(await _c.post('/api/me/family', {
+        'name': name,
+        'relation': relation,
+        if (registerNo != null) 'registerNo': registerNo,
+      }) as Map<String, dynamic>);
+
   // ---------- AI үнэлгээ (2.x) ----------
   /// Буцаах: id, guestToken, question, progress
   Future<Map<String, dynamic>> startTriage() async => await _c.post('/api/triage') as Map<String, dynamic>;
@@ -64,7 +75,16 @@ class Api {
           .map((e) => Appointment.fromJson(e as Map<String, dynamic>))
           .toList();
 
+  Future<Appointment> appointment(String id) async => Appointment.fromJson(await _c.get('/api/appointments/$id') as Map<String, dynamic>);
+
   Future<void> cancelAppointment(String id) => _c.delete('/api/appointments/$id');
+
+  /// Цаг шилжүүлэх (3.17): шинэ цаг аваад хуучныг цуцална
+  Future<Appointment> reschedule(Appointment old, DateTime startsAt) async {
+    final created = await book(doctorId: old.doctorId, startsAt: startsAt, reason: old.reason);
+    await cancelAppointment(old.id);
+    return created;
+  }
 
   // ---------- Эм (4.2–4.3) ----------
   Future<({int taken, int total, List<MedDose> doses})> medsToday([String? date]) async {
@@ -81,6 +101,11 @@ class Api {
   Future<void> logDose(MedDose dose, String status) =>
       _c.post('/api/medications/${dose.medicationId}/logs', {'scheduledAt': dose.scheduledAt.toUtc().toIso8601String(), 'status': status});
 
+  /// Миний эмүүд (4.2b)
+  Future<List<Medication>> medications() async =>
+      (await _c.get('/api/medications') as List).map((e) => Medication.fromJson(e as Map<String, dynamic>)).toList();
+
+  /// Эм нэмэх (4.3). Талбарууд: name, form, strength, times, asNeeded, endDate, shape, color, note, reminder
   Future<void> addMedication(Map<String, dynamic> med) => _c.post('/api/medications', med);
 
   // ---------- Сахар (4.7–4.8) ----------

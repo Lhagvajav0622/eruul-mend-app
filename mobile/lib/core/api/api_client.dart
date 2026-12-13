@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../config.dart';
+import 'demo_backend.dart';
 
 /// Backend-ээс ирсэн алдаа. `code` нь backend-ийн `error` (жишээ нь SLOT_TAKEN), `message` нь монгол тайлбар.
 class ApiException implements Exception {
@@ -38,16 +39,20 @@ class ApiClient {
 
   Uri _uri(String path, [Map<String, String>? query]) => Uri.parse('$_base$path').replace(queryParameters: query);
 
-  Future<dynamic> get(String path, {Map<String, String>? query}) async =>
-      _handle(await _http.get(_uri(path, query), headers: _headers));
+  Future<dynamic> get(String path, {Map<String, String>? query}) async => demoMode
+      ? DemoBackend.instance.handle('GET', path, query, null)
+      : _handle(await _http.get(_uri(path, query), headers: _headers));
 
-  Future<dynamic> post(String path, [Object? body]) async =>
-      _handle(await _http.post(_uri(path), headers: _headers, body: body == null ? null : jsonEncode(body)));
+  Future<dynamic> post(String path, [Object? body]) async => demoMode
+      ? DemoBackend.instance.handle('POST', path, null, body)
+      : _handle(await _http.post(_uri(path), headers: _headers, body: body == null ? null : jsonEncode(body)));
 
-  Future<dynamic> patch(String path, Object body) async =>
-      _handle(await _http.patch(_uri(path), headers: _headers, body: jsonEncode(body)));
+  Future<dynamic> patch(String path, Object body) async => demoMode
+      ? DemoBackend.instance.handle('PATCH', path, null, body)
+      : _handle(await _http.patch(_uri(path), headers: _headers, body: jsonEncode(body)));
 
-  Future<dynamic> delete(String path) async => _handle(await _http.delete(_uri(path), headers: _headers));
+  Future<dynamic> delete(String path) async =>
+      demoMode ? DemoBackend.instance.handle('DELETE', path, null, null) : _handle(await _http.delete(_uri(path), headers: _headers));
 
   dynamic _handle(http.Response res) {
     final body = res.body.isEmpty ? null : jsonDecode(utf8.decode(res.bodyBytes));

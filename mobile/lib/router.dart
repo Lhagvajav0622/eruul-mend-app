@@ -1,107 +1,168 @@
-import 'package:go_router/go_router.dart';
-
 import 'core/state/app_state.dart';
+import 'features/ai/ai_chat_screen.dart';
+import 'features/ai/ai_follow_up_screen.dart';
+import 'features/ai/ai_home_screen.dart';
+import 'features/ai/ai_question_screen.dart';
+import 'features/ai/ai_result_screen.dart';
+import 'features/ai/ai_saved_screen.dart';
+import 'features/ai/ai_voice_screen.dart';
+import 'features/ai/ai_why_screen.dart';
+import 'features/booking/book_home_screen.dart';
+import 'features/booking/book_login_screen.dart';
+import 'features/booking/booking_detail_screen.dart';
+import 'features/booking/cancelled_screen.dart';
+import 'features/booking/confirm_screen.dart';
+import 'features/booking/details_screen.dart';
+import 'features/booking/doctor_screen.dart';
+import 'features/booking/doctors_screen.dart';
+import 'features/booking/done_screen.dart';
+import 'features/booking/my_bookings_screen.dart';
+import 'features/booking/other_person_screen.dart';
+import 'features/booking/pay_screen.dart';
+import 'features/booking/reschedule_screen.dart';
+import 'features/booking/specialty_screen.dart';
+import 'features/booking/time_screen.dart';
 import 'features/common/shell.dart';
+import 'features/common/verify_screen.dart';
+import 'features/health/add_med_screen.dart';
+import 'features/health/glucose_manual_screen.dart';
+import 'features/health/glucose_scan_screen.dart';
+import 'features/health/glucose_screen.dart';
+import 'features/health/health_screen.dart';
+import 'features/health/history_screen.dart';
+import 'features/health/labs_screen.dart';
+import 'features/health/meds_today_screen.dart';
+import 'features/health/my_meds_screen.dart';
+import 'features/health/visit_screen.dart';
+import 'features/home/calling_screen.dart';
 import 'features/home/home_screen.dart';
+import 'features/home/menu_screen.dart';
+import 'features/home/notifications_screen.dart';
+import 'features/onboarding/coach_screen.dart';
 import 'features/onboarding/login_screen.dart';
-import 'widgets/todo_screen.dart';
+import 'features/onboarding/permissions_screen.dart';
+import 'features/onboarding/reading_screen.dart';
+import 'features/onboarding/welcome_screen.dart';
+import 'features/onboarding/what_screen.dart';
+import 'features/onboarding/who_screen.dart';
+import 'features/profile/accessibility_screen.dart';
+import 'features/profile/add_member_screen.dart';
+import 'features/profile/family_screen.dart';
+import 'features/profile/help_screen.dart';
+import 'features/profile/notification_settings_screen.dart';
+import 'features/profile/personal_screen.dart';
+import 'features/profile/profile_screen.dart';
+import 'features/states/no_internet_screen.dart';
+import 'ui.dart';
 
-/// Бүх дэлгэцийн зам (route). Figma-гийн дугаартай нэг мөр бүр.
-/// Дэлгэцээ хийж дуусаад `TodoScreen(...)`-ийг өөрийн widget-ээр солино.
+/// Бүх дэлгэцийн зам (route). Дэлгэц бүр өөрийн файлтай — хүн бүр зөвхөн өөрийн файлаа солино,
+/// энэ файлыг өөрчлөх шаардлагагүй.
 ///
 /// Хаана юу байх:
 ///   /onboarding/...  0 · Эхлэл           — Namjilmaa
 ///   /home/...        1 · Нүүр             — Anujin
 ///   /ai/...          2 · AI зөвлөгөө      — Namjilmaa
 ///   /book/...        3 · Цаг захиалга     — Khuyagaa
-///   /health/...      4 · Эрүүл мэнд       — Лхагважав (4.1–4.3d, 4.7–4.8), Dashka (4.4–4.6)
+///   /health/...      4 · Эрүүл мэнд       — Лхагважав (4.1–4.3, 4.7–4.8), Dashka (4.4–4.6)
 ///   /profile/...     5 · Профайл          — Dashka
-///   /state/...       6 · Алдаа, хоосон    — Dashka
-GoRoute _todo(String path, String code, String title, String owner) =>
-    GoRoute(path: path, builder: (_, __) => TodoScreen(code: code, title: title, owner: owner));
+///   /login, /verify  Нэвтрэх, код         — Лхагважав (base)
+GoRoute _r(String path, Widget screen, {List<RouteBase> routes = const []}) =>
+    GoRoute(path: path, builder: (_, __) => screen, routes: routes);
+
+/// Нэвтрэх шаардлагатай хэсгүүд (AI, нүүр нэвтрэлгүй ажиллана)
+const _protected = ['/health', '/profile/', '/book/confirm', '/book/other', '/book/pay', '/book/mine', '/book/detail', '/book/reschedule'];
 
 GoRouter buildRouter(AppState app) => GoRouter(
       initialLocation: app.onboardingSeen ? '/home' : '/onboarding',
       refreshListenable: app,
       redirect: (context, state) {
-        // Нэвтрэх шаардлагатай хэсгүүд (AI нэвтрэлгүй ажиллана)
-        const protected = ['/health', '/profile', '/book/confirm'];
-        final needsLogin = protected.any(state.matchedLocation.startsWith);
-        if (needsLogin && !app.isSignedIn) return '/login?next=${Uri.encodeComponent(state.uri.toString())}';
+        final loc = state.matchedLocation;
+        if (!app.isSignedIn && _protected.any(loc.startsWith)) {
+          final next = Uri.encodeComponent(state.uri.toString());
+          return loc.startsWith('/book') ? '/book/login?next=$next' : '/login?next=$next';
+        }
         return null;
       },
       routes: [
+        // ---------- Нэвтрэх (base) ----------
         GoRoute(path: '/login', builder: (_, s) => LoginScreen(next: s.uri.queryParameters['next'] ?? '/home')),
+        GoRoute(
+          path: '/verify',
+          builder: (_, s) => VerifyScreen(phone: s.uri.queryParameters['phone'] ?? '', next: s.uri.queryParameters['next'] ?? '/home'),
+        ),
 
         // ---------- 0 · Эхлэл (Namjilmaa) ----------
-        _todo('/onboarding', 'OB.1', 'Тавтай морил', 'Namjilmaa'),
-        _todo('/onboarding/what', 'OB.2', 'Апп юу хийдэг вэ', 'Namjilmaa'),
-        _todo('/onboarding/who', 'OB.3', 'Хэнд зориулж', 'Namjilmaa'),
-        _todo('/onboarding/reading', 'OB.4', 'Уншихад тохируулах', 'Namjilmaa'),
-        _todo('/onboarding/permissions', 'OB.5', 'Зөвшөөрөл', 'Namjilmaa'),
-        _todo('/onboarding/coach', '0.4–0.5', 'Заавар', 'Namjilmaa'),
+        _r('/onboarding', const WelcomeScreen()),
+        _r('/onboarding/what', const WhatScreen()),
+        _r('/onboarding/who', const WhoScreen()),
+        _r('/onboarding/reading', const ReadingScreen()),
+        _r('/onboarding/permissions', const PermissionsScreen()),
+        _r('/coach', const CoachScreen()),
 
         // ---------- Tab-тай хэсэг ----------
         StatefulShellRoute.indexedStack(
           builder: (_, __, shell) => AppShell(shell: shell),
           branches: [
+            StatefulShellBranch(routes: [_r('/home', const HomeScreen())]),
             StatefulShellBranch(routes: [
-              GoRoute(path: '/home', builder: (_, __) => const HomeScreen(), routes: [
-                _todo('notifications', '1.3', 'Мэдэгдэл', 'Anujin'),
-                _todo('menu', '1.4', 'Цэс', 'Anujin'),
-                _todo('calling', '1.6', '103 · залгаж байна', 'Anujin'),
-              ]),
+              _r('/book', const BookHomeScreen(), routes: [_r('mine', const MyBookingsScreen())]),
             ]),
-            StatefulShellBranch(routes: [
-              _todo('/book', '3.1', 'Цаг авах', 'Khuyagaa'),
-            ]),
-            StatefulShellBranch(routes: [
-              _todo('/health', '4.1', 'Эрүүл мэнд', 'Лхагважав'),
-            ]),
-            StatefulShellBranch(routes: [
-              _todo('/ai', '2.1', 'AI зөвлөгөө', 'Namjilmaa'),
-            ]),
+            StatefulShellBranch(routes: [_r('/health', const HealthScreen())]),
+            StatefulShellBranch(routes: [_r('/ai', const AiHomeScreen())]),
           ],
         ),
 
+        // ---------- 1 · Нүүр (Anujin) ----------
+        _r('/home/notifications', const NotificationsScreen()),
+        _r('/home/menu', const MenuScreen()),
+        _r('/calling', const CallingScreen()),
+
         // ---------- 2 · AI (Namjilmaa) ----------
-        _todo('/ai/chat', '2.3', 'Шинж тэмдэг', 'Namjilmaa'),
-        _todo('/ai/question', '2.4', 'Нэмэлт асуулт', 'Namjilmaa'),
-        _todo('/ai/result', '2.5–2.9', 'Үр дүн', 'Namjilmaa'),
-        _todo('/ai/why', '2.6', 'Яагаад ийм дүн?', 'Namjilmaa'),
-        _todo('/ai/follow-up', '2.10', 'Дээрдсэн үү?', 'Namjilmaa'),
-        _todo('/ai/voice', '2.12', 'Дуут горим', 'Namjilmaa'),
+        _r('/ai/chat', const AiChatScreen()),
+        _r('/ai/question', const AiQuestionScreen()),
+        _r('/ai/result', const AiResultScreen()),
+        _r('/ai/why', const AiWhyScreen()),
+        _r('/ai/follow-up', const AiFollowUpScreen()),
+        _r('/ai/saved', const AiSavedScreen()),
+        _r('/ai/voice', const AiVoiceScreen()),
 
         // ---------- 3 · Цаг захиалга (Khuyagaa) ----------
-        _todo('/book/specialty', '3.2', 'Чиглэл сонгох', 'Khuyagaa'),
-        _todo('/book/doctors', '3.3', 'Эмч сонгох', 'Khuyagaa'),
-        _todo('/book/doctor', '3.4', 'Эмчийн дэлгэрэнгүй', 'Khuyagaa'),
-        _todo('/book/time', '3.5', 'Огноо, цаг', 'Khuyagaa'),
-        _todo('/book/details', '3.8', 'Анх удаа · мэдээлэл', 'Khuyagaa'),
-        _todo('/book/confirm', '3.9', 'Захиалгаа шалгах', 'Khuyagaa'),
-        _todo('/book/pay', '3.10', 'Төлбөр', 'Khuyagaa'),
-        _todo('/book/done', '3.11', 'Амжилттай', 'Khuyagaa'),
-        _todo('/book/mine', '3.12', 'Миний захиалгууд', 'Khuyagaa'),
-        _todo('/book/detail', '3.13', 'Захиалгын дэлгэрэнгүй', 'Khuyagaa'),
-        _todo('/book/reschedule', '3.17', 'Цаг шилжүүлэх', 'Khuyagaa'),
+        _r('/book/login', const BookLoginScreen()),
+        _r('/book/specialty', const SpecialtyScreen()),
+        _r('/book/doctors', const DoctorsScreen()),
+        _r('/book/doctor', const DoctorScreen()),
+        _r('/book/time', const TimeScreen()),
+        _r('/book/details', const DetailsScreen()),
+        _r('/book/confirm', const ConfirmScreen()),
+        _r('/book/other', const OtherPersonScreen()),
+        _r('/book/pay', const PayScreen()),
+        _r('/book/done', const DoneScreen()),
+        _r('/book/detail/:id', const BookingDetailScreen()),
+        _r('/book/cancelled', const CancelledScreen()),
+        _r('/book/reschedule/:id', const RescheduleScreen()),
 
         // ---------- 4 · Эрүүл мэнд ----------
-        _todo('/health/meds', '4.2', 'Эм · өнөөдөр', 'Лхагважав'),
-        _todo('/health/meds/all', '4.2b', 'Миний эмүүд', 'Лхагважав'),
-        _todo('/health/meds/add', '4.3', 'Эм нэмэх', 'Лхагважав'),
-        _todo('/health/history', '4.4', 'Өвчний түүх', 'Dashka'),
-        _todo('/health/visit', '4.5', 'Үзлэгийн дэлгэрэнгүй', 'Dashka'),
-        _todo('/health/labs', '4.6', 'Шинжилгээний хариу', 'Dashka'),
-        _todo('/health/glucose/scan', '4.7', 'Сахар · NFC', 'Лхагважав'),
-        _todo('/health/glucose', '4.8', 'Сахар · үр дүн', 'Лхагважав'),
+        _r('/health/meds', const MedsTodayScreen()),
+        _r('/health/meds/all', const MyMedsScreen()),
+        _r('/health/meds/add', const AddMedScreen()),
+        _r('/health/glucose', const GlucoseScreen()),
+        _r('/health/glucose/scan', const GlucoseScanScreen()),
+        _r('/health/glucose/manual', const GlucoseManualScreen()),
+        _r('/health/history', const HistoryScreen()),
+        _r('/health/visit', const VisitScreen()),
+        _r('/health/labs', const LabsScreen()),
 
         // ---------- 5 · Профайл (Dashka) ----------
-        _todo('/profile', '5.1', 'Профайл', 'Dashka'),
-        _todo('/profile/personal', '5.2', 'Хувийн мэдээлэл', 'Dashka'),
-        _todo('/profile/family', '5.3', 'Гэр бүлийн гишүүд', 'Dashka'),
-        _todo('/profile/notifications', '5.4', 'Мэдэгдлийн тохиргоо', 'Dashka'),
-        _todo('/profile/help', '5.5', 'Тусламж ба нууцлал', 'Dashka'),
-        _todo('/profile/accessibility', '5.7', 'Хүртээмж', 'Dashka'),
+        _r('/profile', const ProfileScreen()),
+        _r('/profile/personal', const PersonalScreen()),
+        _r('/profile/family', const FamilyScreen()),
+        _r('/profile/family/add', const AddMemberScreen()),
+        _r('/profile/notifications', const NotificationSettingsScreen()),
+        _r('/profile/help', const HelpScreen()),
+        _r('/profile/accessibility', const AccessibilityScreen()),
+
+        // ---------- 6 · Алдаа (Dashka) ----------
+        _r('/offline', const NoInternetScreen()),
       ],
       errorBuilder: (_, s) => TodoScreen(code: '404', title: s.uri.toString(), owner: '—'),
     );

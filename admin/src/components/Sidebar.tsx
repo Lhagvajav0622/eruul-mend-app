@@ -2,19 +2,28 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Avatar, Icon } from "./ui";
 
 const NAV = [
-  { href: "/dashboard", label: "Хянах самбар", code: "A2" },
-  { href: "/appointments", label: "Цаг захиалгууд", code: "A3" },
-  { href: "/schedule", label: "Хуваарь", code: "A5" },
-  { href: "/doctors", label: "Эмч нар", code: "A6" },
-  { href: "/patients", label: "Өвчтөнүүд", code: "A8" },
-  { href: "/reports", label: "Тайлан", code: "A11" },
-  { href: "/settings", label: "Тохиргоо", code: "A12" },
+  { href: "/dashboard", label: "Хянах самбар", icon: "dashboard" },
+  { href: "/appointments", label: "Цаг захиалгууд", icon: "calendar" },
+  { href: "/schedule", label: "Хуваарь", icon: "calendar" },
+  { href: "/doctors", label: "Эмч нар", icon: "stethoscope" },
+  { href: "/patients", label: "Өвчтөнүүд", icon: "users" },
+  { href: "/reports", label: "Тайлан", icon: "chart" },
+  { href: "/settings", label: "Тохиргоо", icon: "settings" },
 ];
 
-export function Sidebar({ userName }: { userName?: string }) {
+/** Эмчийн цэс (A10) */
+const DOCTOR_NAV = [
+  { href: "/today", label: "Өнөөдрийн үзлэг", icon: "clipboard" },
+  { href: "/patients", label: "Өвчтөнүүд", icon: "users" },
+  { href: "/schedule", label: "Миний хуваарь", icon: "calendar" },
+];
+
+export function Sidebar({ userName, role, onLogout }: { userName?: string; role?: string; onLogout?: () => void }) {
   const path = usePathname();
+  const nav = role === "DOCTOR" ? DOCTOR_NAV : NAV;
   return (
     <nav className="sidebar" aria-label="Үндсэн цэс">
       <div className="brand">
@@ -26,13 +35,25 @@ export function Sidebar({ userName }: { userName?: string }) {
           </div>
         </div>
       </div>
-      {NAV.map((n) => (
+      {nav.map((n) => (
         <Link key={n.href} href={n.href} className="nav-item" aria-current={path.startsWith(n.href) ? "page" : undefined}>
+          <Icon name={n.icon} />
           {n.label}
         </Link>
       ))}
-      <div style={{ marginTop: "auto" }} className="muted">
-        {userName}
+      <div className="user">
+        <Avatar name={userName} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <strong style={{ display: "block" }}>{userName}</strong>
+          <span className="muted" style={{ fontSize: 12 }}>
+            {role === "DOCTOR" ? "Эмч" : "Ресепшн · Админ"}
+          </span>
+        </div>
+        {onLogout && (
+          <button className="icon-btn" onClick={onLogout} aria-label="Гарах">
+            <Icon name="logout" />
+          </button>
+        )}
       </div>
     </nav>
   );

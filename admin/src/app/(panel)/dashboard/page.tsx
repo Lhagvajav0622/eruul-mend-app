@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { api, type Stats } from "@/lib/api";
 import { STATUS_LABEL } from "@/lib/i18n";
+import { Page } from "@/components/ui";
 
 /** A2 Хянах самбар — ажилладаг ЖИШЭЭ хуудас (API → KPI). TODO(Anujin): Figma A2-ийн «Удахгүй болох үзлэг», «Анхаарах», «Эмч нарын ачаалал». */
 export default function Dashboard() {
@@ -21,17 +22,16 @@ export default function Dashboard() {
   ];
 
   return (
-    <>
-      <h1 className="page-title t-heading-h2">Хянах самбар</h1>
+    <Page title="Хянах самбар">
       {error && <p className="help error" role="alert">⚠ {error}</p>}
-      <section className="kpis" aria-label="Өнөөдрийн үзүүлэлт">
+      <section className="grid-kpi" aria-label="Өнөөдрийн үзүүлэлт">
         {kpis.map((k) => (
           <div key={k.label} className="card kpi">
             <div className="label">{k.label}</div>
-            <div className="t-data-kpi">{k.value ?? "—"}</div>
+            <div className="value">{k.value ?? "—"}</div>
           </div>
         ))}
       </section>
-    </>
+    </Page>
   );
 }

@@ -64,9 +64,18 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Онбординг дууссан/алгассан: дахин харуулахгүй
   void finishOnboarding() {
     _onboardingSeen = true;
     _prefs.setBool('onboardingSeen', true);
+    notifyListeners();
+  }
+
+  /// Онбордингийн OB.3-т сонгосон «Хэнд зориулж» (myself, child, elderly, chronic)
+  Set<String> get audience => (_prefs.getStringList('audience') ?? const []).toSet();
+
+  void setAudience(Set<String> v) {
+    _prefs.setStringList('audience', v.toList());
     notifyListeners();
   }
 

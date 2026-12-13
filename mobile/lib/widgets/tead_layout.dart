@@ -1,0 +1,555 @@
+import 'package:flutter/material.dart';
+
+import '../core/theme/app_theme.dart';
+import 'tead_icons.dart';
+import 'top_bar.dart';
+
+/// Ихэнх дэлгэцийн бүтэц: Top bar + гүйлгэдэг агуулга + доод товчнууд (Figma: Status / Main container / Bottombar).
+///
+/// ```dart
+/// TeadPage(
+///   title: context.t('book_a_doctor'),
+///   children: [ ... ],
+///   bottom: [TeadButton(label: context.t('continue'), onPressed: _next)],
+/// )
+/// ```
+class TeadPage extends StatelessWidget {
+  const TeadPage({
+    super.key,
+    this.title,
+    required this.children,
+    this.bottom,
+    this.header,
+    this.gap = 16,
+    this.padding = const EdgeInsets.all(16),
+    this.showBack = true,
+    this.showTopBar = true,
+    this.actions,
+    this.center = false,
+    this.background,
+  });
+
+  /// null бол Top bar харагдахгүй
+  final String? title;
+  final List<Widget> children;
+
+  /// Доод хэсэгт тогтсон товчнууд (Bottombar)
+  final List<Widget>? bottom;
+
+  /// Top bar-ын доор, гүйлгэхгүй хэсэг (Progress г.м.)
+  final Widget? header;
+  final double gap;
+  final EdgeInsetsGeometry padding;
+  final bool showBack;
+  final bool showTopBar;
+  final List<Widget>? actions;
+
+  /// Агуулгыг голлуулах (амжилттай, алдааны дэлгэц)
+  final bool center;
+  final Color? background;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <Widget>[];
+    for (var i = 0; i < children.length; i++) {
+      if (i > 0) items.add(SizedBox(height: gap));
+      items.add(children[i]);
+    }
+    return Scaffold(
+      backgroundColor: background,
+      appBar: showTopBar && title != null ? TopBar(title: title!, showBack: showBack, actions: actions) : null,
+      body: SafeArea(
+        bottom: bottom == null,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (header != null) header!,
+            Expanded(
+              child: center
+                  ? LayoutBuilder(
+                      builder: (context, box) => SingleChildScrollView(
+                        padding: padding,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(minHeight: box.maxHeight - padding.vertical),
+                          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: items),
+                        ),
+                      ),
+                    )
+                  : ListView(padding: padding, children: items),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: bottom == null ? null : BottomActions(children: bottom!),
+    );
+  }
+}
+
+/// Доод тогтсон товчнууд (Figma: Bottombar). 10px зайтай.
+class BottomActions extends StatelessWidget {
+  const BottomActions({super.key, required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 10), children[i]],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Гарчиг + тайлбар (Figma: Heading — H2 + Body/Medium)
+class PageHeading extends StatelessWidget {
+  const PageHeading({super.key, required this.title, this.subtitle, this.center = false});
+
+  final String title;
+  final String? subtitle;
+  final bool center;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final align = center ? TextAlign.center : TextAlign.start;
+    return Semantics(
+      header: true,
+      child: Column(
+        crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        children: [
+          Text(title, textAlign: align, style: TeadText.headingH2.copyWith(color: c.textPrimary)),
+          if (subtitle != null) ...[
+            const SizedBox(height: 6),
+            Text(subtitle!, textAlign: align, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Амжилттай / мэдээллийн дэлгэц: том икон + гарчиг + тайлбар + доод товчнууд
+/// (2.11d, 3.11, 3.15, 3.18, 4.7b, 5.3c г.м.)
+class ResultPage extends StatelessWidget {
+  const ResultPage({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.subtitle,
+    this.children = const [],
+    required this.actions,
+    this.iconColor,
+    this.iconBackground,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+
+  /// Гарчгийн доорх нэмэлт агуулга (захиалгын хураангуй г.м.)
+  final List<Widget> children;
+  final List<Widget> actions;
+  final Color? iconColor;
+  final Color? iconBackground;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return TeadPage(
+      showTopBar: false,
+      padding: const EdgeInsets.fromLTRB(16, 40, 16, 16),
+      children: [
+        Center(
+          child: Container(
+            width: 80,
+            height: 80,
+            decoration: BoxDecoration(color: iconBackground ?? c.bgBrandSubtle, shape: BoxShape.circle),
+            child: Icon(icon, size: 40, color: iconColor ?? c.iconBrand),
+          ),
+        ),
+        PageHeading(title: title, subtitle: subtitle, center: true),
+        ...children,
+      ],
+      bottom: actions,
+    );
+  }
+}
+
+/// Онбординг/алхамт урсгалын дээд талын явц + «Алгасах» (OB.2–OB.5)
+class ProgressHeader extends StatelessWidget {
+  const ProgressHeader({super.key, required this.value, this.skipLabel, this.onSkip});
+
+  final double value;
+  final String? skipLabel;
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+      child: Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(TeadSize.radiusFull),
+              child: LinearProgressIndicator(value: value, minHeight: 8, color: c.bgBrand, backgroundColor: c.bgMuted),
+            ),
+          ),
+          if (skipLabel != null) ...[
+            const SizedBox(width: 16),
+            TextButton(
+              onPressed: onSkip,
+              child: Text(skipLabel!, style: TeadText.labelMedium.copyWith(color: c.textBrand)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Tead Avatar (Figma: Avatar) — нэрийн эхний үсэг
+class TeadAvatar extends StatelessWidget {
+  const TeadAvatar({super.key, required this.initials, this.size = 40, this.icon});
+
+  final String initials;
+  final double size;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: c.bgBrandSubtle, shape: BoxShape.circle, border: Border.all(color: c.borderSubtle)),
+      child: icon != null
+          ? Icon(icon, size: size * 0.5, color: c.iconBrand)
+          : Text(initials, style: (size >= 64 ? TeadText.headingH3 : TeadText.labelMedium).copyWith(color: c.textBrand)),
+    );
+  }
+}
+
+/// Tead App header (Figma: App header / Profile button) — нүүрний дээд мөр
+class AppHeader extends StatelessWidget {
+  const AppHeader({super.key, required this.initials, required this.onMenu, required this.onBell, this.signInLabel, this.onSignIn, this.unread = false});
+
+  final String initials;
+  final VoidCallback onMenu;
+  final VoidCallback onBell;
+
+  /// Зочин үед «Нэвтрэх» товч
+  final String? signInLabel;
+  final VoidCallback? onSignIn;
+  final bool unread;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      children: [
+        Semantics(
+          button: true,
+          label: 'Menu',
+          child: Material(
+            color: c.bgSubtle,
+            shape: const StadiumBorder(),
+            child: InkWell(
+              customBorder: const StadiumBorder(),
+              onTap: onMenu,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 4, 4, 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(TeadIcons.menu, size: 20, color: c.iconPrimary),
+                    const SizedBox(width: 10),
+                    TeadAvatar(initials: initials, icon: initials.isEmpty ? TeadIcons.user : null),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+        const Spacer(),
+        if (signInLabel != null) ...[
+          OutlinedButton(
+            onPressed: onSignIn,
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(48, 44),
+              side: BorderSide(color: c.borderStrong),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+            ),
+            child: Text(signInLabel!, style: TeadText.buttonSmall.copyWith(color: c.textSecondary)),
+          ),
+          const SizedBox(width: 8),
+        ],
+        Material(
+          color: c.bgSubtle,
+          shape: const CircleBorder(),
+          child: IconButton(
+            onPressed: onBell,
+            tooltip: 'Notifications',
+            icon: Badge(isLabelVisible: unread, backgroundColor: c.bgError, child: Icon(TeadIcons.bell, size: 22, color: c.iconPrimary)),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tead Coach mark (Figma: Coach mark) — 0.4, 0.5 заавар
+class CoachMark extends StatelessWidget {
+  const CoachMark({super.key, required this.title, required this.body, required this.step, required this.gotItLabel, required this.onGotIt, this.skipLabel, this.onSkip});
+
+  final String title;
+  final String body;
+  final String step;
+  final String gotItLabel;
+  final VoidCallback onGotIt;
+  final String? skipLabel;
+  final VoidCallback? onSkip;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        width: 296,
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(color: c.bgInverse, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: TeadText.headingH4.copyWith(color: c.textInverse)),
+            const SizedBox(height: 12),
+            Text(body, style: TeadText.bodyMedium.copyWith(color: c.textInverse)),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Text(step, style: TeadText.caption.copyWith(color: c.textInverse)),
+                const Spacer(),
+                if (skipLabel != null)
+                  TextButton(onPressed: onSkip, child: Text(skipLabel!, style: TeadText.buttonSmall.copyWith(color: c.textInverse))),
+                const SizedBox(width: 8),
+                FilledButton(
+                  onPressed: onGotIt,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: c.bgSurface,
+                    foregroundColor: c.textPrimary,
+                    minimumSize: const Size(48, 44),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                  ),
+                  child: Text(gotItLabel, style: TeadText.buttonSmall),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tead Listen button (Figma: Listen button) — «Сонсох»
+class ListenButton extends StatelessWidget {
+  const ListenButton({super.key, required this.label, required this.onTap, this.playing = false});
+
+  final String label;
+  final VoidCallback onTap;
+  final bool playing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Material(
+        color: playing ? c.bgBrandSubtle : c.bgSubtle,
+        shape: const StadiumBorder(),
+        child: InkWell(
+          customBorder: const StadiumBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(playing ? Icons.stop_circle_outlined : TeadIcons.volume, size: 20, color: playing ? c.iconBrand : c.iconSecondary),
+                const SizedBox(width: 6),
+                Text(label, style: TeadText.labelMedium.copyWith(color: playing ? c.textBrand : c.textSecondary)),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Tead Chat message / AI (Figma: Chat message / AI). [text] null бол «бичиж байна…»
+class AiMessage extends StatelessWidget {
+  const AiMessage({super.key, this.text, this.time, this.typingLabel, this.fromUser = false});
+
+  final String? text;
+  final String? time;
+  final String? typingLabel;
+
+  /// Хэрэглэгчийн мессеж бол баруун талд brand өнгөөр
+  final bool fromUser;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final bubble = Container(
+      constraints: const BoxConstraints(maxWidth: 280),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: fromUser ? c.bgBrand : c.bgSurface,
+        border: fromUser ? null : Border.all(color: c.borderSubtle),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(fromUser ? 16 : 4),
+          topRight: Radius.circular(fromUser ? 4 : 16),
+          bottomLeft: const Radius.circular(16),
+          bottomRight: const Radius.circular(16),
+        ),
+      ),
+      child: text != null
+          ? Text(text!, style: TeadText.bodyMedium.copyWith(color: fromUser ? c.textOnBrand : c.textPrimary))
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SizedBox.square(dimension: 14, child: CircularProgressIndicator(strokeWidth: 2, color: c.iconSecondary)),
+                const SizedBox(width: 8),
+                Text(typingLabel ?? '…', style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+              ],
+            ),
+    );
+    final content = Column(
+      crossAxisAlignment: fromUser ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+      children: [
+        bubble,
+        if (time != null) ...[const SizedBox(height: 4), Text(time!, style: TeadText.caption.copyWith(color: c.textTertiary))],
+      ],
+    );
+    if (fromUser) return Align(alignment: Alignment.centerRight, child: content);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        IconCircle32(icon: TeadIcons.assistant),
+        const SizedBox(width: 8),
+        Flexible(child: content),
+      ],
+    );
+  }
+}
+
+/// 32px brand-subtle дугуй икон (AI avatar)
+class IconCircle32 extends StatelessWidget {
+  const IconCircle32({super.key, required this.icon});
+
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      width: 32,
+      height: 32,
+      decoration: BoxDecoration(color: c.bgBrandSubtle, shape: BoxShape.circle),
+      child: Icon(icon, size: 16, color: c.iconBrand),
+    );
+  }
+}
+
+/// Tead AI question progress (Figma: AI question progress) — «Асуулт 3/7»
+class AiQuestionProgress extends StatelessWidget {
+  const AiQuestionProgress({super.key, required this.label, required this.hint, required this.current, required this.total});
+
+  final String label;
+  final String hint;
+  final int current;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      label: '$label. $hint',
+      child: ExcludeSemantics(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(label, style: TeadText.labelMedium.copyWith(color: c.textPrimary))),
+                Text(hint, style: TeadText.caption.copyWith(color: c.textSecondary)),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                for (var i = 0; i < total; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  Expanded(
+                    child: Container(height: 6, decoration: BoxDecoration(color: i < current ? c.bgBrand : c.urgencyTrack, borderRadius: BorderRadius.circular(3))),
+                  ),
+                ],
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tead Bottom sheet. Жишээ:
+/// ```dart
+/// showTeadSheet(context, title: context.t('save_assessment'), children: [...]);
+/// ```
+Future<T?> showTeadSheet<T>(BuildContext context, {String? title, required List<Widget> children}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    backgroundColor: context.colors.bgSurface,
+    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(TeadSize.radiusSheet))),
+    builder: (context) {
+      final c = context.colors;
+      return Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.viewInsetsOf(context).bottom),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (title != null) ...[
+              Row(
+                children: [
+                  Expanded(child: Text(title, style: TeadText.headingH3.copyWith(color: c.textPrimary))),
+                  IconButton(onPressed: () => Navigator.pop(context), icon: Icon(TeadIcons.x, color: c.iconSecondary), tooltip: 'Close'),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
+            for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 16), children[i]],
+          ],
+        ),
+      );
+    },
+  );
+}

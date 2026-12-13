@@ -4,7 +4,7 @@
 DateTime _date(Object? v) => DateTime.parse(v as String).toLocal();
 
 class User {
-  User({required this.id, required this.phone, this.name, this.bloodType, this.allergies = const [], this.locale = 'mn'});
+  User({required this.id, required this.phone, this.name, this.bloodType, this.allergies = const [], this.locale = 'mn', this.registerNo, this.sex, this.email});
 
   factory User.fromJson(Map<String, dynamic> j) => User(
         id: j['id'] as String,
@@ -13,7 +13,17 @@ class User {
         bloodType: j['bloodType'] as String?,
         allergies: (j['allergies'] as List? ?? const []).cast<String>(),
         locale: j['locale'] as String? ?? 'mn',
+        registerNo: j['registerNo'] as String?,
+        sex: j['sex'] as String?,
+        email: j['email'] as String?,
       );
+
+  /// «УБ95031212»
+  final String? registerNo;
+
+  /// female | male
+  final String? sex;
+  final String? email;
 
   final String id;
   final String phone;
@@ -71,16 +81,23 @@ class Slot {
 }
 
 class Appointment {
-  Appointment({required this.id, required this.startsAt, required this.status, required this.doctorId, this.doctorName, this.reason});
+  Appointment({required this.id, required this.startsAt, required this.status, required this.doctorId, this.doctorName, this.reason, this.doctor});
 
-  factory Appointment.fromJson(Map<String, dynamic> j) => Appointment(
-        id: j['id'] as String,
-        startsAt: _date(j['startsAt']),
-        status: j['status'] as String,
-        doctorId: j['doctorId'] as String,
-        doctorName: (j['doctor'] as Map<String, dynamic>?)?['name'] as String?,
-        reason: j['reason'] as String?,
-      );
+  factory Appointment.fromJson(Map<String, dynamic> j) {
+    final d = j['doctor'] as Map<String, dynamic>?;
+    return Appointment(
+      id: j['id'] as String,
+      startsAt: _date(j['startsAt']),
+      status: j['status'] as String,
+      doctorId: j['doctorId'] as String,
+      doctorName: d?['name'] as String?,
+      reason: j['reason'] as String?,
+      doctor: d == null ? null : Doctor.fromJson(d),
+    );
+  }
+
+  /// Эмчийн дэлгэрэнгүй (тасаг, өрөө, эмнэлэг)
+  final Doctor? doctor;
 
   final String id;
   final DateTime startsAt;
@@ -175,4 +192,72 @@ class GlucoseReading {
 
   /// NFC | MANUAL
   final String source;
+}
+
+/// Гэр бүлийн гишүүн (5.3)
+class FamilyMember {
+  FamilyMember({required this.id, required this.name, required this.relation, this.registerNo});
+
+  factory FamilyMember.fromJson(Map<String, dynamic> j) => FamilyMember(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        relation: j['relation'] as String,
+        registerNo: j['registerNo'] as String?,
+      );
+
+  final String id;
+  final String name;
+  final String relation;
+  final String? registerNo;
+
+  String get initials => name.split(' ').where((s) => s.isNotEmpty).take(2).map((s) => s[0]).join();
+}
+
+/// AI үнэлгээний эцсийн дүн
+class TriageResult {
+  TriageResult({required this.urgency, required this.specialty, required this.reasons});
+
+  factory TriageResult.fromJson(Map<String, dynamic> j) => TriageResult(
+        urgency: j['urgency'] as String,
+        specialty: j['specialty'] as String,
+        reasons: (j['reasons'] as List? ?? const []).cast<String>(),
+      );
+
+  /// EMERGENCY | TODAY | SOON | SELF_CARE
+  final String urgency;
+  final String specialty;
+  final List<String> reasons;
+}
+
+/// Эм (4.2b Миний эмүүд)
+class Medication {
+  Medication({required this.id, required this.name, required this.form, this.strength, this.times = const [], this.endDate, this.shape, this.color});
+
+  factory Medication.fromJson(Map<String, dynamic> j) => Medication(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        form: j['form'] as String? ?? 'TABLET',
+        strength: j['strength'] as String?,
+        times: (j['times'] as List? ?? const []).cast<String>(),
+        endDate: j['endDate'] == null ? null : _date(j['endDate']),
+        shape: j['shape'] as String?,
+        color: j['color'] as String?,
+      );
+
+  final String id;
+  final String name;
+
+  /// TABLET | CAPSULE | LIQUID | INJECTION | DROPS | OINTMENT
+  final String form;
+  final String? strength;
+
+  /// ['08:00', '13:00']
+  final List<String> times;
+  final DateTime? endDate;
+
+  /// round | capsule | oval | liquid
+  final String? shape;
+  final String? color;
+
+  bool get finished => endDate != null && endDate!.isBefore(DateTime.now());
 }

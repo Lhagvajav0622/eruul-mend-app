@@ -9,8 +9,15 @@ export class ApiError extends Error {
   }
 }
 
+/** Backend-гүй туршилт: .env.local-д NEXT_PUBLIC_DEMO=1 (lib/demo.ts) */
+const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
+
 export async function api<T>(path: string, init?: Omit<RequestInit, "body"> & { json?: unknown }): Promise<T> {
   const { json, ...rest } = init ?? {};
+  if (DEMO) {
+    const { demoApi } = await import("./demo");
+    return (await demoApi(path, rest.method ?? "GET", json)) as T;
+  }
   const res = await fetch(path, {
     ...rest,
     headers: { "content-type": "application/json", ...rest.headers },
@@ -44,4 +51,14 @@ export type Stats = {
   byStatus: Partial<Record<AppointmentStatus, number>>;
   urgent: number;
   activeDoctors: number;
+};
+
+export type Doctor = {
+  id: string;
+  name: string;
+  fee: number;
+  rating: number;
+  room: string | null;
+  department: { nameMn: string };
+  hospital: { name: string };
 };
