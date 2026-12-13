@@ -36,3 +36,22 @@ class TodoScreen extends StatelessWidget {
     );
   }
 }
+
+/// Хараахан хийгдээгүй жижиг хэсгийн (view) түр орлуулагч.
+class TodoBox extends StatelessWidget {
+  const TodoBox({super.key, required this.code, required this.title, required this.owner});
+
+  final String code;
+  final String title;
+  final String owner;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(border: Border.all(color: c.borderDefault), borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+      child: Text('$code · $title\nХийх: $owner', textAlign: TextAlign.center, style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+    );
+  }
+}

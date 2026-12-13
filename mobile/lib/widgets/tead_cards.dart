@@ -1,0 +1,755 @@
+import 'package:flutter/material.dart';
+
+import '../core/theme/app_theme.dart';
+import 'tead_icons.dart';
+
+/// Энгийн карт: surface + subtle хүрээ + 16 радиус. Дарж болдог бол [onTap].
+class TeadCard extends StatelessWidget {
+  const TeadCard({super.key, required this.child, this.onTap, this.padding = const EdgeInsets.all(16), this.color, this.borderColor});
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final EdgeInsetsGeometry padding;
+  final Color? color;
+  final Color? borderColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final radius = BorderRadius.circular(TeadSize.radiusLg);
+    return Material(
+      color: color ?? c.bgSurface,
+      shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: borderColor ?? c.borderSubtle)),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(onTap: onTap, borderRadius: radius, child: Padding(padding: padding, child: child)),
+    );
+  }
+}
+
+/// Дугуй дэвсгэртэй икон (Figma: Icon circle / Icon wrap)
+class IconCircle extends StatelessWidget {
+  const IconCircle(this.icon, {super.key, this.size = 40, this.iconSize, this.background, this.color, this.square = false});
+
+  final IconData icon;
+  final double size;
+  final double? iconSize;
+  final Color? background;
+  final Color? color;
+
+  /// Дугуй биш, 8–12 радиустай дөрвөлжин
+  final bool square;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: background ?? c.bgBrandSubtle,
+        shape: square ? BoxShape.rectangle : BoxShape.circle,
+        borderRadius: square ? BorderRadius.circular(size >= 44 ? TeadSize.radiusMd : TeadSize.radiusSm) : null,
+      ),
+      child: Icon(icon, size: iconSize ?? size * 0.5, color: color ?? c.iconBrand),
+    );
+  }
+}
+
+/// Икон + гарчиг + тайлбар мөр (OB.2 боломжууд, OB.5 зөвшөөрөл г.м.)
+class FeatureRow extends StatelessWidget {
+  const FeatureRow({super.key, required this.icon, required this.title, this.subtitle});
+
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      children: [
+        IconCircle(icon),
+        const SizedBox(width: 14),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+              if (subtitle != null) ...[
+                const SizedBox(height: 2),
+                Text(subtitle!, style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+              ],
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Тайлбар мөр: жижиг икон + caption (Figma: Note)
+class NoteRow extends StatelessWidget {
+  const NoteRow({super.key, required this.text, this.icon = TeadIcons.info});
+
+  final String text;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 16, color: c.iconSecondary),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text, style: TeadText.caption.copyWith(color: c.textSecondary))),
+      ],
+    );
+  }
+}
+
+/// Саарал дэвсгэртэй жагсаалт карт (2.5 «103 руу залга», 2.7 «Тэр болтол» г.м.)
+class BulletCard extends StatelessWidget {
+  const BulletCard({super.key, required this.items});
+
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(color: c.bgSubtle, borderRadius: BorderRadius.circular(14)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (var i = 0; i < items.length; i++) ...[
+            if (i > 0) const SizedBox(height: 8),
+            Text(items[i].startsWith('•') ? items[i] : '•  ${items[i]}', style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Tead Package card (Figma: Package card) — икон + гарчиг + тайлбар + сум
+class PackageCard extends StatelessWidget {
+  const PackageCard({super.key, required this.title, this.subtitle, this.icon = TeadIcons.clipboardList, this.onTap, this.trailing});
+
+  final String title;
+  final String? subtitle;
+  final IconData? icon;
+  final VoidCallback? onTap;
+
+  /// Сумны оронд өөр зүйл (жишээ нь хуулах икон)
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return TeadCard(
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          if (icon != null) ...[IconCircle(icon!, size: 44, iconSize: 22, square: true), const SizedBox(width: 12)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(subtitle!, style: TeadText.caption.copyWith(color: c.textSecondary)),
+                ],
+              ],
+            ),
+          ),
+          trailing ?? (onTap != null ? Icon(TeadIcons.chevronRight, size: 20, color: c.iconSecondary) : const SizedBox.shrink()),
+        ],
+      ),
+    );
+  }
+}
+
+/// Tead Hospital card · Compact (Figma: Hospital card) — гарчиг + дэд мөр + сум
+class HospitalCard extends StatelessWidget {
+  const HospitalCard({super.key, required this.title, this.subtitle, this.onTap, this.selected = false, this.leading, this.trailing});
+
+  final String title;
+  final String? subtitle;
+  final VoidCallback? onTap;
+  final bool selected;
+  final Widget? leading;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return TeadCard(
+      onTap: onTap,
+      color: selected ? c.bgSelected : null,
+      borderColor: selected ? c.borderSelected : c.borderDefault,
+      child: Row(
+        children: [
+          if (leading != null) ...[leading!, const SizedBox(width: 12)],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: TeadText.labelLarge.copyWith(color: c.textPrimary)),
+                if (subtitle != null) ...[
+                  const SizedBox(height: 2),
+                  Text(subtitle!, style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+                ],
+              ],
+            ),
+          ),
+          trailing ?? (onTap != null ? Icon(TeadIcons.chevronRight, size: 20, color: c.iconSecondary) : const SizedBox.shrink()),
+        ],
+      ),
+    );
+  }
+}
+
+enum UrgencyLevel { emergency, urgent, soon, selfCare }
+
+/// Tead Urgency card (Figma: Urgency card) — AI үнэлгээний дүн (2.5–2.9)
+class UrgencyCard extends StatelessWidget {
+  const UrgencyCard({
+    super.key,
+    required this.level,
+    required this.levelLabel,
+    required this.title,
+    required this.body,
+    this.actionLabel,
+    this.onAction,
+    this.disclaimer,
+  });
+
+  final UrgencyLevel level;
+
+  /// Хэмжүүрийн хажуудах жижиг шошго («Өнөөдөр үзүүл»)
+  final String levelLabel;
+  final String title;
+  final String body;
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  final String? disclaimer;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final (bg, fg, accent, icon, bars) = switch (level) {
+      UrgencyLevel.emergency => (c.urgencyEmergencyBg, c.urgencyEmergencyText, c.bgError, TeadIcons.alertTriangle, 4),
+      UrgencyLevel.urgent => (c.urgencyTodayBg, c.urgencyTodayText, c.bgWarning, TeadIcons.alertCircle, 3),
+      UrgencyLevel.soon => (c.urgencySoonBg, c.urgencySoonText, c.bgInfo, TeadIcons.calendar, 2),
+      UrgencyLevel.selfCare => (c.urgencySelfCareBg, c.urgencySelfCareText, c.bgSuccess, TeadIcons.home, 1),
+    };
+    return Semantics(
+      container: true,
+      label: '$levelLabel. $title',
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                IconCircle(icon, background: accent, color: c.iconOnBrand),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ExcludeSemantics(
+                        child: Row(
+                          children: [
+                            for (var i = 0; i < 4; i++) ...[
+                              if (i > 0) const SizedBox(width: 3),
+                              Container(width: 16, height: 6, decoration: BoxDecoration(color: i < bars ? accent : c.urgencyTrack, borderRadius: BorderRadius.circular(3))),
+                            ],
+                            const SizedBox(width: 8),
+                            Flexible(child: Text(levelLabel, style: TeadText.labelSmall.copyWith(color: fg))),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            Text(body, style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+            if (actionLabel != null) ...[
+              const SizedBox(height: 16),
+              FilledButton.icon(
+                onPressed: onAction,
+                style: FilledButton.styleFrom(
+                  backgroundColor: level == UrgencyLevel.emergency ? c.bgError : c.bgBrand,
+                  foregroundColor: c.textOnBrand,
+                  minimumSize: const Size.fromHeight(48),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
+                ),
+                icon: Icon(level == UrgencyLevel.emergency ? TeadIcons.phone : TeadIcons.calendar, size: 20),
+                label: Text(actionLabel!, style: TeadText.buttonMedium),
+              ),
+            ],
+            if (disclaimer != null) ...[
+              const SizedBox(height: 16),
+              Text(disclaimer!, style: TeadText.caption.copyWith(color: c.textTertiary)),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tead Emergency banner · Inline (Figma: Emergency banner) — «Амь насанд аюултай бол 103»
+class EmergencyBanner extends StatelessWidget {
+  const EmergencyBanner({super.key, required this.text, required this.onCall});
+
+  final String text;
+  final VoidCallback onCall;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+      decoration: BoxDecoration(
+        color: c.bgSurface,
+        borderRadius: BorderRadius.circular(TeadSize.radiusLg),
+        border: Border.all(color: c.borderError, width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Icon(TeadIcons.ambulance, size: 24, color: c.iconError),
+          const SizedBox(width: 12),
+          Expanded(child: Text(text, style: TeadText.bodySmallSemibold.copyWith(color: c.textPrimary))),
+          const SizedBox(width: 12),
+          FilledButton.icon(
+            onPressed: onCall,
+            style: FilledButton.styleFrom(
+              backgroundColor: c.bgError,
+              foregroundColor: c.textOnBrand,
+              minimumSize: const Size(73, 44),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+            ),
+            icon: const Icon(TeadIcons.phone, size: 18),
+            label: Text('103', style: TeadText.buttonSmall),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Tead Symptom check card (Figma: Symptom check card) — нүүрний «Бие тань тавгүй байна уу?»
+class SymptomCheckCard extends StatelessWidget {
+  const SymptomCheckCard({super.key, required this.title, required this.description, required this.buttonLabel, required this.onPressed});
+
+  final String title;
+  final String description;
+  final String buttonLabel;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: c.bgBrandSubtle,
+        borderRadius: BorderRadius.circular(TeadSize.radiusLg),
+        border: Border.all(color: c.bgBrandSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              IconCircle(TeadIcons.assistant, background: c.bgSurface, iconSize: 22),
+              const SizedBox(width: 10),
+              Expanded(child: Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary))),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Text(description, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: onPressed,
+            style: FilledButton.styleFrom(
+              backgroundColor: c.bgBrand,
+              foregroundColor: c.textOnBrand,
+              minimumSize: const Size.fromHeight(48),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
+            ),
+            icon: const Icon(TeadIcons.mic, size: 20),
+            label: Text(buttonLabel, style: TeadText.buttonMedium),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+enum MedState { upcoming, due, taken, missed }
+
+/// Tead Medication card (Figma: Medication card) — 1.2, 4.2
+class MedicationCard extends StatelessWidget {
+  const MedicationCard({super.key, required this.name, required this.dosage, required this.time, required this.state, this.statusLabel, this.onAction});
+
+  final String name;
+  final String dosage;
+  final String time;
+  final MedState state;
+
+  /// «Уусан 08:05», «Уух», «Алгассан» г.м.
+  final String? statusLabel;
+  final VoidCallback? onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final done = state == MedState.taken;
+    final (iconBg, iconFg) = switch (state) {
+      MedState.taken => (c.bgSuccessSubtle, c.iconSuccess),
+      MedState.due => (c.bgBrandSubtle, c.iconBrand),
+      MedState.missed => (c.bgErrorSubtle, c.iconError),
+      MedState.upcoming => (c.bgSubtle, c.iconSecondary),
+    };
+    return TeadCard(
+      borderColor: state == MedState.due ? c.borderBrand : c.borderDefault,
+      child: Row(
+        children: [
+          IconCircle(TeadIcons.pill, size: 44, iconSize: 22, background: iconBg, color: iconFg, square: true),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: TeadText.labelLarge.copyWith(color: done ? c.textTertiary : c.textPrimary)),
+                const SizedBox(height: 2),
+                Text(dosage, style: TeadText.bodySmall.copyWith(color: c.textTertiary)),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Icon(TeadIcons.clock, size: 14, color: c.iconSecondary),
+                    const SizedBox(width: 4),
+                    Text(time, style: TeadText.labelSmall.copyWith(color: c.textSecondary)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          if (statusLabel != null) ...[
+            const SizedBox(width: 8),
+            if (state == MedState.due && onAction != null)
+              FilledButton(
+                onPressed: onAction,
+                style: FilledButton.styleFrom(
+                  backgroundColor: c.bgBrand,
+                  foregroundColor: c.textOnBrand,
+                  minimumSize: const Size(64, 44),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                ),
+                child: Text(statusLabel!, style: TeadText.buttonSmall),
+              )
+            else
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                decoration: BoxDecoration(
+                  color: switch (state) {
+                    MedState.taken => c.bgSuccessSubtle,
+                    MedState.missed => c.bgErrorSubtle,
+                    _ => c.bgSubtle,
+                  },
+                  borderRadius: BorderRadius.circular(TeadSize.radiusFull),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (done) ...[Icon(TeadIcons.check, size: 12, color: c.iconSuccess), const SizedBox(width: 4)],
+                    Text(
+                      statusLabel!,
+                      style: TeadText.labelSmall.copyWith(
+                        color: switch (state) {
+                          MedState.taken => c.textSuccess,
+                          MedState.missed => c.textError,
+                          _ => c.textSecondary,
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Tead Home widget (Figma: Home widget) — нүүрний жижиг карт (1.2)
+class HomeWidget extends StatelessWidget {
+  const HomeWidget({super.key, required this.icon, required this.label, required this.value, required this.caption, this.onTap});
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final String caption;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return TeadCard(
+      onTap: onTap,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 24, color: c.iconBrand),
+          const SizedBox(height: 6),
+          Text(label, style: TeadText.labelSmall.copyWith(color: c.textSecondary)),
+          const SizedBox(height: 6),
+          Text(value, style: TeadText.headingH2.copyWith(color: c.textPrimary)),
+          const SizedBox(height: 6),
+          Text(caption, style: TeadText.caption.copyWith(color: c.textSecondary)),
+        ],
+      ),
+    );
+  }
+}
+
+enum GlucoseLevel { normal, high, low }
+
+/// Tead Glucose card (Figma: Glucose card) — 1.2, 4.8
+class GlucoseCard extends StatelessWidget {
+  const GlucoseCard({
+    super.key,
+    required this.title,
+    required this.value,
+    required this.unit,
+    required this.status,
+    required this.level,
+    this.nfcLabel,
+    this.onNfc,
+    this.listenLabel,
+    this.onListen,
+  });
+
+  final String title;
+  final String value;
+  final String unit;
+  final String status;
+  final GlucoseLevel level;
+  final String? nfcLabel;
+  final VoidCallback? onNfc;
+  final String? listenLabel;
+  final VoidCallback? onListen;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final statusColor = switch (level) {
+      GlucoseLevel.normal => c.textSuccess,
+      GlucoseLevel.high => c.textError,
+      GlucoseLevel.low => c.textWarning,
+    };
+    return TeadCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(TeadIcons.droplet, size: 20, color: c.iconBrand),
+              const SizedBox(width: 8),
+              Expanded(child: Text(title, style: TeadText.labelSmall.copyWith(color: c.textSecondary))),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(value, style: TeadText.dataKPI.copyWith(color: c.textPrimary)),
+              const SizedBox(width: 6),
+              Text(unit, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(status, style: TeadText.bodySmallSemibold.copyWith(color: statusColor)),
+          if (onNfc != null || onListen != null) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                if (onNfc != null) PillButton(icon: TeadIcons.smartphoneNfc, label: nfcLabel ?? 'NFC', onTap: onNfc!, primary: true),
+                if (onListen != null) PillButton(icon: TeadIcons.volume, label: listenLabel ?? '', onTap: onListen!),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Дугуй булантай жижиг товч (Glucose card, Listen button)
+class PillButton extends StatelessWidget {
+  const PillButton({super.key, required this.icon, required this.label, required this.onTap, this.primary = false});
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool primary;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final fg = primary ? c.textOnBrand : c.textSecondary;
+    return Material(
+      color: primary ? c.bgBrand : c.bgSubtle,
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, size: 18, color: fg),
+              const SizedBox(width: 6),
+              Text(label, style: TeadText.labelMedium.copyWith(color: fg)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+enum AlertType { info, success, warning, error }
+
+/// Tead Alert (Figma: Alert)
+class TeadAlert extends StatelessWidget {
+  const TeadAlert({super.key, required this.type, required this.title, this.body});
+
+  final AlertType type;
+  final String title;
+  final String? body;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final (bg, fg, icon) = switch (type) {
+      AlertType.info => (c.bgInfoSubtle, c.textInfo, TeadIcons.info),
+      AlertType.success => (c.bgSuccessSubtle, c.iconSuccess, TeadIcons.circleCheck),
+      AlertType.warning => (c.bgWarningSubtle, c.iconWarning, TeadIcons.alertTriangle),
+      AlertType.error => (c.bgErrorSubtle, c.iconError, TeadIcons.alertCircle),
+    };
+    return Semantics(
+      liveRegion: true,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 20, color: fg),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: TeadText.bodySmallSemibold.copyWith(color: c.textPrimary)),
+                  if (body != null) ...[
+                    const SizedBox(height: 4),
+                    Text(body!, style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
+                  ],
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Tead Empty state (Figma: Empty state) — 6.x
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.icon, required this.title, this.body, this.action, this.iconColor, this.iconBackground});
+
+  final IconData icon;
+  final String title;
+  final String? body;
+  final Widget? action;
+  final Color? iconColor;
+  final Color? iconBackground;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconCircle(icon, size: 64, iconSize: 28, background: iconBackground, color: iconColor),
+          const SizedBox(height: 12),
+          Text(title, textAlign: TextAlign.center, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
+          if (body != null) ...[
+            const SizedBox(height: 12),
+            Text(body!, textAlign: TextAlign.center, style: TeadText.bodySmall.copyWith(color: c.textTertiary)),
+          ],
+          if (action != null) ...[const SizedBox(height: 16), action!],
+        ],
+      ),
+    );
+  }
+}
+
+/// Хоёр баганат мэдээллийн мөр: зүүн талд шошго, баруун талд утга (3.9, 3.13 г.м.)
+class InfoRow extends StatelessWidget {
+  const InfoRow({super.key, required this.label, required this.value, this.icon, this.bold = false});
+
+  final String label;
+  final String value;
+  final IconData? icon;
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (icon != null) ...[Icon(icon, size: 20, color: c.iconSecondary), const SizedBox(width: 10)],
+          Expanded(child: Text(label, style: TeadText.bodyMedium.copyWith(color: c.textSecondary))),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.right,
+              style: (bold ? TeadText.bodyLargeSemibold : TeadText.bodyMediumSemibold).copyWith(color: c.textPrimary),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

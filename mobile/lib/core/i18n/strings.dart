@@ -33,4 +33,13 @@ extension StringsX on BuildContext {
     final state = AppScope.of(this);
     return state.strings.get(key, state.locale.languageCode);
   }
+
+  /// Figma-гийн жишээ утгатай текстэд жинхэнэ утга оруулах.
+  /// Жишээ: `context.tr('resend_in_0_42', {'0:42': '0:$sec'})`
+  ///        `context.tr('we_sent_a_6_digit_code_to_976_8811_2233', {'8811 2233': phone})`
+  String tr(String key, Map<String, String> replace) {
+    var text = t(key);
+    replace.forEach((from, to) => text = text.replaceAll(from, to));
+    return text;
+  }
 }

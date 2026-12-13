@@ -5,6 +5,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/config.dart';
 import '../core/theme/app_theme.dart';
 
+/// 103 руу шууд залгах (Emergency banner, 2.9 г.м.)
+Future<void> call103() => launchUrl(Uri(scheme: 'tel', path: emergencyNumber));
+
 /// 103 swipe handle — баруун доод ирмэгт хагас дугуй. Зүүн тийш чирж 103 руу залгана.
 /// Санамсаргүй дарахаас хамгаална. Screen reader-т давхар товшилтоор залгах action-тай.
 ///

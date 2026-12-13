@@ -1,8 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../widgets/floating_tab_bar.dart';
-import '../../widgets/sos_handle.dart';
+import '../../ui.dart';
 
 /// Tab-тай дэлгэцүүдийн хүрээ: доор Floating tab bar, баруун доор 103 handle.
 class AppShell extends StatelessWidget {
@@ -17,7 +13,7 @@ class AppShell extends StatelessWidget {
       body: Stack(
         children: [
           SafeArea(bottom: false, child: shell),
-          const Positioned(right: 0, bottom: 130, child: SosHandle()),
+          Positioned(right: 0, bottom: 130, child: SosHandle(onCall: () => context.push('/calling'))),
         ],
       ),
       bottomNavigationBar: FloatingTabBar(
