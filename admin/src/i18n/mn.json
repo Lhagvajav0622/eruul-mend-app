@@ -601,5 +601,11 @@
   "your_location": "Таны байршил",
   "your_own_symptoms_visits_and_meds": "Өөрийн шинж тэмдэг, цаг, эм",
   "your_slot_is_held_for_09_42": "Цаг тань 09:42 минут хадгалагдана",
-  "your_visit_has_been_cancelled": "Таны үзлэгийн цаг цуцлагдлаа."
+  "your_visit_has_been_cancelled": "Таны үзлэгийн цаг цуцлагдлаа.",
+  "see_a_doctor_soon": "Ойрын өдрүүдэд үзүүл",
+  "care_at_home": "Гэртээ анхаарах",
+  "listening": "Сонсож байна…",
+  "tap_the_mic_and_describe_your_symptoms": "Микрофон дээр дарж шинж тэмдгээ хэлнэ үү",
+  "copied": "Хуулсан",
+  "type_instead": "Бичиж оруулах"
 }

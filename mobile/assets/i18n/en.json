@@ -601,5 +601,11 @@
   "your_location": "Your location",
   "your_own_symptoms_visits_and_meds": "Your own symptoms, visits and meds",
   "your_slot_is_held_for_09_42": "Your slot is held for 09:42",
-  "your_visit_has_been_cancelled": "Your visit has been cancelled."
+  "your_visit_has_been_cancelled": "Your visit has been cancelled.",
+  "see_a_doctor_soon": "See a doctor in the next few days",
+  "care_at_home": "Care at home",
+  "listening": "Listening…",
+  "tap_the_mic_and_describe_your_symptoms": "Tap the mic and describe your symptoms",
+  "copied": "Copied",
+  "type_instead": "Type instead"
 }
