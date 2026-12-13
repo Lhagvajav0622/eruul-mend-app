@@ -151,7 +151,7 @@ class _MedLogRow extends StatelessWidget {
               children: [
                 Expanded(child: TeadButton(label: context.t('skip'), type: TeadButtonType.secondary, onPressed: onSkip)),
                 const SizedBox(width: 8),
-                Expanded(child: TeadButton(label: context.t('taken'), onPressed: onTaken)),
+                Expanded(child: TeadButton(label: context.t('taken_2'), onPressed: onTaken)),
               ],
             ),
           ],
