@@ -228,3 +228,36 @@ class TriageResult {
   final String specialty;
   final List<String> reasons;
 }
+
+/// Эм (4.2b Миний эмүүд)
+class Medication {
+  Medication({required this.id, required this.name, required this.form, this.strength, this.times = const [], this.endDate, this.shape, this.color});
+
+  factory Medication.fromJson(Map<String, dynamic> j) => Medication(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        form: j['form'] as String? ?? 'TABLET',
+        strength: j['strength'] as String?,
+        times: (j['times'] as List? ?? const []).cast<String>(),
+        endDate: j['endDate'] == null ? null : _date(j['endDate']),
+        shape: j['shape'] as String?,
+        color: j['color'] as String?,
+      );
+
+  final String id;
+  final String name;
+
+  /// TABLET | CAPSULE | LIQUID | INJECTION | DROPS | OINTMENT
+  final String form;
+  final String? strength;
+
+  /// ['08:00', '13:00']
+  final List<String> times;
+  final DateTime? endDate;
+
+  /// round | capsule | oval | liquid
+  final String? shape;
+  final String? color;
+
+  bool get finished => endDate != null && endDate!.isBefore(DateTime.now());
+}

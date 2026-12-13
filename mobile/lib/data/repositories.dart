@@ -101,6 +101,11 @@ class Api {
   Future<void> logDose(MedDose dose, String status) =>
       _c.post('/api/medications/${dose.medicationId}/logs', {'scheduledAt': dose.scheduledAt.toUtc().toIso8601String(), 'status': status});
 
+  /// Миний эмүүд (4.2b)
+  Future<List<Medication>> medications() async =>
+      (await _c.get('/api/medications') as List).map((e) => Medication.fromJson(e as Map<String, dynamic>)).toList();
+
+  /// Эм нэмэх (4.3). Талбарууд: name, form, strength, times, asNeeded, endDate, shape, color, note, reminder
   Future<void> addMedication(Map<String, dynamic> med) => _c.post('/api/medications', med);
 
   // ---------- Сахар (4.7–4.8) ----------

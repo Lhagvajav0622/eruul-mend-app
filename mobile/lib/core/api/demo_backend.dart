@@ -20,6 +20,12 @@ class DemoBackend {
   final _family = <Map<String, dynamic>>[
     {'id': 'f1', 'name': 'Бат Тэмүүжин', 'relation': 'Хүү', 'registerNo': 'УБ15031212'},
   ];
+  final _meds = <Map<String, dynamic>>[
+    {'id': 'm1', 'name': 'Амоксициллин 500мг', 'form': 'CAPSULE', 'strength': '500 мг', 'times': ['08:00', '20:00'], 'shape': 'capsule', 'color': 'yellow'},
+    {'id': 'm2', 'name': 'Парацетамол', 'form': 'TABLET', 'strength': '500 мг', 'times': ['14:00'], 'shape': 'round', 'color': 'white'},
+    {'id': 'm3', 'name': 'Витамин D', 'form': 'CAPSULE', 'strength': '1000 IU', 'times': ['20:00'], 'shape': 'oval', 'color': 'yellow'},
+    {'id': 'm4', 'name': 'Ибупрофен 200мг', 'form': 'TABLET', 'strength': '200 мг', 'times': ['08:00'], 'endDate': '2026-10-18T00:00:00Z'},
+  ];
   var _triageAnswers = 0;
   Map<String, dynamic> _me = {
     'id': 'u1',
@@ -192,7 +198,12 @@ class DemoBackend {
       _taken['${seg[2]}@$hm'] = b['status'] as String;
       return {'ok': true};
     }
-    if (key == 'POST medications') return {...b, 'id': 'm9'};
+    if (key == 'GET medications') return _meds;
+    if (key == 'POST medications') {
+      final row = {...b, 'id': 'm${_meds.length + 1}'};
+      _meds.insert(0, row);
+      return row;
+    }
 
     // ---------- Сахар ----------
     if (key == 'GET glucose') return {'readings': _glucose};

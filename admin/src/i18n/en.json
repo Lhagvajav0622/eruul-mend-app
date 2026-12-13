@@ -616,5 +616,11 @@
   "pending": "Pending",
   "completed": "Completed",
   "child": "Child",
-  "mother": "Mother"
+  "mother": "Mother",
+  "take": "Take",
+  "fasting": "Fasting",
+  "after_meal": "After meal",
+  "glucose_high": "High (above 10.0)",
+  "glucose_low": "Low (below 3.9)",
+  "pick_time": "Pick a time"
 }

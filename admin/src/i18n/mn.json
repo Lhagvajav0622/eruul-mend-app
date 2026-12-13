@@ -616,5 +616,11 @@
   "pending": "Хүлээгдэж буй",
   "completed": "Дууссан",
   "child": "Хүүхэд",
-  "mother": "Ээж"
+  "mother": "Ээж",
+  "take": "Уух",
+  "fasting": "Өлөн",
+  "after_meal": "Хоолны дараа",
+  "glucose_high": "Өндөр (10.0-аас дээш)",
+  "glucose_low": "Бага (3.9-өөс доош)",
+  "pick_time": "Цаг сонгох"
 }
