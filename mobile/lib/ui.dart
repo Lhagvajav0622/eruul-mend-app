@@ -1,7 +1,4 @@
 /// Дэлгэц бүрийн эхэнд ганц мөрөөр импортлоно:
-/// ```dart
-/// import '../../ui.dart';
-/// ```
 /// Үүнд Flutter, go_router, Tead өнгө/үсэг, хэл (context.t), апп-ын төлөв, API, бүх Tead widget орсон.
 library;
 

@@ -5,7 +5,7 @@ import { api, type Stats } from "@/lib/api";
 import { STATUS_LABEL } from "@/lib/i18n";
 import { Page } from "@/components/ui";
 
-/** A2 Хянах самбар — ажилладаг ЖИШЭЭ хуудас (API → KPI). TODO(Anujin): Figma A2-ийн «Удахгүй болох үзлэг», «Анхаарах», «Эмч нарын ачаалал». */
+/** A2 Хянах самбар - ажилладаг ЖИШЭЭ хуудас (API -> KPI). TODO(Anujin): Figma A2-ийн "Удахгүй болох үзлэг", "Анхаарах", "Эмч нарын ачаалал". */
 export default function Dashboard() {
   const [stats, setStats] = useState<Stats>();
   const [error, setError] = useState<string>();

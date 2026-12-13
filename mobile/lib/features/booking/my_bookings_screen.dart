@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.12 Миний захиалгууд — хийх: Khuyagaa
+/// 3.12 Миний захиалгууд - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.12 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class MyBookingsScreen extends StatelessWidget {
   const MyBookingsScreen({super.key});

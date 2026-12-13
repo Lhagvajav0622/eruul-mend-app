@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// OB.5 Зөвшөөрөл — хийх: Namjilmaa
+/// OB.5 Зөвшөөрөл - хийх: Namjilmaa
 /// Figma Hi-Fi дээрх OB.5 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class PermissionsScreen extends StatelessWidget {
   const PermissionsScreen({super.key});

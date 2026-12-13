@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.13 Захиалгын дэлгэрэнгүй — хийх: Khuyagaa
+/// 3.13 Захиалгын дэлгэрэнгүй - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.13 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class BookingDetailScreen extends StatelessWidget {
   const BookingDetailScreen({super.key});

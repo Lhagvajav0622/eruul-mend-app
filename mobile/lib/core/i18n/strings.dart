@@ -6,9 +6,6 @@ import 'package:flutter/widgets.dart';
 import '../state/app_state.dart';
 
 /// Апп-ын текстүүд. Figma-гийн Language variable-тай ижил key-тэй (assets/i18n/mn.json, en.json).
-///
-/// Ашиглах: `Text(context.t('check_symptoms'))`
-/// Шинэ текст нэмэх: i18n/mn.json, i18n/en.json-д ижил key нэмээд `node tokens/build.mjs`.
 class AppStrings {
   AppStrings._(this._mn, this._en);
 
@@ -36,7 +33,6 @@ extension StringsX on BuildContext {
 
   /// Figma-гийн жишээ утгатай текстэд жинхэнэ утга оруулах.
   /// Жишээ: `context.tr('resend_in_0_42', {'0:42': '0:$sec'})`
-  ///        `context.tr('we_sent_a_6_digit_code_to_976_8811_2233', {'8811 2233': phone})`
   String tr(String key, Map<String, String> replace) {
     var text = t(key);
     replace.forEach((from, to) => text = text.replaceAll(from, to));

@@ -5,14 +5,6 @@ import 'tead_icons.dart';
 import 'top_bar.dart';
 
 /// Ихэнх дэлгэцийн бүтэц: Top bar + гүйлгэдэг агуулга + доод товчнууд (Figma: Status / Main container / Bottombar).
-///
-/// ```dart
-/// TeadPage(
-///   title: context.t('book_a_doctor'),
-///   children: [ ... ],
-///   bottom: [TeadButton(label: context.t('continue'), onPressed: _next)],
-/// )
-/// ```
 class TeadPage extends StatelessWidget {
   const TeadPage({
     super.key,
@@ -109,7 +101,7 @@ class BottomActions extends StatelessWidget {
   }
 }
 
-/// Гарчиг + тайлбар (Figma: Heading — H2 + Body/Medium)
+/// Гарчиг + тайлбар (Figma: Heading - H2 + Body/Medium)
 class PageHeading extends StatelessWidget {
   const PageHeading({super.key, required this.title, this.subtitle, this.center = false});
 
@@ -184,7 +176,7 @@ class ResultPage extends StatelessWidget {
   }
 }
 
-/// Онбординг/алхамт урсгалын дээд талын явц + «Алгасах» (OB.2–OB.5)
+/// Онбординг/алхамт урсгалын дээд талын явц + "Алгасах" (OB.2-OB.5)
 class ProgressHeader extends StatelessWidget {
   const ProgressHeader({super.key, required this.value, this.skipLabel, this.onSkip});
 
@@ -218,7 +210,7 @@ class ProgressHeader extends StatelessWidget {
   }
 }
 
-/// Tead Avatar (Figma: Avatar) — нэрийн эхний үсэг
+/// Tead Avatar (Figma: Avatar) - нэрийн эхний үсэг
 class TeadAvatar extends StatelessWidget {
   const TeadAvatar({super.key, required this.initials, this.size = 40, this.icon});
 
@@ -241,7 +233,7 @@ class TeadAvatar extends StatelessWidget {
   }
 }
 
-/// Tead App header (Figma: App header / Profile button) — нүүрний дээд мөр
+/// Tead App header (Figma: App header / Profile button) - нүүрний дээд мөр
 class AppHeader extends StatelessWidget {
   const AppHeader({super.key, required this.initials, required this.onMenu, required this.onBell, this.signInLabel, this.onSignIn, this.unread = false});
 
@@ -249,7 +241,7 @@ class AppHeader extends StatelessWidget {
   final VoidCallback onMenu;
   final VoidCallback onBell;
 
-  /// Зочин үед «Нэвтрэх» товч
+  /// Зочин үед "Нэвтрэх" товч
   final String? signInLabel;
   final VoidCallback? onSignIn;
   final bool unread;
@@ -309,7 +301,7 @@ class AppHeader extends StatelessWidget {
   }
 }
 
-/// Tead Coach mark (Figma: Coach mark) — 0.4, 0.5 заавар
+/// Tead Coach mark (Figma: Coach mark) - 0.4, 0.5 заавар
 class CoachMark extends StatelessWidget {
   const CoachMark({super.key, required this.title, required this.body, required this.step, required this.gotItLabel, required this.onGotIt, this.skipLabel, this.onSkip});
 
@@ -364,7 +356,7 @@ class CoachMark extends StatelessWidget {
   }
 }
 
-/// Tead Listen button (Figma: Listen button) — «Сонсох»
+/// Tead Listen button (Figma: Listen button) - "Сонсох"
 class ListenButton extends StatelessWidget {
   const ListenButton({super.key, required this.label, required this.onTap, this.playing = false});
 
@@ -400,7 +392,7 @@ class ListenButton extends StatelessWidget {
   }
 }
 
-/// Tead Chat message / AI (Figma: Chat message / AI). [text] null бол «бичиж байна…»
+/// Tead Chat message / AI (Figma: Chat message / AI). [text] null бол "бичиж байна…"
 class AiMessage extends StatelessWidget {
   const AiMessage({super.key, this.text, this.time, this.typingLabel, this.fromUser = false});
 
@@ -475,7 +467,7 @@ class IconCircle32 extends StatelessWidget {
   }
 }
 
-/// Tead AI question progress (Figma: AI question progress) — «Асуулт 3/7»
+/// Tead AI question progress (Figma: AI question progress) - "Асуулт 3/7"
 class AiQuestionProgress extends StatelessWidget {
   const AiQuestionProgress({super.key, required this.label, required this.hint, required this.current, required this.total});
 
@@ -518,9 +510,6 @@ class AiQuestionProgress extends StatelessWidget {
 }
 
 /// Tead Bottom sheet. Жишээ:
-/// ```dart
-/// showTeadSheet(context, title: context.t('save_assessment'), children: [...]);
-/// ```
 Future<T?> showTeadSheet<T>(BuildContext context, {String? title, required List<Widget> children}) {
   return showModalBottomSheet<T>(
     context: context,

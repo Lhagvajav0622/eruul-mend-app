@@ -3,13 +3,6 @@ import 'package:flutter/widgets.dart';
 import '../state/app_state.dart';
 
 /// Огноо, цаг, мөнгө харуулах туслах функцууд (хэлээс хамаарна).
-///
-/// ```dart
-/// context.weekdayShort(d)  // «Пү» / «Thu»
-/// context.dayLabel(d)      // «Пүрэв, 11/12» / «Thu, 11/12»
-/// hhmm(d)                  // «14:00»
-/// money(15000)             // «15,000₮»
-/// ```
 extension FormatX on BuildContext {
   bool get _en => AppScope.of(this).locale.languageCode == 'en';
 
@@ -20,10 +13,10 @@ extension FormatX on BuildContext {
       ? const ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
       : const ['Даваа', 'Мягмар', 'Лхагва', 'Пүрэв', 'Баасан', 'Бямба', 'Ням'])[d.weekday - 1];
 
-  /// «Пүрэв, 11/12»
+  /// "Пүрэв, 11/12"
   String dayLabel(DateTime d) => '${weekdayLong(d)}, ${mmdd(d)}';
 
-  /// «Пү, 11/12 · 14:00»
+  /// "Пү, 11/12 · 14:00"
   String slotLabel(DateTime d) => '${weekdayShort(d)}, ${mmdd(d)} · ${hhmm(d)}';
 
   /// Өнөөдөр / Маргааш / 10 хоног
@@ -39,16 +32,16 @@ extension FormatX on BuildContext {
 
 String two(int n) => n.toString().padLeft(2, '0');
 
-/// «14:00»
+/// "14:00"
 String hhmm(DateTime d) => '${two(d.hour)}:${two(d.minute)}';
 
-/// «11/12»
+/// "11/12"
 String mmdd(DateTime d) => '${two(d.month)}/${two(d.day)}';
 
-/// «2026-12-14» (API-д)
+/// "2026-12-14" (API-д)
 String ymd(DateTime d) => '${d.year}-${two(d.month)}-${two(d.day)}';
 
-/// «15,000₮»
+/// "15,000₮"
 String money(int amount) {
   final s = amount.toString();
   final b = StringBuffer();
@@ -59,7 +52,7 @@ String money(int amount) {
   return '$b₮';
 }
 
-/// Нэрийн эхний үсгүүд: «Др. Бат-Эрдэнэ» → «БЭ»
+/// Нэрийн эхний үсгүүд: "Др. Бат-Эрдэнэ" -> "БЭ"
 String initialsOf(String name) {
   final clean = name.replaceAll(RegExp(r'^(Др\.|Dr\.)\s*'), '');
   final parts = clean.split(RegExp(r'[\s-]+')).where((s) => s.isNotEmpty).toList();

@@ -1,4 +1,4 @@
-// Tead токенууд → Flutter (Dart) + Admin (CSS). i18n → хоёр апп руу хуулна.
+// Tead токенууд -> Flutter (Dart) + Admin (CSS). i18n -> хоёр апп руу хуулна.
 // Ажиллуулах: node tokens/build.mjs
 import { readFileSync, writeFileSync, copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";

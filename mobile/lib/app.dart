@@ -39,7 +39,7 @@ class _EruulMendAppState extends State<EruulMendApp> {
             ],
             theme: buildTheme(Brightness.light, highContrast: s.highContrast),
             darkTheme: buildTheme(Brightness.dark, highContrast: s.highContrast),
-            // Figma Hi-Fi цайвар. «Өндөр ялгарал» асаавал хар дэвсгэр (OB.4, 5.7).
+            // Figma Hi-Fi цайвар. "Өндөр ялгарал" асаавал хар дэвсгэр (OB.4, 5.7).
             themeMode: s.highContrast ? ThemeMode.dark : ThemeMode.light,
             // Хэрэглэгчийн сонгосон үсгийн хэмжээ (утасны тохиргоотой үржигдэнэ)
             builder: (context, child) {

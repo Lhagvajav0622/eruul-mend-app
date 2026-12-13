@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.15 Захиалга цуцлагдлаа — хийх: Khuyagaa
+/// 3.15 Захиалга цуцлагдлаа - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.15 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class CancelledScreen extends StatelessWidget {
   const CancelledScreen({super.key});

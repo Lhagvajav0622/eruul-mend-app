@@ -25,7 +25,7 @@ class SupportText extends StatelessWidget {
   }
 }
 
-/// Tead OTP input (Figma: OTP input) — 6 оронтой код. Нэг нуугдсан TextField + 6 нүд.
+/// Tead OTP input (Figma: OTP input) - 6 оронтой код. Нэг нуугдсан TextField + 6 нүд.
 class OtpInput extends StatefulWidget {
   const OtpInput({super.key, required this.controller, this.length = 6, this.error, this.onCompleted, this.autofocus = true});
 
@@ -126,7 +126,7 @@ class _OtpInputState extends State<OtpInput> {
   }
 }
 
-/// Tead Phone input (Figma: Phone input) — «+976 | 9999 9999»
+/// Tead Phone input (Figma: Phone input) - "+976 | 9999 9999"
 class PhoneInput extends StatelessWidget {
   const PhoneInput({super.key, required this.label, required this.controller, this.helper, this.error, this.autofocus = false, this.onSubmitted});
 
@@ -186,7 +186,7 @@ class PhoneInput extends StatelessWidget {
   }
 }
 
-/// Tead Register input (Figma: Register input) — 2 үсэг + 8 орон (3.8, 5.3b).
+/// Tead Register input (Figma: Register input) - 2 үсэг + 8 орон (3.8, 5.3b).
 /// Үсэг дээр дарахад [onPickLetter] дуудагдана (3.8b үсэг сонгох sheet).
 class RegisterInput extends StatelessWidget {
   const RegisterInput({
@@ -277,7 +277,7 @@ class RegisterInput extends StatelessWidget {
   }
 }
 
-/// Tead Select (Figma: Select) — дарахад [onTap] (sheet нээх г.м.)
+/// Tead Select (Figma: Select) - дарахад [onTap] (sheet нээх г.м.)
 class TeadSelect extends StatelessWidget {
   const TeadSelect({super.key, required this.label, required this.value, this.placeholder, required this.onTap, this.helper});
 
@@ -334,7 +334,7 @@ class TeadSelect extends StatelessWidget {
   }
 }
 
-/// Tead Chat input (Figma: Chat input) — 2.3
+/// Tead Chat input (Figma: Chat input) - 2.3
 class ChatInput extends StatelessWidget {
   const ChatInput({super.key, required this.controller, required this.hint, required this.onSend, this.onMic, this.onAttach});
 
@@ -402,7 +402,7 @@ class ChatInput extends StatelessWidget {
   }
 }
 
-/// Хайлтын талбар (Figma: Input + search icon) — 1.1, 3.1, 3.2, 6.6
+/// Хайлтын талбар (Figma: Input + search icon) - 1.1, 3.1, 3.2, 6.6
 class TeadSearchField extends StatelessWidget {
   const TeadSearchField({super.key, required this.hint, this.controller, this.onChanged, this.onSubmitted, this.autofocus = false});
 
@@ -439,9 +439,6 @@ class TeadSearchField extends StatelessWidget {
 }
 
 /// Регистрийн 2 үсэг сонгох sheet (Figma: 3.8b). Хоёр үсгийг дарааллаар сонгуулна.
-/// ```dart
-/// final letters = await pickRegisterLetters(context, title: ..., labels: [..1-р үсэг, ..2-р үсэг], doneLabel: ...);
-/// ```
 Future<List<String>?> pickRegisterLetters(
   BuildContext context, {
   required String title,

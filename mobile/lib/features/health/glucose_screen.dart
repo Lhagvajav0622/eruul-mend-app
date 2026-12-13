@@ -1,8 +1,8 @@
 import '../../ui.dart';
 import 'health_screen.dart';
 
-/// 4.8 Сахар · үр дүн / 4.7b NFC уншиж дууслаа (`?fresh=1`) — Лхагважав
-/// Сүүлийн хэмжилт, 8 цагийн график (3.9–10 хэвийн бүс), түүх.
+/// 4.8 Сахар · үр дүн / 4.7b NFC уншиж дууслаа (`?fresh=1`) - Лхагважав
+/// Сүүлийн хэмжилт, 8 цагийн график (3.9-10 хэвийн бүс), түүх.
 class GlucoseScreen extends StatefulWidget {
   const GlucoseScreen({super.key});
 
@@ -66,7 +66,7 @@ class _GlucoseScreenState extends State<GlucoseScreen> {
   }
 }
 
-/// 8 цагийн график: хэвийн бүс (3.9–10) brand-subtle, цэгүүд brand
+/// 8 цагийн график: хэвийн бүс (3.9-10) brand-subtle, цэгүүд brand
 class _GlucoseChart extends StatelessWidget {
   const _GlucoseChart({required this.readings});
 

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.2b Миний эмүүд — Лхагважав
+/// 4.2b Миний эмүүд - Лхагважав
 /// Эм бүрийн өнөөдрийн төлөв: уусан / одоо уух / удахгүй (сануулгатай) / алгассан.
 class MyMedsScreen extends StatefulWidget {
   const MyMedsScreen({super.key});
@@ -31,7 +31,7 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
     setState(() => _data = _load());
   }
 
-  /// «Өдөрт 1 · 08:00» эсвэл «5 хоног · 08:00, 13:00»
+  /// "Өдөрт 1 · 08:00" эсвэл "5 хоног · 08:00, 13:00"
   String _dosage(Medication m) {
     final times = m.times.join(', ');
     if (m.startDate != null && m.endDate != null) {

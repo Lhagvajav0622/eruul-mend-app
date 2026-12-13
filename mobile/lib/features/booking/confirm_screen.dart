@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.9 Захиалгаа шалгах — хийх: Khuyagaa
+/// 3.9 Захиалгаа шалгах - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.9 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class ConfirmScreen extends StatelessWidget {
   const ConfirmScreen({super.key});

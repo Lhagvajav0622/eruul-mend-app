@@ -37,7 +37,7 @@ class IconCircle extends StatelessWidget {
   final Color? background;
   final Color? color;
 
-  /// Дугуй биш, 8–12 радиустай дөрвөлжин
+  /// Дугуй биш, 8-12 радиустай дөрвөлжин
   final bool square;
 
   @override
@@ -109,7 +109,7 @@ class NoteRow extends StatelessWidget {
   }
 }
 
-/// Саарал дэвсгэртэй жагсаалт карт (2.5 «103 руу залга», 2.7 «Тэр болтол» г.м.)
+/// Саарал дэвсгэртэй жагсаалт карт (2.5 "103 руу залга", 2.7 "Тэр болтол" г.м.)
 class BulletCard extends StatelessWidget {
   const BulletCard({super.key, required this.items});
 
@@ -135,7 +135,7 @@ class BulletCard extends StatelessWidget {
   }
 }
 
-/// Tead Package card (Figma: Package card) — икон + гарчиг + тайлбар + сум
+/// Tead Package card (Figma: Package card) - икон + гарчиг + тайлбар + сум
 class PackageCard extends StatelessWidget {
   const PackageCard({super.key, required this.title, this.subtitle, this.icon = TeadIcons.clipboardList, this.onTap, this.trailing});
 
@@ -175,7 +175,7 @@ class PackageCard extends StatelessWidget {
   }
 }
 
-/// Tead Hospital card · Compact (Figma: Hospital card) — гарчиг + дэд мөр + сум
+/// Tead Hospital card · Compact (Figma: Hospital card) - гарчиг + дэд мөр + сум
 class HospitalCard extends StatelessWidget {
   const HospitalCard({super.key, required this.title, this.subtitle, this.onTap, this.selected = false, this.leading, this.trailing});
 
@@ -217,7 +217,7 @@ class HospitalCard extends StatelessWidget {
 
 enum UrgencyLevel { emergency, urgent, soon, selfCare }
 
-/// Tead Urgency card (Figma: Urgency card) — AI үнэлгээний дүн (2.5–2.9)
+/// Tead Urgency card (Figma: Urgency card) - AI үнэлгээний дүн (2.5-2.9)
 class UrgencyCard extends StatelessWidget {
   const UrgencyCard({
     super.key,
@@ -232,7 +232,7 @@ class UrgencyCard extends StatelessWidget {
 
   final UrgencyLevel level;
 
-  /// Хэмжүүрийн хажуудах жижиг шошго («Өнөөдөр үзүүл»)
+  /// Хэмжүүрийн хажуудах жижиг шошго ("Өнөөдөр үзүүл")
   final String levelLabel;
   final String title;
   final String body;
@@ -313,7 +313,7 @@ class UrgencyCard extends StatelessWidget {
   }
 }
 
-/// Tead Emergency banner · Inline (Figma: Emergency banner) — «Амь насанд аюултай бол 103»
+/// Tead Emergency banner · Inline (Figma: Emergency banner) - "Амь насанд аюултай бол 103"
 class EmergencyBanner extends StatelessWidget {
   const EmergencyBanner({super.key, required this.text, required this.onCall});
 
@@ -354,7 +354,7 @@ class EmergencyBanner extends StatelessWidget {
   }
 }
 
-/// Tead Symptom check card (Figma: Symptom check card) — нүүрний «Бие тань тавгүй байна уу?»
+/// Tead Symptom check card (Figma: Symptom check card) - нүүрний "Бие тань тавгүй байна уу?"
 class SymptomCheckCard extends StatelessWidget {
   const SymptomCheckCard({super.key, required this.title, required this.description, required this.buttonLabel, required this.onPressed});
 
@@ -405,12 +405,7 @@ class SymptomCheckCard extends StatelessWidget {
 
 enum MedState { upcoming, due, taken, missed }
 
-/// Tead Medication card (Figma: Medication card) — 4.2b, 4.5
-///
-/// - taken: ногоон икон + «✓ Уусан 08:05» шошго
-/// - due: шар дэвсгэр, «Одоо уух цаг» + «✓ Уусан» товч ([onAction])
-/// - upcoming: цэнхэр икон + сануулгын switch ([reminder], [onReminder])
-/// - missed: улаан икон + «● Алгассан» шошго
+/// Tead Medication card (Figma: Medication card) - 4.2b, 4.5
 class MedicationCard extends StatelessWidget {
   const MedicationCard({
     super.key,
@@ -427,11 +422,11 @@ class MedicationCard extends StatelessWidget {
   final String name;
   final String dosage;
 
-  /// Цагийн мөр: «08:00», «Одоо уух цаг», «Сануулга 20:00»
+  /// Цагийн мөр: "08:00", "Одоо уух цаг", "Сануулга 20:00"
   final String time;
   final MedState state;
 
-  /// Шошго эсвэл товчны текст: «Уусан 08:05», «Уусан», «Алгассан»
+  /// Шошго эсвэл товчны текст: "Уусан 08:05", "Уусан", "Алгассан"
   final String? statusLabel;
   final VoidCallback? onAction;
   final bool? reminder;
@@ -517,7 +512,7 @@ class MedicationCard extends StatelessWidget {
   }
 }
 
-/// Tead Home widget (Figma: Home widget) — нүүрний жижиг карт (1.2)
+/// Tead Home widget (Figma: Home widget) - нүүрний жижиг карт (1.2)
 class HomeWidget extends StatelessWidget {
   const HomeWidget({super.key, required this.icon, required this.label, required this.value, required this.caption, this.onTap});
 
@@ -550,7 +545,7 @@ class HomeWidget extends StatelessWidget {
 
 enum GlucoseLevel { normal, high, low }
 
-/// Tead Glucose card (Figma: Glucose card) — 1.2, 4.8
+/// Tead Glucose card (Figma: Glucose card) - 1.2, 4.8
 class GlucoseCard extends StatelessWidget {
   const GlucoseCard({
     super.key,
@@ -706,7 +701,7 @@ class TeadAlert extends StatelessWidget {
   }
 }
 
-/// Tead Empty state (Figma: Empty state) — 6.x
+/// Tead Empty state (Figma: Empty state) - 6.x
 class EmptyState extends StatelessWidget {
   const EmptyState({super.key, required this.icon, required this.title, this.body, this.action, this.iconColor, this.iconBackground});
 
@@ -772,7 +767,7 @@ class InfoRow extends StatelessWidget {
   }
 }
 
-/// Хураангуй карт: «Огноо — Пү, 11/12 · 14:00» мөрүүд, хооронд нь зураас (3.4, 3.11, 3.13, 4.3d г.м.)
+/// Хураангуй карт: "Огноо - Пү, 11/12 · 14:00" мөрүүд, хооронд нь зураас (3.4, 3.11, 3.13, 4.3d г.м.)
 class SummaryCard extends StatelessWidget {
   const SummaryCard({super.key, required this.rows, this.dashed = false});
 

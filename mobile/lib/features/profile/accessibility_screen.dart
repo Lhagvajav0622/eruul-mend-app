@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.7 Хүртээмж — хийх: Dashka
+/// 5.7 Хүртээмж - хийх: Dashka
 /// Figma Hi-Fi дээрх 5.7 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class AccessibilityScreen extends StatelessWidget {
   const AccessibilityScreen({super.key});

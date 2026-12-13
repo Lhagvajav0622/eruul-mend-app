@@ -64,7 +64,7 @@ h1, h2, h3 { margin: 0; }
 .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--icon-secondary); }
 .search-box input { padding-left: 38px; }
 
-/* Шүүлтүүрийн «Тасаг: Бүгд ▾» */
+/* Шүүлтүүрийн "Тасаг: Бүгд ▾" */
 .filter { display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 8px 0 12px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--bg-surface); }
 .filter span { color: var(--text-secondary); }
 .filter select, .filter input { border: 0; background: none; font: inherit; font-weight: 600; color: var(--text-primary); min-height: 38px; cursor: pointer; }

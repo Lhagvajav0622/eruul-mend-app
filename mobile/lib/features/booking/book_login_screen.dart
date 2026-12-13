@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.0 Нэвтрэх — хийх: Khuyagaa
+/// 3.0 Нэвтрэх - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.0 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class BookLoginScreen extends StatelessWidget {
   const BookLoginScreen({super.key});

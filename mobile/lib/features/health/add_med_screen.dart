@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.3 Эм нэмэх (4 алхам: 4.3 нэр · 4.3b тун · 4.3c дүрс · 4.3d шалгах) — Лхагважав
+/// 4.3 Эм нэмэх (4 алхам: 4.3 нэр · 4.3b тун · 4.3c дүрс · 4.3d шалгах) - Лхагважав
 class AddMedScreen extends StatefulWidget {
   const AddMedScreen({super.key});
 
@@ -128,7 +128,7 @@ class _AddMedScreenState extends State<AddMedScreen> {
             label: context.t('scan_the_label_with_camera'),
             type: TeadButtonType.secondary,
             icon: Icons.photo_camera_outlined,
-            // Камерын OCR (google_mlkit_text_recognition) — дараа нэмнэ
+            // Камерын OCR (google_mlkit_text_recognition) - дараа нэмнэ
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('scan_the_label_with_camera')))),
           ),
           _label('form'),

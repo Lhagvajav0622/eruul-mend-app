@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.1 AI зөвлөгөө — хийх: Namjilmaa
+/// 2.1 AI зөвлөгөө - хийх: Namjilmaa
 /// Figma Hi-Fi дээрх 2.1 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class AiHomeScreen extends StatelessWidget {
   const AiHomeScreen({super.key});

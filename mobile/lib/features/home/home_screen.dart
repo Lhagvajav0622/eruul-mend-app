@@ -8,9 +8,8 @@ import '../../data/models.dart';
 import '../../widgets/section_header.dart';
 import '../../widgets/tead_button.dart';
 
-/// 1.1 / 1.2 Нүүр — Anujin.
+/// 1.1 / 1.2 Нүүр - Anujin.
 /// Энэ нь эхлэл: Symptom check card + 2 widget (дараагийн үзлэг, өнөөдрийн эм) API-аас уншдаг.
-/// TODO(Anujin): Figma 1.2-ийн дагуу Profile button, мэдэгдэл, Багцууд нэмэх.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -38,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final c = context.colors;
     return ListView(
-      // Доод 160 — floating tab bar-ын доор контент далдлагдахгүйн тулд
+      // Доод 160 - floating tab bar-ын доор контент далдлагдахгүйн тулд
       padding: const EdgeInsets.fromLTRB(TeadSize.spaceScreenX, TeadSize.spaceScreenX, TeadSize.spaceScreenX, 160),
       children: [
         // Symptom check card
@@ -93,7 +92,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-/// Home widget (Figma: Medication → Home widget)
+/// Home widget (Figma: Medication -> Home widget)
 class _Widget extends StatelessWidget {
   const _Widget({required this.icon, required this.label, required this.value, required this.detail});
 

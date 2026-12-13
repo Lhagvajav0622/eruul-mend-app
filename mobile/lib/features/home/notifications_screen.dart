@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 1.3 Мэдэгдэл — хийх: Anujin
+/// 1.3 Мэдэгдэл - хийх: Anujin
 /// Figma Hi-Fi дээрх 1.3 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});

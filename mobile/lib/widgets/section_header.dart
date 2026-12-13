@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-/// Tead Section header: гарчиг + баруун талд «Бүгд» гэх мэт холбоос
+/// Tead Section header: гарчиг + баруун талд "Бүгд" гэх мэт холбоос
 class SectionHeader extends StatelessWidget {
   const SectionHeader({super.key, required this.title, this.action, this.onAction});
 

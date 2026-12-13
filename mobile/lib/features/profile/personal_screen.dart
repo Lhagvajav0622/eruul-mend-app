@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.2 Хувийн мэдээлэл — хийх: Dashka
+/// 5.2 Хувийн мэдээлэл - хийх: Dashka
 /// Figma Hi-Fi дээрх 5.2 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class PersonalScreen extends StatelessWidget {
   const PersonalScreen({super.key});

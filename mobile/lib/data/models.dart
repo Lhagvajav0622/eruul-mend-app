@@ -18,7 +18,7 @@ class User {
         email: j['email'] as String?,
       );
 
-  /// «УБ95031212»
+  /// "УБ95031212"
   final String? registerNo;
 
   /// female | male

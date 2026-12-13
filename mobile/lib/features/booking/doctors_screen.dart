@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.3 Эмч сонгох — хийх: Khuyagaa
+/// 3.3 Эмч сонгох - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.3 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class DoctorsScreen extends StatelessWidget {
   const DoctorsScreen({super.key});

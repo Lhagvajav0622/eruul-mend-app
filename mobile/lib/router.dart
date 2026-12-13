@@ -55,17 +55,8 @@ import 'features/profile/profile_screen.dart';
 import 'features/states/no_internet_screen.dart';
 import 'ui.dart';
 
-/// Бүх дэлгэцийн зам (route). Дэлгэц бүр өөрийн файлтай — хүн бүр зөвхөн өөрийн файлаа солино,
+/// Бүх дэлгэцийн зам (route). Дэлгэц бүр өөрийн файлтай - хүн бүр зөвхөн өөрийн файлаа солино,
 /// энэ файлыг өөрчлөх шаардлагагүй.
-///
-/// Хаана юу байх:
-///   /onboarding/...  0 · Эхлэл           — Namjilmaa
-///   /home/...        1 · Нүүр             — Anujin
-///   /ai/...          2 · AI зөвлөгөө      — Namjilmaa
-///   /book/...        3 · Цаг захиалга     — Khuyagaa
-///   /health/...      4 · Эрүүл мэнд       — Лхагважав (4.1–4.3, 4.7–4.8), Dashka (4.4–4.6)
-///   /profile/...     5 · Профайл          — Dashka
-///   /login, /verify  Нэвтрэх, код         — Лхагважав (base)
 GoRoute _r(String path, Widget screen, {List<RouteBase> routes = const []}) =>
     GoRoute(path: path, builder: (_, __) => screen, routes: routes);
 

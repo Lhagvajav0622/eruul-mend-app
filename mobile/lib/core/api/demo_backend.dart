@@ -2,7 +2,6 @@ import 'api_client.dart';
 
 /// Backend асаалгүйгээр апп-ыг туршихад зориулсан түр өгөгдөл (Figma Hi-Fi-гийн жишээ өгөгдөлтэй ижил).
 /// Chrome дээр (`flutter run -d chrome`) API_URL өгөөгүй бол автоматаар энэ ажиллана.
-/// Жинхэнэ backend ашиглах бол: `flutter run --dart-define=API_URL=http://localhost:3000`
 class DemoBackend {
   DemoBackend._();
   static final instance = DemoBackend._();

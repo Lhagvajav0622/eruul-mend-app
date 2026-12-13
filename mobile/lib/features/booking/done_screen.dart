@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.11 Амжилттай — хийх: Khuyagaa
+/// 3.11 Амжилттай - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.11 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class DoneScreen extends StatelessWidget {
   const DoneScreen({super.key});

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 6.6 Хайлт олдсонгүй — хийх: Dashka
+/// 6.6 Хайлт олдсонгүй - хийх: Dashka
 /// Бусад дэлгэцийн дотор харагддаг хэсэг (Scaffold-гүй). Constructor-ийг өөрчлөхгүй.
 class NoResultsView extends StatelessWidget {
   const NoResultsView({super.key, required this.query, this.onAskAi});

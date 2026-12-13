@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 6.5 Интернэт алга — хийх: Dashka
+/// 6.5 Интернэт алга - хийх: Dashka
 /// Figma Hi-Fi дээрх 6.5 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class NoInternetScreen extends StatelessWidget {
   const NoInternetScreen({super.key});

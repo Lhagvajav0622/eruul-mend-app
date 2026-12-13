@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.5 Огноо, цаг — хийх: Khuyagaa
+/// 3.5 Огноо, цаг - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.5 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class TimeScreen extends StatelessWidget {
   const TimeScreen({super.key});

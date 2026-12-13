@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.1 Цаг авах — хийх: Khuyagaa
+/// 3.1 Цаг авах - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.1 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class BookHomeScreen extends StatelessWidget {
   const BookHomeScreen({super.key});

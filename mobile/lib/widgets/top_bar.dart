@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-/// Tead Top bar (Figma: Navigation → Top bar). Буцах товч автоматаар.
+/// Tead Top bar (Figma: Navigation -> Top bar). Буцах товч автоматаар.
 class TopBar extends StatelessWidget implements PreferredSizeWidget {
   const TopBar({super.key, required this.title, this.actions, this.showBack = true});
 

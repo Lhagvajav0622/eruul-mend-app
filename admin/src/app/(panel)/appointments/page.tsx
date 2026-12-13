@@ -8,7 +8,7 @@ import { Page, StatusBadge, Urgency } from "@/components/ui";
 const today = () => new Date(Date.now() + 8 * 3600_000).toISOString().slice(0, 10);
 const time = (iso: string) => new Date(iso).toLocaleTimeString("mn-MN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ulaanbaatar" });
 
-/** A3 Цаг захиалгууд — ажилладаг ЖИШЭЭ (шүүлтүүр + хүснэгт + төлөв солих). TODO(Anujin): Figma A3-ийн дагуу шүүлтүүр, drawer (A4). */
+/** A3 Цаг захиалгууд - ажилладаг ЖИШЭЭ (шүүлтүүр + хүснэгт + төлөв солих). TODO(Anujin): Figma A3-ийн дагуу шүүлтүүр, drawer (A4). */
 export default function Appointments() {
   const [date, setDate] = useState(today());
   const [status, setStatus] = useState("");

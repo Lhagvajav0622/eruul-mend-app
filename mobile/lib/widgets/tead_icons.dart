@@ -1,9 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-/// Figma-гийн `Icon/<нэр>` (Lucide) → Flutter icon. Figma-тай ижил Lucide icon ашиглана.
+/// Figma-гийн `Icon/<нэр>` (Lucide) -> Flutter icon. Figma-тай ижил Lucide icon ашиглана.
 /// Figma дээр `Icon/heart-pulse` гэж байвал кодонд `TeadIcons.heartPulse`.
-/// Энд байхгүй icon хэрэгтэй бол шууд `LucideIcons.<нэр>` ашиглаж болно.
 abstract final class TeadIcons {
   static const IconData alertCircle = LucideIcons.circleAlert;
   static const IconData alertTriangle = LucideIcons.triangleAlert;

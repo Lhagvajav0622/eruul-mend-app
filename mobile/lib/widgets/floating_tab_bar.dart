@@ -5,7 +5,7 @@ import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
 
 /// Tead Floating tab bar: 3 tab (Нүүр, Цаг авах, Эрүүл мэнд) + тусдаа AI товч.
-/// Профайл tab-д байхгүй — Нүүрний зүүн дээд Profile button → Цэс.
+/// Профайл tab-д байхгүй - Нүүрний зүүн дээд Profile button -> Цэс.
 class FloatingTabBar extends StatelessWidget {
   const FloatingTabBar({super.key, required this.index, required this.onTap});
 

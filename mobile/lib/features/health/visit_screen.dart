@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.5 Үзлэгийн дэлгэрэнгүй — хийх: Dashka
+/// 4.5 Үзлэгийн дэлгэрэнгүй - хийх: Dashka
 /// Figma Hi-Fi дээрх 4.5 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class VisitScreen extends StatelessWidget {
   const VisitScreen({super.key});

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.2 Чиглэл сонгох — хийх: Khuyagaa
+/// 3.2 Чиглэл сонгох - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.2 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class SpecialtyScreen extends StatelessWidget {
   const SpecialtyScreen({super.key});

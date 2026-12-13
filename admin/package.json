@@ -2,7 +2,7 @@
   "name": "eruul-mend-admin",
   "version": "0.1.0",
   "private": true,
-  "description": "Эрүүл мэнд — эмнэлгийн веб самбар (Next.js)",
+  "description": "Эрүүл мэнд - эмнэлгийн веб самбар (Next.js)",
   "scripts": {
     "dev": "next dev -p 3001",
     "build": "next build",

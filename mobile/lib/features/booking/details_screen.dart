@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.8 Таны мэдээлэл — хийх: Khuyagaa
+/// 3.8 Таны мэдээлэл - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.8 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class DetailsScreen extends StatelessWidget {
   const DetailsScreen({super.key});

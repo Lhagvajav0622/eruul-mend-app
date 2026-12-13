@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.10 Төлбөр — хийх: Khuyagaa
+/// 3.10 Төлбөр - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.10 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class PayScreen extends StatelessWidget {
   const PayScreen({super.key});

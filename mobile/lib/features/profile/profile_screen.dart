@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.1 Профайл — хийх: Dashka
+/// 5.1 Профайл - хийх: Dashka
 /// Figma Hi-Fi дээрх 5.1 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});

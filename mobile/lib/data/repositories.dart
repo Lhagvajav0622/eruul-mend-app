@@ -13,7 +13,7 @@ class Api {
   Future<Map<String, dynamic>> requestOtp(String phone) async =>
       await _c.post('/api/auth/otp/request', {'phone': phone}) as Map<String, dynamic>;
 
-  /// Код шалгах → token буцаана
+  /// Код шалгах -> token буцаана
   Future<({String token, User user, bool isNew})> verifyOtp(String phone, String code) async {
     final j = await _c.post('/api/auth/otp/verify', {'phone': phone, 'code': code}) as Map<String, dynamic>;
     return (token: j['token'] as String, user: User.fromJson(j['user'] as Map<String, dynamic>), isNew: j['isNew'] as bool);
@@ -86,7 +86,7 @@ class Api {
     return created;
   }
 
-  // ---------- Эм (4.2–4.3) ----------
+  // ---------- Эм (4.2-4.3) ----------
   Future<({int taken, int total, List<MedDose> doses})> medsToday([String? date]) async {
     final j = await _c.get('/api/medications/today', query: {if (date != null) 'date': date}) as Map<String, dynamic>;
     final doses = (j['groups'] as List)
@@ -108,7 +108,7 @@ class Api {
   /// Эм нэмэх (4.3). Талбарууд: name, form, strength, times, asNeeded, endDate, shape, color, note, reminder
   Future<void> addMedication(Map<String, dynamic> med) => _c.post('/api/medications', med);
 
-  // ---------- Сахар (4.7–4.8) ----------
+  // ---------- Сахар (4.7-4.8) ----------
   Future<List<GlucoseReading>> glucose({int hours = 8}) async {
     final j = await _c.get('/api/glucose', query: {'hours': '$hours'}) as Map<String, dynamic>;
     return (j['readings'] as List).map((e) => GlucoseReading.fromJson(e as Map<String, dynamic>)).toList();

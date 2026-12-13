@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.6 Шинжилгээний хариу — хийх: Dashka
+/// 4.6 Шинжилгээний хариу - хийх: Dashka
 /// Figma Hi-Fi дээрх 4.6 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class LabsScreen extends StatelessWidget {
   const LabsScreen({super.key});

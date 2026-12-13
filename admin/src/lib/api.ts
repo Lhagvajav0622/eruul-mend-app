@@ -1,4 +1,4 @@
-// Backend API-г дуудах туслах. next.config.ts-ийн rewrite-аар /api → backend.
+// Backend API-г дуудах туслах. next.config.ts-ийн rewrite-аар /api -> backend.
 export class ApiError extends Error {
   constructor(
     public status: number,

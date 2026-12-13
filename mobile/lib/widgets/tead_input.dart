@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-/// Tead Input (Figma: Inputs → Input). Label + талбар + support text (икон, fill width).
+/// Tead Input (Figma: Inputs -> Input). Label + талбар + support text (икон, fill width).
 class TeadInput extends StatelessWidget {
   const TeadInput({
     super.key,
@@ -22,7 +22,7 @@ class TeadInput extends StatelessWidget {
   final TextEditingController? controller;
   final String? hint;
 
-  /// Туслах текст — Tead дүрмээр үргэлж харагдана
+  /// Туслах текст - Tead дүрмээр үргэлж харагдана
   final String? helper;
 
   /// Алдаа байвал helper-ийн оронд улаанаар

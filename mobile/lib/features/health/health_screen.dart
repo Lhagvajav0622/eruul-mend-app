@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.1 Эрүүл мэнд (Эрүүл мэнд tab) — Лхагважав
+/// 4.1 Эрүүл мэнд (Эрүүл мэнд tab) - Лхагважав
 class HealthScreen extends StatefulWidget {
   const HealthScreen({super.key});
 
@@ -113,7 +113,7 @@ class GlucoseCardFor extends StatelessWidget {
       nfcLabel: context.t('scan_nfc'),
       onNfc: () => context.push('/health/glucose/scan'),
       listenLabel: context.t('listen'),
-      // Дуугаар уншуулах (flutter_tts) — дараа нэмнэ
+      // Дуугаар уншуулах (flutter_tts) - дараа нэмнэ
       onListen: () => ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('${reading.value.toStringAsFixed(1)} ${context.t('mmol_l')}')),
       ),

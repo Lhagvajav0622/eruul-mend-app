@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// OB.4 Уншихад тохируулах — хийх: Namjilmaa
+/// OB.4 Уншихад тохируулах - хийх: Namjilmaa
 /// Figma Hi-Fi дээрх OB.4 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class ReadingScreen extends StatelessWidget {
   const ReadingScreen({super.key});

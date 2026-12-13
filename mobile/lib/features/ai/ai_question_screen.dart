@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.4 Нэмэлт асуулт — хийх: Namjilmaa
+/// 2.4 Нэмэлт асуулт - хийх: Namjilmaa
 /// Figma Hi-Fi дээрх 2.4 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class AiQuestionScreen extends StatelessWidget {
   const AiQuestionScreen({super.key});

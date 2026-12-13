@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.17 Цаг шилжүүлэх — хийх: Khuyagaa
+/// 3.17 Цаг шилжүүлэх - хийх: Khuyagaa
 /// Figma Hi-Fi дээрх 3.17 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class RescheduleScreen extends StatelessWidget {
   const RescheduleScreen({super.key});

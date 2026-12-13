@@ -1,4 +1,4 @@
-# Эрүүл мэнд — Frontend
+# Эрүүл мэнд - Frontend
 
 | Хавтас | Юу | Технологи |
 |---|---|---|
@@ -44,9 +44,9 @@ npm run dev        # http://localhost:3001
 
 - Өнгө, үсэг, зайг **зөвхөн** токеноос: Flutter `context.colors.bgBrand`, `TeadText.bodyMedium`; вэб `var(--bg-brand)`, `.t-body-medium`. Hex бичихгүй.
 - Текстийг **зөвхөн** `i18n/*.json`-оос: Flutter `context.t('check_symptoms')`, вэб `t("check_symptoms")`.
-- `tokens.g.dart`, `tokens.css`, `mobile/assets/i18n`, `admin/src/i18n`-ийг гараар засахгүй — `tokens/` эсвэл `i18n/`-ийг засаад `node tokens/build.mjs`.
+- `tokens.g.dart`, `tokens.css`, `mobile/assets/i18n`, `admin/src/i18n`-ийг гараар засахгүй - `tokens/` эсвэл `i18n/`-ийг засаад `node tokens/build.mjs`.
 - Дэлгэц бүр `mobile/lib/features/<хэсэг>/` дотор өөрийн файлтай, файлын дээд мөрөнд Figma-гийн дугаар бий. Хүн бүр зөвхөн өөрийн файлыг солино; `router.dart`-ийг өөрчлөх шаардлагагүй.
-- Дэлгэцийн эхэнд ганц мөр: `import '../../ui.dart';` — Flutter, go_router, Tead өнгө/үсэг, `context.t`, API, бүх Tead widget (`TeadPage`, `TeadButton`, `TeadListItem`, `UrgencyCard` …) орсон.
-- `main` руу шууд push хийхгүй — branch → Pull Request → review.
+- Дэлгэцийн эхэнд ганц мөр: `import '../../ui.dart';` - Flutter, go_router, Tead өнгө/үсэг, `context.t`, API, бүх Tead widget (`TeadPage`, `TeadButton`, `TeadListItem`, `UrgencyCard` …) орсон.
+- `main` руу шууд push хийхгүй - branch -> Pull Request -> review.
 
-Бүрэн заавар, хэн юу хийх: багийн «Frontend заавар» баримт.
+Бүрэн заавар, хэн юу хийх: багийн "Frontend заавар" баримт.

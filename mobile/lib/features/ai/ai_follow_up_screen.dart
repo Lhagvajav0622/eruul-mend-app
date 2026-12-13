@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.10 Дээрдсэн үү? — хийх: Namjilmaa
+/// 2.10 Дээрдсэн үү? - хийх: Namjilmaa
 /// Figma Hi-Fi дээрх 2.10 frame-ийг харж энэ файлыг бүхэлд нь солино.
 class AiFollowUpScreen extends StatelessWidget {
   const AiFollowUpScreen({super.key});
