@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// 4.2 Эм · өнөөдөр — Лхагважав
-/// 7 хоногийн өдөр сонгоод тухайн өдрийн эмийн хуваарь. «Уусан» / «Алгасах» дарж тэмдэглэнэ.
+/// 4.2 Эм · өнөөдөр - Лхагважав
+/// 7 хоногийн өдөр сонгоод тухайн өдрийн эмийн хуваарь. "Уусан" / "Алгасах" дарж тэмдэглэнэ.
 class MedsTodayScreen extends StatefulWidget {
   const MedsTodayScreen({super.key});
 
@@ -92,7 +92,7 @@ class _MedsTodayScreenState extends State<MedsTodayScreen> {
   }
 }
 
-/// Med log row (Figma: Med log row) — To take / Taken / Skipped
+/// Med log row (Figma: Med log row) - To take / Taken / Skipped
 class _MedLogRow extends StatelessWidget {
   const _MedLogRow({required this.dose, required this.onTaken, required this.onSkip});
 

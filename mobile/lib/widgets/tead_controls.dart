@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
 
-/// Tead Tag (Figma: Tag). Сонгогдох боломжтой шошго, жишээ нь «Аа Том».
+/// Tead Tag (Figma: Tag). Сонгогдох боломжтой шошго, жишээ нь "Аа Том".
 class TeadTag extends StatelessWidget {
   const TeadTag({super.key, required this.label, this.selected = false, this.onTap, this.icon, this.large = false, this.expand = false});
 
@@ -108,7 +108,7 @@ class TeadBadge extends StatelessWidget {
   }
 }
 
-/// Tead Date chip (Figma: Date chip) — 3.5 Огноо, цаг. «Лх / 28»
+/// Tead Date chip (Figma: Date chip) - 3.5 Огноо, цаг. "Лх / 28"
 class DateChip extends StatelessWidget {
   const DateChip({super.key, required this.weekday, required this.day, this.selected = false, this.disabled = false, this.onTap});
 
@@ -153,7 +153,7 @@ class DateChip extends StatelessWidget {
   }
 }
 
-/// Tead Time slot (Figma: Time slot) — «14:30»
+/// Tead Time slot (Figma: Time slot) - "14:30"
 class TimeSlot extends StatelessWidget {
   const TimeSlot({super.key, required this.time, this.selected = false, this.disabled = false, this.onTap});
 
@@ -196,7 +196,7 @@ class TimeSlot extends StatelessWidget {
   }
 }
 
-/// Tead Toggle (Figma: Toggle item → Control). 44×24
+/// Tead Toggle (Figma: Toggle item -> Control). 44×24
 class TeadSwitch extends StatelessWidget {
   const TeadSwitch({super.key, required this.value, this.onChanged});
 
@@ -311,7 +311,7 @@ class TeadProgressBar extends StatelessWidget {
   }
 }
 
-/// Tead Stepper (Figma: Stepper) — 3.x захиалгын алхам, 4.3 эм нэмэх.
+/// Tead Stepper (Figma: Stepper) - 3.x захиалгын алхам, 4.3 эм нэмэх.
 class TeadStepper extends StatelessWidget {
   const TeadStepper({super.key, required this.steps, required this.current});
 
@@ -371,7 +371,7 @@ class TeadStepper extends StatelessWidget {
   }
 }
 
-/// Tead Option card (Figma: Option card) — радио сонголттой карт (OB.3).
+/// Tead Option card (Figma: Option card) - радио сонголттой карт (OB.3).
 class OptionCard extends StatelessWidget {
   const OptionCard({super.key, required this.title, this.subtitle, required this.selected, required this.onTap, this.multi = false});
 
@@ -435,7 +435,7 @@ class OptionCard extends StatelessWidget {
   }
 }
 
-/// Tead Pain scale (Figma: Pain scale) — 2.4. 0..10
+/// Tead Pain scale (Figma: Pain scale) - 2.4. 0..10
 class PainScale extends StatelessWidget {
   const PainScale({super.key, required this.title, required this.value, required this.onChanged, this.minLabel, this.maxLabel});
 
@@ -498,7 +498,7 @@ class PainScale extends StatelessWidget {
   }
 }
 
-/// Segment control (Figma: Segment) — «Шинэ цаг | Миний захиалгууд»
+/// Segment control (Figma: Segment) - "Шинэ цаг | Миний захиалгууд"
 class TeadSegment extends StatelessWidget {
   const TeadSegment({super.key, required this.labels, required this.index, required this.onChanged});
 

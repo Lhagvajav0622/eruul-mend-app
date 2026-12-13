@@ -1,8 +1,7 @@
 import '../../ui.dart';
 
-/// 4.7 Сахар · NFC уншуулах — Лхагважав
-/// Жинхэнэ NFC уншихад nfc_manager package хэрэгтэй — дараа нэмнэ. Одоогоор 3 секундын дараа
-/// жишээ утга (6.8) хадгалаад 4.7b руу шилжинэ.
+/// 4.7 Сахар · NFC уншуулах - Лхагважав
+/// Жинхэнэ NFC уншихад nfc_manager package хэрэгтэй - дараа нэмнэ. Одоогоор 3 секундын дараа
 class GlucoseScanScreen extends StatefulWidget {
   const GlucoseScanScreen({super.key});
 

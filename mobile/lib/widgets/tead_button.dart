@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
 
-/// destructive — улаан дэвсгэртэй, danger — улаан текст (Tertiary + Destructive)
+/// destructive - улаан дэвсгэртэй, danger - улаан текст (Tertiary + Destructive)
 enum TeadButtonType { primary, secondary, tertiary, destructive, danger }
 
-/// Tead Button (Figma: Buttons → Button). Өндөр 48 (xl) — touch target ≥ 44.
+/// Tead Button (Figma: Buttons -> Button). Өндөр 48 (xl) - touch target ≥ 44.
 class TeadButton extends StatelessWidget {
   const TeadButton({
     super.key,

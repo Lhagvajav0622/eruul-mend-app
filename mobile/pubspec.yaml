@@ -1,5 +1,5 @@
 name: eruul_mend
-description: Эрүүл мэнд — AI зөвлөгөө, цаг захиалга, эм, сахар (харааны бэрхшээлтэй хэрэглэгчид зориулсан)
+description: Эрүүл мэнд - AI зөвлөгөө, цаг захиалга, эм, сахар (харааны бэрхшээлтэй хэрэглэгчид зориулсан)
 publish_to: "none"
 version: 0.1.0+1
 
@@ -12,6 +12,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   go_router: ^14.6.2
+  lucide_icons_flutter: ^4.0.5
   http: ^1.2.2
   shared_preferences: ^2.3.3
   url_launcher: ^6.3.1

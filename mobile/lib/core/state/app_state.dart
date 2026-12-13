@@ -71,7 +71,7 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Онбордингийн OB.3-т сонгосон «Хэнд зориулж» (myself, child, elderly, chronic)
+  /// Онбордингийн OB.3-т сонгосон "Хэнд зориулж" (myself, child, elderly, chronic)
   Set<String> get audience => (_prefs.getStringList('audience') ?? const []).toSet();
 
   void setAudience(Set<String> v) {

@@ -5,11 +5,6 @@ import 'tead_icons.dart';
 import 'tead_layout.dart';
 
 /// Tead List item (Figma: List item). Leading = Icon эсвэл Avatar.
-///
-/// ```dart
-/// TeadListItem(title: 'Др. Бат-Эрдэнэ', subtitle: 'Дотрын · УНТЭ', avatar: 'БЭ', meta: '14:00', onTap: ...)
-/// TeadListItem(title: 'Эмийн жагсаалт', icon: TeadIcons.pill, onTap: ...)
-/// ```
 class TeadListItem extends StatelessWidget {
   const TeadListItem({super.key, required this.title, this.subtitle, this.icon, this.avatar, this.leading, this.meta, this.onTap, this.trailing});
 

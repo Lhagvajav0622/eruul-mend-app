@@ -8,10 +8,8 @@ import '../core/theme/app_theme.dart';
 /// 103 руу шууд залгах (Emergency banner, 2.9 г.м.)
 Future<void> call103() => launchUrl(Uri(scheme: 'tel', path: emergencyNumber));
 
-/// 103 swipe handle — баруун доод ирмэгт хагас дугуй. Зүүн тийш чирж 103 руу залгана.
+/// 103 swipe handle - баруун доод ирмэгт хагас дугуй. Зүүн тийш чирж 103 руу залгана.
 /// Санамсаргүй дарахаас хамгаална. Screen reader-т давхар товшилтоор залгах action-тай.
-///
-/// Ашиглах: Stack дотор `const Positioned(right: 0, bottom: 140, child: SosHandle())`
 class SosHandle extends StatefulWidget {
   const SosHandle({super.key, this.onCall});
 

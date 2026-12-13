@@ -2,10 +2,8 @@ import 'dart:async';
 
 import '../../ui.dart';
 
-/// OB.6 / 0.2 / 2.3c / 2.3d / 2.11c / 3.7 Код оруулах + 6.4 Код буруу — base (Лхагважав).
+/// OB.6 / 0.2 / 2.3c / 2.3d / 2.11c / 3.7 Код оруулах + 6.4 Код буруу - base (Лхагважав).
 /// Утасны дугаар руу ирсэн 6 оронтой кодыг шалгаад нэвтэрнэ, дараа нь [next] руу шилжинэ.
-///
-/// Нээх: `context.push('/verify?phone=88112233&next=/home')`
 class VerifyScreen extends StatefulWidget {
   const VerifyScreen({super.key, required this.phone, this.next = '/home'});
 

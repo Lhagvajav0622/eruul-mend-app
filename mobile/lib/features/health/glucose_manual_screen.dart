@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 
 import '../../ui.dart';
 
-/// 4.7c Сахар гараар оруулах — Лхагважав
+/// 4.7c Сахар гараар оруулах - Лхагважав
 class GlucoseManualScreen extends StatefulWidget {
   const GlucoseManualScreen({super.key});
 

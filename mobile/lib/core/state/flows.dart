@@ -1,9 +1,6 @@
 import '../../data/models.dart';
 
 /// Олон дэлгэцээр дамждаг түр өгөгдөл. Дэлгэц бүр энд бичиж, дараагийнх нь уншина.
-///
-/// Цаг захиалга (3.x): 3.3 эмч сонгоход `BookingDraft.instance.doctor = d`,
-/// 3.5 цаг сонгоход `slot`, 3.9 шалтгаан г.м. Захиалга дуусахад `reset()`.
 class BookingDraft {
   BookingDraft._();
   static final instance = BookingDraft._();
@@ -12,7 +9,7 @@ class BookingDraft {
   Doctor? doctor;
   Slot? slot;
 
-  /// 3.9 «Үзүүлэх шалтгаан» сонголтууд + нэмэлт тайлбар
+  /// 3.9 "Үзүүлэх шалтгаан" сонголтууд + нэмэлт тайлбар
   final reasons = <String>{};
   String note = '';
 
@@ -52,7 +49,7 @@ class TriageSession {
   TriageProgress? progress;
   TriageResult? result;
 
-  /// Хэрэглэгчийн өгсөн хариултууд (2.6 «Яагаад ийм дүн?»-д харуулна)
+  /// Хэрэглэгчийн өгсөн хариултууд (2.6 "Яагаад ийм дүн?"-д харуулна)
   final answers = <String, Object>{};
 
   void reset() {
