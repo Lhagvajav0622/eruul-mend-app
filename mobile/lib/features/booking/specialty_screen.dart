@@ -1,7 +1,7 @@
 import '../../ui.dart';
 import '../states/no_results_view.dart';
 
-/// 3.2 Чиглэл сонгох — Khuyagaa
+/// 3.2 Чиглэл сонгох - Khuyagaa
 class SpecialtyScreen extends StatefulWidget {
   const SpecialtyScreen({super.key});
 

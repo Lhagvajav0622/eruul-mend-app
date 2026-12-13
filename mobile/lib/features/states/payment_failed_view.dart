@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 6.3 Төлбөр амжилтгүй — Dashka
+/// 6.3 Төлбөр амжилтгүй - Dashka
 /// Бусад дэлгэцийн дотор харагддаг хэсэг (Scaffold-гүй). Constructor-ийг өөрчлөхгүй.
 class PaymentFailedView extends StatelessWidget {
   const PaymentFailedView({super.key, required this.onRetry, required this.onOtherBank});

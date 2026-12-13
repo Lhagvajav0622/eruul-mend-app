@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.10 Дээрдсэн үү? (3 өдрийн дараах асуулт) — Namjilmaa
+/// 2.10 Дээрдсэн үү? (3 өдрийн дараах асуулт) - Namjilmaa
 class AiFollowUpScreen extends StatelessWidget {
   const AiFollowUpScreen({super.key});
 

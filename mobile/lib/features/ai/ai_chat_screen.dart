@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.3 Шинж тэмдэг (AI чат) + 2.3b Нэвтэрч үргэлжлүүлэх — Namjilmaa
+/// 2.3 Шинж тэмдэг (AI чат) + 2.3b Нэвтэрч үргэлжлүүлэх - Namjilmaa
 /// Эхний асуулт (шинж тэмдгээ бичих) чатаар, дараагийнх нь 2.4 дэлгэц дээр.
 class AiChatScreen extends StatefulWidget {
   const AiChatScreen({super.key});
@@ -114,7 +114,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             ListenButton(
               label: context.t('listen'),
               playing: _playing,
-              // Дуугаар уншуулах (TTS)-д flutter_tts package хэрэгтэй — дараа нэмнэ.
+              // Дуугаар уншуулах (TTS)-д flutter_tts package хэрэгтэй - дараа нэмнэ.
               onTap: () => setState(() => _playing = !_playing),
             ),
             for (final (text, mine) in _messages) ...[const SizedBox(height: 16), AiMessage(text: text, fromUser: mine)],

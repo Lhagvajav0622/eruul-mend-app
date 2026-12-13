@@ -1,8 +1,7 @@
 import '../../ui.dart';
 
-/// 2.4 Нэмэлт асуулт — Namjilmaa
-/// Асуултын төрлөөр харуулна: single (badge), multi (карт), scale (0–10), text (талбар).
-/// Хариулахад дараагийн асуулт энэ дэлгэц дээр солигдоно; дүн гарвал 2.5–2.9.
+/// 2.4 Нэмэлт асуулт - Namjilmaa
+/// Асуултын төрлөөр харуулна: single (badge), multi (карт), scale (0-10), text (талбар).
 class AiQuestionScreen extends StatefulWidget {
   const AiQuestionScreen({super.key});
 

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.4 Мэдэгдлийн тохиргоо — Dashka
+/// 5.4 Мэдэгдлийн тохиргоо - Dashka
 class NotificationSettingsScreen extends StatefulWidget {
   const NotificationSettingsScreen({super.key});
 

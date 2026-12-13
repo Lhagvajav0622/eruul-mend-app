@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// OB.1 Тавтай морил — Namjilmaa
-/// Апп анх нээгдэхэд. «Эхлэх» → OB.2, «Шинж тэмдэг шалгах» → AI шууд (нэвтрэлгүй).
+/// OB.1 Тавтай морил - Namjilmaa
+/// Апп анх нээгдэхэд. "Эхлэх" -> OB.2, "Шинж тэмдэг шалгах" -> AI шууд (нэвтрэлгүй).
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 

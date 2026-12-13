@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.11 Амжилттай — Khuyagaa
+/// 3.11 Амжилттай - Khuyagaa
 class DoneScreen extends StatefulWidget {
   const DoneScreen({super.key});
 
@@ -44,7 +44,7 @@ class _DoneScreenState extends State<DoneScreen> {
           label: context.t('add_to_calendar'),
           type: TeadButtonType.secondary,
           icon: TeadIcons.calendar,
-          // Хуанлид нэмэхэд add_2_calendar package хэрэгтэй — дараа нэмнэ.
+          // Хуанлид нэмэхэд add_2_calendar package хэрэгтэй - дараа нэмнэ.
           onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('add_to_calendar')))),
         ),
         TeadButton(

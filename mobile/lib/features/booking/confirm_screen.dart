@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.9 Захиалгаа шалгах — Khuyagaa
+/// 3.9 Захиалгаа шалгах - Khuyagaa
 /// Хэнд, ямар шалтгаанаар. Анх удаа бол (нэр байхгүй) 3.8 руу шилжинэ.
 class ConfirmScreen extends StatefulWidget {
   const ConfirmScreen({super.key});

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.4 Өвчний түүх — Dashka
+/// 4.4 Өвчний түүх - Dashka
 /// Шүүлтүүр: Бүгд / Үзлэг / AI үнэлгээ. Үзлэг дээр дарахад 4.5.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({super.key});

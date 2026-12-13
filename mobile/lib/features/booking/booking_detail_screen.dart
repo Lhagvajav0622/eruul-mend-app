@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.13 Захиалгын дэлгэрэнгүй + 3.14 Цуцлах уу? (sheet) + 3.18 Цаг шилжсэн (`?rescheduled=1`) — Khuyagaa
+/// 3.13 Захиалгын дэлгэрэнгүй + 3.14 Цуцлах уу? (sheet) + 3.18 Цаг шилжсэн (`?rescheduled=1`) - Khuyagaa
 class BookingDetailScreen extends StatefulWidget {
   const BookingDetailScreen({super.key});
 
@@ -104,7 +104,7 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
               icon: TeadIcons.mapPin,
               title: context.t('get_directions'),
               subtitle: context.t('nch_map'),
-              // Газрын зураг нээх (url_launcher → Google Maps) — дараа нэмж болно
+              // Газрын зураг нээх (url_launcher -> Google Maps) - дараа нэмж болно
               onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('nch_map')))),
             ),
             NoteRow(text: context.t('cancel_at_least_2_hours_before_for_a_ref')),

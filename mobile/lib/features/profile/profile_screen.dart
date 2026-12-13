@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.1 Профайл · 5.6 Профайл зочин — Dashka
+/// 5.1 Профайл · 5.6 Профайл зочин - Dashka
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 

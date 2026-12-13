@@ -1,8 +1,7 @@
 import '../../ui.dart';
 
-/// OB.5 Зөвшөөрөл + OB.5b Бүртгэл (sheet) — Namjilmaa
-/// «Зөвшөөрөх» эсвэл «Дараа» дарахад утасны дугаар асуух sheet гарна.
-/// Код авбал /verify → /coach, «Дараа» бол шууд /coach (зочноор).
+/// OB.5 Зөвшөөрөл + OB.5b Бүртгэл (sheet) - Namjilmaa
+/// "Зөвшөөрөх" эсвэл "Дараа" дарахад утасны дугаар асуух sheet гарна.
 class PermissionsScreen extends StatelessWidget {
   const PermissionsScreen({super.key});
 
@@ -48,7 +47,7 @@ class PermissionsScreen extends StatelessWidget {
         NoteRow(icon: TeadIcons.shieldCheck, text: context.t('we_never_share_your_data')),
       ],
       bottom: [
-        // Жинхэнэ зөвшөөрөл (байршил, мэдэгдэл) асуухад permission_handler package хэрэгтэй — дараа нэмнэ.
+        // Жинхэнэ зөвшөөрөл (байршил, мэдэгдэл) асуухад permission_handler package хэрэгтэй - дараа нэмнэ.
         TeadButton(label: context.t('allow'), onPressed: () => _openSignUp(context)),
         TeadButton(label: context.t('later'), type: TeadButtonType.tertiary, onPressed: () => _openSignUp(context)),
       ],
@@ -56,7 +55,7 @@ class PermissionsScreen extends StatelessWidget {
   }
 }
 
-/// OB.5b: утасны дугаар → код авах
+/// OB.5b: утасны дугаар -> код авах
 class _SignUpForm extends StatefulWidget {
   const _SignUpForm();
 

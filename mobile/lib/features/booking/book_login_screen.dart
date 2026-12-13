@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.0 Нэвтрэх (цаг захиалахын өмнө) — Khuyagaa
+/// 3.0 Нэвтрэх (цаг захиалахын өмнө) - Khuyagaa
 /// Нэвтэрсний дараа `?next=` хаяг руу (ихэвчлэн /book/confirm).
 class BookLoginScreen extends StatefulWidget {
   const BookLoginScreen({super.key});

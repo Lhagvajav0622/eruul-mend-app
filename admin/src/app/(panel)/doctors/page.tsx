@@ -6,7 +6,7 @@ import { Avatar, Icon, Modal, Page, Pager, Switch, money, useToast } from "@/com
 
 const DAYS = ["Да", "Мя", "Лх", "Пү", "Ба", "Бя", "Ня"];
 
-/** A6 Эмч нар + A7 Эмч нэмэх (modal) — Anujin */
+/** A6 Эмч нар + A7 Эмч нэмэх (modal) - Anujin */
 export default function Doctors() {
   const [rows, setRows] = useState<Doctor[]>([]);
   const [visible, setVisible] = useState<Record<string, boolean>>({});

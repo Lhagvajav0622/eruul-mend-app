@@ -14,7 +14,7 @@ const QUEUE: Q[] = [
   { time: "15:20", name: "Г. Мөнхзул", status: "CONFIRMED", urgency: "SOON" },
 ];
 
-/** A10 Эмч · Өнөөдрийн үзлэг (+ «Үзлэг дуусгах») — Anujin */
+/** A10 Эмч · Өнөөдрийн үзлэг (+ "Үзлэг дуусгах") - Anujin */
 export default function Today() {
   const [active, setActive] = useState(1);
   const [queue, setQueue] = useState(QUEUE);

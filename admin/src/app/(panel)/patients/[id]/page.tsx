@@ -19,7 +19,7 @@ const VISITS: [string, string, string, U | null, AppointmentStatus][] = [
   ["10/02 · 09:30", "Др. Энхжин · Хүүхэд", "Урьдчилан сэргийлэх үзлэг", "SELF_CARE", "COMPLETED"],
 ];
 
-/** A9 Өвчтөний профайл — Anujin */
+/** A9 Өвчтөний профайл - Anujin */
 export default function PatientProfile({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
   const router = useRouter();

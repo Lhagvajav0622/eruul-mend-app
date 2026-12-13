@@ -1,8 +1,7 @@
 import '../../ui.dart';
 
-/// 2.12 AI · дуут горим — Namjilmaa
+/// 2.12 AI · дуут горим - Namjilmaa
 /// Микрофон товч. Жинхэнэ яриа таних (speech_to_text) package-ийг дараа нэмнэ;
-/// одоохондоо дарахад «Сонсож байна…» төлөвт орно.
 class AiVoiceScreen extends StatefulWidget {
   const AiVoiceScreen({super.key});
 

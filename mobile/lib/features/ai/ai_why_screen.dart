@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.6 Яагаад ийм дүн? — Namjilmaa
+/// 2.6 Яагаад ийм дүн? - Namjilmaa
 class AiWhyScreen extends StatelessWidget {
   const AiWhyScreen({super.key});
 

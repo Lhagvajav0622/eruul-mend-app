@@ -2,9 +2,8 @@ import 'package:flutter/services.dart';
 
 import '../../ui.dart';
 
-/// 2.5 Өнөөдөр · 2.7 Ойрын өдрүүдэд · 2.8 Гэртээ · 2.9 Яаралтай (103) — Namjilmaa
-/// + 2.11 / 2.11b «Үнэлгээ хадгалах?» sheet (зочин үед).
-/// Дүн `TriageSession.instance.result`-аас уншина.
+/// 2.5 Өнөөдөр · 2.7 Ойрын өдрүүдэд · 2.8 Гэртээ · 2.9 Яаралтай (103) - Namjilmaa
+/// + 2.11 / 2.11b "Үнэлгээ хадгалах?" sheet (зочин үед).
 class AiResultScreen extends StatelessWidget {
   const AiResultScreen({super.key});
 

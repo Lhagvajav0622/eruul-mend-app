@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.9b Өөр хүнд цаг авах — Khuyagaa
+/// 3.9b Өөр хүнд цаг авах - Khuyagaa
 /// Хадгалбал гэр бүлийн гишүүн болж нэмэгдэнэ, 3.9 руу буцна.
 class OtherPersonScreen extends StatefulWidget {
   const OtherPersonScreen({super.key});

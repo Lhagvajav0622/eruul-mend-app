@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.3 Гэр бүлийн гишүүд · 5.3c Гишүүн нэмэгдлээ — Dashka
+/// 5.3 Гэр бүлийн гишүүд · 5.3c Гишүүн нэмэгдлээ - Dashka
 class FamilyScreen extends StatefulWidget {
   const FamilyScreen({super.key});
 

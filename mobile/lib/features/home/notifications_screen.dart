@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 1.3 Мэдэгдэл — Anujin
+/// 1.3 Мэдэгдэл - Anujin
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 

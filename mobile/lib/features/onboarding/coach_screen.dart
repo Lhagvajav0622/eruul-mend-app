@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// 0.4 / 0.5 Заавар (coach marks) — Namjilmaa
-/// Онбордингийн дараа нэг удаа: 1/2 — 103 товч, 2/2 — AI товч. Дуусахад нүүр рүү.
+/// 0.4 / 0.5 Заавар (coach marks) - Namjilmaa
+/// Онбордингийн дараа нэг удаа: 1/2 - 103 товч, 2/2 - AI товч. Дуусахад нүүр рүү.
 class CoachScreen extends StatefulWidget {
   const CoachScreen({super.key});
 

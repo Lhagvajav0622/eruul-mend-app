@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// OB.3 Хэнд зориулж — Namjilmaa
-/// Олон сонголттой. Сонгоогүй бол «Үргэлжлүүлэх» идэвхгүй.
+/// OB.3 Хэнд зориулж - Namjilmaa
+/// Олон сонголттой. Сонгоогүй бол "Үргэлжлүүлэх" идэвхгүй.
 class WhoScreen extends StatefulWidget {
   const WhoScreen({super.key});
 

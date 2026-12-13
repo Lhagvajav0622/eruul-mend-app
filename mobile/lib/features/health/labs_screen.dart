@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.6 Шинжилгээний хариу — Dashka
+/// 4.6 Шинжилгээний хариу - Dashka
 class LabsScreen extends StatefulWidget {
   const LabsScreen({super.key});
 
@@ -38,7 +38,7 @@ class _LabsScreenState extends State<LabsScreen> {
               title: context.t(name),
               subtitle: context.t(date),
               trailing: TeadBadge(label: context.t(ok ? 'normal' : 'attention'), color: ok ? BadgeColor.success : BadgeColor.warning),
-              // PDF нээх — дараа нэмнэ
+              // PDF нээх - дараа нэмнэ
               onTap: () {},
             ),
         Text(context.t('ask_your_doctor_to_explain_the_values'), style: TeadText.bodySmall.copyWith(color: c.textPlaceholder)),

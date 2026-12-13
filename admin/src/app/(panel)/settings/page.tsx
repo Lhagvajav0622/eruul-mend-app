@@ -10,7 +10,7 @@ const STAFF = [
   ["Др. Бат-Эрдэнэ", "Эмч", "bat@hospital.mn", "Өнөөдөр 09:10", true],
   ["Др. Ганбат", "Эмч", "ganbat@hospital.mn", "11/08", false],
 ] as const;
-// ✓ = эрхтэй, — = эрхгүй, бусад = тайлбар
+// ✓ = эрхтэй, - = эрхгүй, бусад = тайлбар
 const RIGHTS = [
   ["Захиалга харах, ирсэн гэж тэмдэглэх", "✓", "✓", "Өөрийнх"],
   ["Захиалга цуцлах, шилжүүлэх", "✓", "✓", "—"],
@@ -20,7 +20,7 @@ const RIGHTS = [
   ["Тайлан харах", "✓", "—", "—"],
 ];
 
-/** A12 Тохиргоо (+ «Ажилтан урих») — Anujin */
+/** A12 Тохиргоо (+ "Ажилтан урих") - Anujin */
 export default function Settings() {
   const [section, setSection] = useState(1);
   const [inviting, setInviting] = useState(false);

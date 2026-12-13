@@ -5,7 +5,7 @@ import { Icon, Page, useToast } from "@/components/ui";
 
 const RANGES = { "7": 7, "30": 30, "90": 90 } as const;
 
-/** A11 Тайлан — Anujin. Жишээ өгөгдөл: backend-д тайлангийн API нэмэгдмэгц солино. */
+/** A11 Тайлан - Anujin. Жишээ өгөгдөл: backend-д тайлангийн API нэмэгдмэгц солино. */
 export default function Reports() {
   const [range, setRange] = useState<keyof typeof RANGES>("30");
   const [toast, show] = useToast();

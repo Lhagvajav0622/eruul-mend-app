@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// OB.4 Уншихад тохируулах — Namjilmaa
+/// OB.4 Уншихад тохируулах - Namjilmaa
 /// Үсгийн хэмжээ, дуугаар уншуулах, өндөр ялгарал. Сонгоход апп даяар шууд өөрчлөгдөнө (урьдчилан харах карт).
 class ReadingScreen extends StatelessWidget {
   const ReadingScreen({super.key});

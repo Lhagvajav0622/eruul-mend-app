@@ -4,8 +4,8 @@ import 'dart:math';
 import '../../ui.dart';
 import '../states/payment_failed_view.dart';
 
-/// 3.10 Төлбөр (QPay) — Khuyagaa
-/// «Төлбөр шалгах» дарахад захиалга үүсгэнэ (жинхэнэ QPay холболт дараа). Алдаа гарвал 6.3.
+/// 3.10 Төлбөр (QPay) - Khuyagaa
+/// "Төлбөр шалгах" дарахад захиалга үүсгэнэ (жинхэнэ QPay холболт дараа). Алдаа гарвал 6.3.
 class PayScreen extends StatefulWidget {
   const PayScreen({super.key});
 

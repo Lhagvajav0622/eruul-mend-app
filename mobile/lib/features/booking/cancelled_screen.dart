@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.15 Захиалга цуцлагдлаа — Khuyagaa
+/// 3.15 Захиалга цуцлагдлаа - Khuyagaa
 /// Цуцалсан захиалгыг `extra`-аар авна.
 class CancelledScreen extends StatelessWidget {
   const CancelledScreen({super.key});

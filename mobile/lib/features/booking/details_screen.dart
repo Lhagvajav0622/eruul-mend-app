@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.8 Анх удаа · мэдээлэл + 3.8b Регистр үсэг сонгох — Khuyagaa
+/// 3.8 Анх удаа · мэдээлэл + 3.8b Регистр үсэг сонгох - Khuyagaa
 /// Анх удаа цаг авч буй хүний нэр, регистрийг хадгалаад 3.9 руу.
 class DetailsScreen extends StatefulWidget {
   const DetailsScreen({super.key});

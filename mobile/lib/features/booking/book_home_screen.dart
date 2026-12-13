@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// 3.1 Цаг авах (Цаг авах tab) — Khuyagaa
-/// Segment: «Шинэ цаг» (энэ) | «Миний захиалгууд» (3.12).
+/// 3.1 Цаг авах (Цаг авах tab) - Khuyagaa
+/// Segment: "Шинэ цаг" (энэ) | "Миний захиалгууд" (3.12).
 class BookHomeScreen extends StatefulWidget {
   const BookHomeScreen({super.key});
 

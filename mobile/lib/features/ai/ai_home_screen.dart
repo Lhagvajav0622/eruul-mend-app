@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.1 AI зөвлөгөө (AI tab) — Namjilmaa
+/// 2.1 AI зөвлөгөө (AI tab) - Namjilmaa
 class AiHomeScreen extends StatelessWidget {
   const AiHomeScreen({super.key});
 

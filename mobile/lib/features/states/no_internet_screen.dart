@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// 6.5 Интернэт алга — Dashka
-/// Холболт тасарсан үед. «Дахин оролдох» өмнөх дэлгэц рүү буцна.
+/// 6.5 Интернэт алга - Dashka
+/// Холболт тасарсан үед. "Дахин оролдох" өмнөх дэлгэц рүү буцна.
 class NoInternetScreen extends StatelessWidget {
   const NoInternetScreen({super.key});
 

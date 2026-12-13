@@ -1,7 +1,7 @@
 import '../../ui.dart';
 import '../states/no_slots_view.dart';
 
-/// 3.5 / 3.17-д хамт ашиглагдах өдөр + цаг сонгогч — Khuyagaa
+/// 3.5 / 3.17-д хамт ашиглагдах өдөр + цаг сонгогч - Khuyagaa
 /// 7 хоногийн өдрүүд (Date chip), сонгосон өдрийн цагууд (Time slot). Дүүрсэн цаг саарал.
 class SlotPicker extends StatefulWidget {
   const SlotPicker({super.key, required this.doctorId, required this.selected, required this.onSelected});
@@ -70,7 +70,7 @@ class _SlotPickerState extends State<SlotPicker> {
             final free = snap.data ?? const <Slot>[];
             if (free.isEmpty) return NoSlotsView(onTomorrow: () => _pickDay(_day.add(const Duration(days: 1))));
 
-            // 09:00–17:00, 30 мин тутам. Сул биш нь саарал (disabled).
+            // 09:00-17:00, 30 мин тутам. Сул биш нь саарал (disabled).
             final grid = [
               for (var m = 9 * 60; m <= 17 * 60; m += 30) DateTime(_day.year, _day.month, _day.day, m ~/ 60, m % 60),
             ];

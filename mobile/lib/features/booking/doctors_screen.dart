@@ -1,7 +1,7 @@
 import '../../ui.dart';
 import '../states/no_doctors_view.dart';
 
-/// 3.3 Эмч сонгох — Khuyagaa
+/// 3.3 Эмч сонгох - Khuyagaa
 /// Тасаг `BookingDraft.department`-аас, эсвэл хайлт `?q=`-ээс.
 class DoctorsScreen extends StatefulWidget {
   const DoctorsScreen({super.key});

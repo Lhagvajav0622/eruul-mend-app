@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// OB.2 Апп юу хийдэг вэ — Namjilmaa
+/// OB.2 Апп юу хийдэг вэ - Namjilmaa
 class WhatScreen extends StatelessWidget {
   const WhatScreen({super.key});
 

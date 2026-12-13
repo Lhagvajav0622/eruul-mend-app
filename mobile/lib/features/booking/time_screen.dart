@@ -1,7 +1,7 @@
 import '../../ui.dart';
 import 'slot_picker.dart';
 
-/// 3.5 Огноо, цаг — Khuyagaa
+/// 3.5 Огноо, цаг - Khuyagaa
 class TimeScreen extends StatefulWidget {
   const TimeScreen({super.key});
 

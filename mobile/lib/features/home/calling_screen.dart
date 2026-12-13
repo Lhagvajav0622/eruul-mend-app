@@ -2,8 +2,8 @@ import 'dart:async';
 
 import '../../ui.dart';
 
-/// 1.6 103 · залгаж байна — Anujin
-/// SOS handle-ээр залгасны дараа. «Ярьж чадахгүй» хэллэгүүдийг апп чангаар хэлнэ (TTS — дараа нэмнэ).
+/// 1.6 103 · залгаж байна - Anujin
+/// SOS handle-ээр залгасны дараа. "Ярьж чадахгүй" хэллэгүүдийг апп чангаар хэлнэ (TTS - дараа нэмнэ).
 class CallingScreen extends StatefulWidget {
   const CallingScreen({super.key});
 

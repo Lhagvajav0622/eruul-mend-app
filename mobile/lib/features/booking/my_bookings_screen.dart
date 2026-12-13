@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.12 Миний захиалгууд · 3.16 цуцалсны дараа — Khuyagaa
+/// 3.12 Миний захиалгууд · 3.16 цуцалсны дараа - Khuyagaa
 class MyBookingsScreen extends StatefulWidget {
   const MyBookingsScreen({super.key});
 

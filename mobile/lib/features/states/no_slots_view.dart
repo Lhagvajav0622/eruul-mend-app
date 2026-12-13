@@ -1,11 +1,11 @@
 import '../../ui.dart';
 
-/// 6.1 Сул цаг алга — Dashka
+/// 6.1 Сул цаг алга - Dashka
 /// Бусад дэлгэцийн дотор харагддаг хэсэг (Scaffold-гүй). Constructor-ийг өөрчлөхгүй.
 class NoSlotsView extends StatelessWidget {
   const NoSlotsView({super.key, this.onTomorrow, this.onOtherDoctors});
 
-  /// «Маргааш» сул цаг руу
+  /// "Маргааш" сул цаг руу
   final VoidCallback? onTomorrow;
 
   /// Өнөөдөр сул өөр эмч рүү

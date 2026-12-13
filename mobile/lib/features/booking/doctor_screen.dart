@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 3.4 Эмчийн дэлгэрэнгүй — Khuyagaa
+/// 3.4 Эмчийн дэлгэрэнгүй - Khuyagaa
 class DoctorScreen extends StatefulWidget {
   const DoctorScreen({super.key});
 

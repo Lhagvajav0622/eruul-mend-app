@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.3b Гишүүн нэмэх — Dashka
+/// 5.3b Гишүүн нэмэх - Dashka
 /// Хадгалсны дараа шинэ гишүүнийг буцааж өгнө (5.3 дээр харагдана).
 class AddMemberScreen extends StatefulWidget {
   const AddMemberScreen({super.key});

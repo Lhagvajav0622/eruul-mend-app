@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.5 Тусламж ба нууцлал — Dashka
+/// 5.5 Тусламж ба нууцлал - Dashka
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 

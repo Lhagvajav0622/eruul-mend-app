@@ -13,7 +13,7 @@ const TABS: { status: AppointmentStatus | ""; label: string }[] = [
 ];
 const PER_PAGE = 8;
 
-/** A3 Цаг захиалгууд + A4 Захиалгын дэлгэрэнгүй (drawer) + «Захиалга нэмэх» (modal) — Anujin */
+/** A3 Цаг захиалгууд + A4 Захиалгын дэлгэрэнгүй (drawer) + "Захиалга нэмэх" (modal) - Anujin */
 export default function Appointments() {
   const [date, setDate] = useState(todayIso());
   const [tab, setTab] = useState<AppointmentStatus | "">("");

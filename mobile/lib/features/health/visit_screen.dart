@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 4.5 Үзлэгийн дэлгэрэнгүй — Dashka
+/// 4.5 Үзлэгийн дэлгэрэнгүй - Dashka
 class VisitScreen extends StatelessWidget {
   const VisitScreen({super.key});
 

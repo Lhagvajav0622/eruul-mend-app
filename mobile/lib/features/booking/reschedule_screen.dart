@@ -1,8 +1,8 @@
 import '../../ui.dart';
 import 'slot_picker.dart';
 
-/// 3.17 Цаг шилжүүлэх — Khuyagaa
-/// Шинэ цаг сонгоод шилжүүлнэ → 3.18 (захиалгын дэлгэрэнгүй, «Цаг шилжсэн»).
+/// 3.17 Цаг шилжүүлэх - Khuyagaa
+/// Шинэ цаг сонгоод шилжүүлнэ -> 3.18 (захиалгын дэлгэрэнгүй, "Цаг шилжсэн").
 class RescheduleScreen extends StatefulWidget {
   const RescheduleScreen({super.key});
 

@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 2.11d Үнэлгээ хадгалагдлаа — Namjilmaa
+/// 2.11d Үнэлгээ хадгалагдлаа - Namjilmaa
 class AiSavedScreen extends StatelessWidget {
   const AiSavedScreen({super.key});
 

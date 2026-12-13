@@ -5,7 +5,7 @@ import { useState } from "react";
 import { PATIENTS } from "@/lib/patients";
 import { Avatar, Icon, Page, Pager, useToast } from "@/components/ui";
 
-/** A8 Өвчтөнүүд — Anujin */
+/** A8 Өвчтөнүүд - Anujin */
 export default function Patients() {
   const [q, setQ] = useState("");
   const [toast, show] = useToast();

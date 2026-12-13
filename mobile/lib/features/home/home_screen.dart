@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 1.1 Нүүр · зочин / 1.2 Нүүр · нэвтэрсэн — Anujin
+/// 1.1 Нүүр · зочин / 1.2 Нүүр · нэвтэрсэн - Anujin
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 

@@ -26,7 +26,7 @@ const STYLE: Record<Cell, React.CSSProperties> = {
   lunch: { background: "var(--bg-warning-subtle)", color: "var(--text-warning)", justifyContent: "center" },
 };
 
-/** A5 Эмчийн хуваарь (+ «Цаг хаах» цонх) — Anujin */
+/** A5 Эмчийн хуваарь (+ "Цаг хаах" цонх) - Anujin */
 export default function Schedule() {
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [doctor, setDoctor] = useState("");

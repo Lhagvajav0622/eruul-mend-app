@@ -1,7 +1,7 @@
 import '../../ui.dart';
 
-/// 5.7 Хүртээмж — Dashka
-/// Үсгийн хэмжээ, өндөр ялгарал, дуугаар уншуулах — апп даяар шууд хэрэгжинэ (AppState).
+/// 5.7 Хүртээмж - Dashka
+/// Үсгийн хэмжээ, өндөр ялгарал, дуугаар уншуулах - апп даяар шууд хэрэгжинэ (AppState).
 class AccessibilityScreen extends StatefulWidget {
   const AccessibilityScreen({super.key});
 

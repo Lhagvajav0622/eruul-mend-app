@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 1.4 Цэс (зүүн талаас гарах side menu) — Anujin
+/// 1.4 Цэс (зүүн талаас гарах side menu) - Anujin
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
 
@@ -124,7 +124,7 @@ class _MenuScreenState extends State<MenuScreen> {
               ),
             ),
           ),
-          // Scrim — дарахад хаагдана
+          // Scrim - дарахад хаагдана
           Expanded(
             child: Semantics(
               button: true,

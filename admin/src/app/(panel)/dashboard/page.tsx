@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { api, type AdminAppointment, type Stats } from "@/lib/api";
 import { Icon, Page, StatusBadge, Urgency, hhmm, todayIso, useToast } from "@/components/ui";
 
-/** A2 Хянах самбар — Anujin */
+/** A2 Хянах самбар - Anujin */
 export default function Dashboard() {
   const [stats, setStats] = useState<Stats>();
   const [rows, setRows] = useState<AdminAppointment[]>([]);

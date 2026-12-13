@@ -1,6 +1,6 @@
 import '../../ui.dart';
 
-/// 5.2 Хувийн мэдээлэл — Dashka
+/// 5.2 Хувийн мэдээлэл - Dashka
 class PersonalScreen extends StatefulWidget {
   const PersonalScreen({super.key});
 
