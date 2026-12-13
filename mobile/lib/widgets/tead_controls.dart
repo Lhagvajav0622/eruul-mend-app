@@ -39,7 +39,7 @@ class TeadTag extends StatelessWidget {
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (selected || icon != null) ...[
+                  if ((selected && !expand) || icon != null) ...[
                     Icon(icon ?? TeadIcons.check, size: 16, color: fg),
                     const SizedBox(width: 4),
                   ],
