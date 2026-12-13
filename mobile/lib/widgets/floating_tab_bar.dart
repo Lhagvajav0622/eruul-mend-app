@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/i18n/strings.dart';
 import '../core/theme/app_theme.dart';
+import 'tead_icons.dart';
 
 /// Tead Floating tab bar: 3 tab (Нүүр, Цаг авах, Эрүүл мэнд) + тусдаа AI товч.
 /// Профайл tab-д байхгүй — Нүүрний зүүн дээд Profile button → Цэс.
@@ -16,9 +17,9 @@ class FloatingTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final tabs = [
-      (Icons.home_outlined, context.t('home')),
-      (Icons.calendar_month_outlined, context.t('book')),
-      (Icons.monitor_heart_outlined, context.t('health')),
+      (TeadIcons.home, context.t('home')),
+      (TeadIcons.calendar, context.t('book')),
+      (TeadIcons.heartPulse, context.t('health')),
     ];
     final shadow = [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 4))];
 
@@ -65,7 +66,7 @@ class FloatingTabBar extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.assistant_outlined, color: index == 3 ? c.iconOnBrand : c.iconBrand),
+                    Icon(TeadIcons.assistant, color: index == 3 ? c.iconOnBrand : c.iconBrand),
                     Text('AI', style: TeadText.labelXSmall.copyWith(color: index == 3 ? c.textOnBrand : c.textBrand)),
                   ],
                 ),

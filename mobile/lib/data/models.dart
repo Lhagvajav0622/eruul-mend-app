@@ -231,7 +231,7 @@ class TriageResult {
 
 /// Эм (4.2b Миний эмүүд)
 class Medication {
-  Medication({required this.id, required this.name, required this.form, this.strength, this.times = const [], this.endDate, this.shape, this.color});
+  Medication({required this.id, required this.name, required this.form, this.strength, this.times = const [], this.startDate, this.endDate, this.shape, this.color});
 
   factory Medication.fromJson(Map<String, dynamic> j) => Medication(
         id: j['id'] as String,
@@ -239,6 +239,7 @@ class Medication {
         form: j['form'] as String? ?? 'TABLET',
         strength: j['strength'] as String?,
         times: (j['times'] as List? ?? const []).cast<String>(),
+        startDate: j['startDate'] == null ? null : _date(j['startDate']),
         endDate: j['endDate'] == null ? null : _date(j['endDate']),
         shape: j['shape'] as String?,
         color: j['color'] as String?,
@@ -253,6 +254,7 @@ class Medication {
 
   /// ['08:00', '13:00']
   final List<String> times;
+  final DateTime? startDate;
   final DateTime? endDate;
 
   /// round | capsule | oval | liquid

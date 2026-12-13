@@ -11,7 +11,7 @@ class DemoBackend {
     _appt('a1', DateTime.now().add(const Duration(days: 1)).copyWith(hour: 14, minute: 0), 'CONFIRMED', 'd1', 'Халуурах, толгой өвдөх'),
     _appt('a2', DateTime.now().add(const Duration(days: 9)).copyWith(hour: 10, minute: 30), 'PENDING', 'd3', null),
   ];
-  final _taken = <String, String>{'m1@08:00': 'TAKEN'};
+  final _taken = <String, String>{'m1@08:00': 'TAKEN', 'm4@06:00': 'SKIPPED'};
   final _glucose = <Map<String, dynamic>>[
     {'value': 6.8, 'level': 'NORMAL', 'takenAt': DateTime.now().subtract(const Duration(hours: 1)).toUtc().toIso8601String(), 'source': 'NFC'},
     {'value': 7.4, 'level': 'NORMAL', 'takenAt': DateTime.now().subtract(const Duration(hours: 4)).toUtc().toIso8601String(), 'source': 'NFC'},
@@ -20,12 +20,38 @@ class DemoBackend {
   final _family = <Map<String, dynamic>>[
     {'id': 'f1', 'name': 'Бат Тэмүүжин', 'relation': 'Хүү', 'registerNo': 'УБ15031212'},
   ];
-  final _meds = <Map<String, dynamic>>[
-    {'id': 'm1', 'name': 'Амоксициллин 500мг', 'form': 'CAPSULE', 'strength': '500 мг', 'times': ['08:00', '20:00'], 'shape': 'capsule', 'color': 'yellow'},
-    {'id': 'm2', 'name': 'Парацетамол', 'form': 'TABLET', 'strength': '500 мг', 'times': ['14:00'], 'shape': 'round', 'color': 'white'},
-    {'id': 'm3', 'name': 'Витамин D', 'form': 'CAPSULE', 'strength': '1000 IU', 'times': ['20:00'], 'shape': 'oval', 'color': 'yellow'},
-    {'id': 'm4', 'name': 'Ибупрофен 200мг', 'form': 'TABLET', 'strength': '200 мг', 'times': ['08:00'], 'endDate': '2026-10-18T00:00:00Z'},
+  /// Figma 4.2b-тэй ижил: Парацетамол (уусан), Витамин D (одоо уух), Амоксициллин (удахгүй), Метформин (алгассан)
+  late final _meds = <Map<String, dynamic>>[
+    {'id': 'm1', 'name': 'Парацетамол 500мг', 'form': 'TABLET', 'strength': '500 мг', 'times': ['08:00'], 'shape': 'round', 'color': 'white'},
+    {'id': 'm2', 'name': 'Витамин D 1000 IU', 'form': 'CAPSULE', 'strength': '1000 IU', 'times': [_nowHm()], 'shape': 'oval', 'color': 'yellow'},
+    {
+      'id': 'm3',
+      'name': 'Амоксициллин 250мг',
+      'form': 'CAPSULE',
+      'strength': '250 мг',
+      'times': ['13:00', '20:00'],
+      'startDate': DateTime.now().subtract(const Duration(days: 1)).toUtc().toIso8601String(),
+      'endDate': DateTime.now().add(const Duration(days: 4)).toUtc().toIso8601String(),
+      'shape': 'capsule',
+      'color': 'pink',
+    },
+    {'id': 'm4', 'name': 'Метформин 500мг', 'form': 'TABLET', 'strength': '500 мг', 'times': ['06:00'], 'shape': 'oval', 'color': 'white'},
+    {
+      'id': 'm5',
+      'name': 'Ибупрофен 200мг',
+      'form': 'TABLET',
+      'strength': '200 мг',
+      'times': ['08:00'],
+      'startDate': '2026-10-12T00:00:00Z',
+      'endDate': '2026-10-18T00:00:00Z',
+    },
   ];
+
+  static String _nowHm() {
+    final n = DateTime.now();
+    return '${n.hour.toString().padLeft(2, '0')}:00';
+  }
+
   var _triageAnswers = 0;
   Map<String, dynamic> _me = {
     'id': 'u1',
@@ -162,33 +188,26 @@ class DemoBackend {
     // ---------- Эм ----------
     if (key == 'GET medications/today') {
       final now = DateTime.now();
-      Map<String, dynamic> dose(String id, String name, String strength, String time, String period) {
-        final hm = time.split(':').map(int.parse).toList();
-        final at = DateTime(now.year, now.month, now.day, hm[0], hm[1]);
-        return {
-          'medicationId': id,
-          'name': name,
-          'strength': strength,
-          'time': time,
-          'scheduledAt': at.toUtc().toIso8601String(),
-          'period': period,
-          'status': _taken['$id@$time'] ?? 'TO_TAKE',
-        };
-      }
-
-      final doses = [
-        dose('m1', 'Амоксициллин 500мг', '1 капсул · хоолны дараа', '08:00', 'morning'),
-        dose('m2', 'Парацетамол', '500 мг · 1 шахмал', '14:00', 'afternoon'),
-        dose('m1', 'Амоксициллин 500мг', '1 капсул · хоолны дараа', '20:00', 'evening'),
-        dose('m3', 'Витамин D', '1000 IU · 1 капсул', '20:00', 'evening'),
-      ];
+      String period(int h) => h < 12 ? 'morning' : (h < 18 ? 'afternoon' : 'evening');
+      final doses = <Map<String, dynamic>>[
+        for (final m in _meds)
+          if (m['endDate'] == null || DateTime.parse(m['endDate'] as String).isAfter(now))
+            for (final t in (m['times'] as List).cast<String>())
+              {
+                'medicationId': m['id'],
+                'name': m['name'],
+                'strength': m['strength'],
+                'time': t,
+                'scheduledAt': DateTime(now.year, now.month, now.day, int.parse(t.split(':')[0]), int.parse(t.split(':')[1])).toUtc().toIso8601String(),
+                'period': period(int.parse(t.split(':')[0])),
+                'status': _taken['${m['id']}@$t'] ?? 'TO_TAKE',
+              },
+      ]..sort((x, y) => (x['time'] as String).compareTo(y['time'] as String));
       final taken = doses.where((d) => d['status'] == 'TAKEN').length;
       return {
         'summary': {'taken': taken, 'total': doses.length},
         'groups': [
-          {'period': 'morning', 'doses': doses.where((d) => d['period'] == 'morning').toList()},
-          {'period': 'afternoon', 'doses': doses.where((d) => d['period'] == 'afternoon').toList()},
-          {'period': 'evening', 'doses': doses.where((d) => d['period'] == 'evening').toList()},
+          for (final p in const ['morning', 'afternoon', 'evening']) {'period': p, 'doses': doses.where((d) => d['period'] == p).toList()},
         ],
       };
     }

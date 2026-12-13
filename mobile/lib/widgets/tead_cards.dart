@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_theme.dart';
+import 'tead_controls.dart';
 import 'tead_icons.dart';
 
 /// Энгийн карт: surface + subtle хүрээ + 16 радиус. Дарж болдог бол [onTap].
@@ -404,95 +405,112 @@ class SymptomCheckCard extends StatelessWidget {
 
 enum MedState { upcoming, due, taken, missed }
 
-/// Tead Medication card (Figma: Medication card) — 1.2, 4.2
+/// Tead Medication card (Figma: Medication card) — 4.2b, 4.5
+///
+/// - taken: ногоон икон + «✓ Уусан 08:05» шошго
+/// - due: шар дэвсгэр, «Одоо уух цаг» + «✓ Уусан» товч ([onAction])
+/// - upcoming: цэнхэр икон + сануулгын switch ([reminder], [onReminder])
+/// - missed: улаан икон + «● Алгассан» шошго
 class MedicationCard extends StatelessWidget {
-  const MedicationCard({super.key, required this.name, required this.dosage, required this.time, required this.state, this.statusLabel, this.onAction});
+  const MedicationCard({
+    super.key,
+    required this.name,
+    required this.dosage,
+    required this.time,
+    required this.state,
+    this.statusLabel,
+    this.onAction,
+    this.reminder,
+    this.onReminder,
+  });
 
   final String name;
   final String dosage;
+
+  /// Цагийн мөр: «08:00», «Одоо уух цаг», «Сануулга 20:00»
   final String time;
   final MedState state;
 
-  /// «Уусан 08:05», «Уух», «Алгассан» г.м.
+  /// Шошго эсвэл товчны текст: «Уусан 08:05», «Уусан», «Алгассан»
   final String? statusLabel;
   final VoidCallback? onAction;
+  final bool? reminder;
+  final ValueChanged<bool>? onReminder;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final done = state == MedState.taken;
     final (iconBg, iconFg) = switch (state) {
       MedState.taken => (c.bgSuccessSubtle, c.iconSuccess),
-      MedState.due => (c.bgBrandSubtle, c.iconBrand),
+      MedState.due => (c.bgSurface, c.iconWarning),
       MedState.missed => (c.bgErrorSubtle, c.iconError),
-      MedState.upcoming => (c.bgSubtle, c.iconSecondary),
+      MedState.upcoming => (c.bgInfoSubtle, c.textInfo),
     };
+    final due = state == MedState.due;
+    Widget? trailing;
+    if (due && onAction != null && statusLabel != null) {
+      trailing = FilledButton.icon(
+        onPressed: onAction,
+        style: FilledButton.styleFrom(
+          backgroundColor: c.bgBrand,
+          foregroundColor: c.textOnBrand,
+          minimumSize: const Size(64, 44),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+        ),
+        icon: const Icon(TeadIcons.check, size: 18),
+        label: Text(statusLabel!, style: TeadText.buttonSmall),
+      );
+    } else if (state == MedState.upcoming && onReminder != null) {
+      trailing = Semantics(label: statusLabel ?? time, toggled: reminder ?? false, child: TeadSwitch(value: reminder ?? false, onChanged: onReminder));
+    } else if (statusLabel != null) {
+      final (bg, fg, icon) = switch (state) {
+        MedState.taken => (c.bgSuccessSubtle, c.textSuccess, TeadIcons.check),
+        MedState.missed => (c.bgErrorSubtle, c.textError, Icons.circle),
+        _ => (c.bgSubtle, c.textSecondary, null),
+      };
+      trailing = Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusFull), border: Border.all(color: bg)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (icon != null) ...[Icon(icon, size: icon == Icons.circle ? 6 : 12, color: fg), const SizedBox(width: 4)],
+            Text(statusLabel!, style: TeadText.labelSmall.copyWith(color: fg)),
+          ],
+        ),
+      );
+    }
     return TeadCard(
-      borderColor: state == MedState.due ? c.borderBrand : c.borderDefault,
+      color: due ? c.bgWarningSubtle : null,
+      borderColor: due ? c.bgWarning : c.borderDefault,
       child: Row(
         children: [
-          IconCircle(TeadIcons.pill, size: 44, iconSize: 22, background: iconBg, color: iconFg, square: true),
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+            child: Icon(TeadIcons.pill, size: 22, color: iconFg),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: TeadText.labelLarge.copyWith(color: done ? c.textTertiary : c.textPrimary)),
+                Text(name, style: TeadText.labelLarge.copyWith(color: state == MedState.taken ? c.textSecondary : c.textPrimary)),
                 const SizedBox(height: 2),
                 Text(dosage, style: TeadText.bodySmall.copyWith(color: c.textTertiary)),
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    Icon(TeadIcons.clock, size: 14, color: c.iconSecondary),
+                    Icon(TeadIcons.clock, size: 14, color: due ? c.iconWarning : c.iconSecondary),
                     const SizedBox(width: 4),
-                    Text(time, style: TeadText.labelSmall.copyWith(color: c.textSecondary)),
+                    Flexible(child: Text(time, style: TeadText.labelSmall.copyWith(color: due ? c.textWarning : c.textSecondary))),
                   ],
                 ),
               ],
             ),
           ),
-          if (statusLabel != null) ...[
-            const SizedBox(width: 8),
-            if (state == MedState.due && onAction != null)
-              FilledButton(
-                onPressed: onAction,
-                style: FilledButton.styleFrom(
-                  backgroundColor: c.bgBrand,
-                  foregroundColor: c.textOnBrand,
-                  minimumSize: const Size(64, 44),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
-                ),
-                child: Text(statusLabel!, style: TeadText.buttonSmall),
-              )
-            else
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(
-                  color: switch (state) {
-                    MedState.taken => c.bgSuccessSubtle,
-                    MedState.missed => c.bgErrorSubtle,
-                    _ => c.bgSubtle,
-                  },
-                  borderRadius: BorderRadius.circular(TeadSize.radiusFull),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (done) ...[Icon(TeadIcons.check, size: 12, color: c.iconSuccess), const SizedBox(width: 4)],
-                    Text(
-                      statusLabel!,
-                      style: TeadText.labelSmall.copyWith(
-                        color: switch (state) {
-                          MedState.taken => c.textSuccess,
-                          MedState.missed => c.textError,
-                          _ => c.textSecondary,
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
+          if (trailing != null) ...[const SizedBox(width: 8), trailing],
         ],
       ),
     );
