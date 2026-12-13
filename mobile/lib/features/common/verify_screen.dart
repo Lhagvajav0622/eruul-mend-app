@@ -85,8 +85,8 @@ class _VerifyScreenState extends State<VerifyScreen> {
     final c = context.colors;
     final sec = _seconds.toString().padLeft(2, '0');
     return TeadPage(
-      title: context.t('verify'),
       gap: 24,
+      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
       children: [
         PageHeading(
           title: context.t('enter_your_code'),
@@ -99,7 +99,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
           children: [
             Expanded(
               child: _seconds > 0
-                  ? Text(context.tr('resend_in_0_42', {'0:42': '0:$sec'}), style: TeadText.bodySmall.copyWith(color: c.textTertiary))
+                  ? Text(context.tr('resend_in_0_42', {'0:42': '0:$sec'}), style: TeadText.labelMedium.copyWith(color: c.textBrand))
                   : TextButton(
                       onPressed: _resend,
                       style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),

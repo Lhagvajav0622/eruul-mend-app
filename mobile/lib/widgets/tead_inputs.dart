@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
+import 'tead_layout.dart';
 
 /// Талбарын доорх туслах текст (икон + текст). Алдаатай бол улаан.
 class SupportText extends StatelessWidget {
@@ -92,22 +93,23 @@ class _OtpInputState extends State<OtpInput> {
               onTap: () => _focus.requestFocus(),
               child: ExcludeSemantics(
                 child: Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     for (var i = 0; i < widget.length; i++) ...[
                       if (i > 0) const SizedBox(width: 8),
-                      Expanded(
+                      Flexible(
                         child: Container(
                           height: 56,
-                          constraints: const BoxConstraints(maxWidth: 48),
+                          width: 48,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: c.bgSurface,
-                            borderRadius: BorderRadius.circular(TeadSize.radiusSm),
+                            borderRadius: BorderRadius.circular(TeadSize.radiusInput),
                             border: Border.all(
                               color: hasError
                                   ? c.borderError
-                                  : (_focus.hasFocus && i == text.length ? c.borderFocus : c.borderDefault),
-                              width: _focus.hasFocus && i == text.length ? 2 : 1,
+                                  : (_focus.hasFocus && i == text.length ? c.borderBrand : c.borderDefault),
+                              width: hasError || (_focus.hasFocus && i == text.length) ? 2 : 1,
                             ),
                           ),
                           child: Text(i < text.length ? text[i] : '', style: TeadText.headingH2.copyWith(color: c.textPrimary)),
@@ -239,7 +241,7 @@ class RegisterInput extends StatelessWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(letters[i].isEmpty ? '–' : letters[i], style: TeadText.bodyLargeSemibold.copyWith(color: c.textPrimary)),
+                        Text(letters[i].isEmpty ? '–' : letters[i], style: TeadText.bodyLargeSemibold.copyWith(color: letters[i].isEmpty ? c.textPlaceholder : c.textPrimary)),
                         const SizedBox(width: 4),
                         Icon(TeadIcons.chevronDown, size: 16, color: c.iconSecondary),
                       ],
@@ -389,7 +391,7 @@ class ChatInput extends StatelessWidget {
                 style: IconButton.styleFrom(
                   backgroundColor: c.bgBrand,
                   disabledBackgroundColor: c.bgDisabled,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
                 ),
                 icon: Icon(TeadIcons.send, color: enabled ? c.iconOnBrand : c.textDisabled),
                 tooltip: 'Send',
@@ -427,10 +429,12 @@ class TeadSearchField extends StatelessWidget {
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: TeadText.bodyMedium.copyWith(color: c.textPlaceholder),
-        prefixIcon: Icon(TeadIcons.search, color: c.iconSecondary, size: 20),
+        prefixIcon: Padding(padding: const EdgeInsets.only(left: 16, right: 8), child: Icon(TeadIcons.search, color: c.iconSecondary, size: 20)),
+        prefixIconConstraints: const BoxConstraints(minWidth: 44, minHeight: 20),
+        constraints: const BoxConstraints(minHeight: 44, maxHeight: 44),
         filled: true,
         fillColor: c.bgSurface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        contentPadding: const EdgeInsets.fromLTRB(0, 10, 16, 10),
         enabledBorder: border(c.borderStrong),
         focusedBorder: border(c.borderFocus, 2),
       ),
@@ -453,18 +457,19 @@ Future<List<String>?> pickRegisterLetters(
   return showModalBottomSheet<List<String>>(
     context: context,
     isScrollControlled: true,
-    showDragHandle: true,
+    showDragHandle: false,
     useSafeArea: true,
     backgroundColor: context.colors.bgSurface,
     builder: (context) => StatefulBuilder(
       builder: (context, setState) {
         final c = context.colors;
         return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              const SheetHandle(),
               Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
               const SizedBox(height: 16),
               Row(
@@ -507,7 +512,7 @@ Future<List<String>?> pickRegisterLetters(
                           padding: EdgeInsets.zero,
                           backgroundColor: picked[index] == l ? c.bgBrandSubtle : null,
                           side: BorderSide(color: picked[index] == l ? c.borderBrand : c.borderDefault),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
                         ),
                         child: Text(l, style: TeadText.labelLarge.copyWith(color: c.textPrimary)),
                       ),

@@ -35,14 +35,13 @@ class TeadListItem extends StatelessWidget {
                 ? Container(
                     width: 40,
                     height: 40,
-                    decoration: BoxDecoration(color: c.bgSubtle, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+                    decoration: BoxDecoration(color: c.bgSubtle, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
                     child: Icon(icon, color: c.iconSecondary, size: 20),
                   )
                 : null);
     return Material(
       color: c.bgSurface,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusLg), side: BorderSide(color: c.borderSubtle)),
-      clipBehavior: Clip.antiAlias,
+      shape: Border(bottom: BorderSide(color: c.borderSubtle)),
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(

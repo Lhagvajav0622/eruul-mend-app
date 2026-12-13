@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
@@ -187,7 +188,26 @@ class ProgressHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Padding(
+    final canPop = ModalRoute.of(context)?.impliesAppBarDismissal ?? false;
+    final parent = canPop ? null : parentPath(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: canPop || parent != null
+                ? IconButton(
+                    onPressed: () => canPop ? Navigator.maybePop(context) : context.go(parent!),
+                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    icon: Icon(TeadIcons.arrowLeft, color: c.textSecondary),
+                  )
+                : const SizedBox(height: 40),
+          ),
+        ),
+        Padding(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
       child: Row(
         children: [
@@ -201,11 +221,14 @@ class ProgressHeader extends StatelessWidget {
             const SizedBox(width: 16),
             TextButton(
               onPressed: onSkip,
+              style: TextButton.styleFrom(minimumSize: const Size(32, 32), padding: const EdgeInsets.symmetric(horizontal: 4), tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               child: Text(skipLabel!, style: TeadText.labelMedium.copyWith(color: c.textBrand)),
             ),
           ],
         ],
       ),
+        ),
+      ],
     );
   }
 }
@@ -225,10 +248,22 @@ class TeadAvatar extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: c.bgBrandSubtle, shape: BoxShape.circle, border: Border.all(color: c.borderSubtle)),
+      decoration: BoxDecoration(color: icon != null ? c.bgSubtle : c.bgBrandSubtle, shape: BoxShape.circle, border: Border.all(color: c.borderSubtle)),
       child: icon != null
-          ? Icon(icon, size: size * 0.5, color: c.iconBrand)
-          : Text(initials, style: (size >= 64 ? TeadText.headingH3 : TeadText.labelMedium).copyWith(color: c.textBrand)),
+          ? Icon(icon, size: size * 0.45, color: c.iconSecondary)
+          : Text(
+              initials,
+              style: (size >= 64
+                      ? TeadText.headingH3
+                      : size >= 56
+                          ? TeadText.headingH4
+                          : size >= 48
+                              ? TeadText.labelLarge
+                              : size >= 40
+                                  ? TeadText.labelMedium
+                                  : TeadText.labelSmall)
+                  .copyWith(color: c.textBrand),
+            ),
     );
   }
 }
@@ -279,9 +314,12 @@ class AppHeader extends StatelessWidget {
           OutlinedButton(
             onPressed: onSignIn,
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size(48, 44),
+              minimumSize: const Size(48, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              backgroundColor: c.bgSurface,
               side: BorderSide(color: c.borderStrong),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
             ),
             child: Text(signInLabel!, style: TeadText.buttonSmall.copyWith(color: c.textSecondary)),
           ),
@@ -293,7 +331,8 @@ class AppHeader extends StatelessWidget {
           child: IconButton(
             onPressed: onBell,
             tooltip: 'Notifications',
-            icon: Badge(isLabelVisible: unread, backgroundColor: c.bgError, child: Icon(TeadIcons.bell, size: 22, color: c.iconPrimary)),
+            style: IconButton.styleFrom(shape: const CircleBorder()),
+            icon: Badge(isLabelVisible: unread, backgroundColor: c.bgError, smallSize: 8, child: Icon(TeadIcons.bell, size: 22, color: c.iconPrimary)),
           ),
         ),
       ],
@@ -321,7 +360,7 @@ class CoachMark extends StatelessWidget {
       child: Container(
         width: 296,
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(color: c.bgInverse, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+        decoration: BoxDecoration(color: c.bgInverse, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -342,8 +381,10 @@ class CoachMark extends StatelessWidget {
                   style: FilledButton.styleFrom(
                     backgroundColor: c.bgSurface,
                     foregroundColor: c.textPrimary,
-                    minimumSize: const Size(48, 44),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+                    minimumSize: const Size(48, 40),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
                   ),
                   child: Text(gotItLabel, style: TeadText.buttonSmall),
                 ),
@@ -514,26 +555,32 @@ Future<T?> showTeadSheet<T>(BuildContext context, {String? title, required List<
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
-    showDragHandle: true,
+    showDragHandle: false,
     useSafeArea: true,
     backgroundColor: context.colors.bgSurface,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(TeadSize.radiusSheet))),
     builder: (context) {
       final c = context.colors;
       return Padding(
-        padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.viewInsetsOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            const SheetHandle(),
             if (title != null) ...[
               Row(
                 children: [
-                  Expanded(child: Text(title, style: TeadText.headingH3.copyWith(color: c.textPrimary))),
-                  IconButton(onPressed: () => Navigator.pop(context), icon: Icon(TeadIcons.x, color: c.iconSecondary), tooltip: 'Close'),
+                  Expanded(child: Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary))),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    style: IconButton.styleFrom(fixedSize: const Size(36, 36), minimumSize: const Size(36, 36)),
+                    icon: Icon(TeadIcons.x, color: c.iconSecondary),
+                    tooltip: 'Close',
+                  ),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 16),
             ],
             for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 16), children[i]],
           ],
@@ -541,4 +588,19 @@ Future<T?> showTeadSheet<T>(BuildContext context, {String? title, required List<
       );
     },
   );
+}
+
+/// Bottom sheet-ийн дээд бариул (Figma: Handle 36x4, дээрээс 8, доороос 16)
+class SheetHandle extends StatelessWidget {
+  const SheetHandle({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, bottom: 16),
+      child: Center(
+        child: Container(width: 36, height: 4, decoration: BoxDecoration(color: context.colors.bgMuted, borderRadius: BorderRadius.circular(TeadSize.radiusFull))),
+      ),
+    );
+  }
 }

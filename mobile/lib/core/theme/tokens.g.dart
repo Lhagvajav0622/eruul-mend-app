@@ -77,6 +77,19 @@ class TeadColors extends ThemeExtension<TeadColors> {
   final Color chart1;
   final Color chart2;
   final Color chartGrid;
+  final Color bgSurfaceHover;
+  final Color bgErrorHover;
+  final Color borderDisabled;
+  final Color borderBrandSubtle;
+  final Color borderSuccessSubtle;
+  final Color borderWarningSubtle;
+  final Color borderErrorSubtle;
+  final Color borderInfoSubtle;
+  final Color iconTertiary;
+  final Color urgencyEmergencyBar;
+  final Color urgencyTodayBar;
+  final Color urgencySoonBar;
+  final Color urgencySelfCareBar;
 
   const TeadColors({
     required this.bgCanvas,
@@ -151,6 +164,19 @@ class TeadColors extends ThemeExtension<TeadColors> {
     required this.chart1,
     required this.chart2,
     required this.chartGrid,
+    required this.bgSurfaceHover,
+    required this.bgErrorHover,
+    required this.borderDisabled,
+    required this.borderBrandSubtle,
+    required this.borderSuccessSubtle,
+    required this.borderWarningSubtle,
+    required this.borderErrorSubtle,
+    required this.borderInfoSubtle,
+    required this.iconTertiary,
+    required this.urgencyEmergencyBar,
+    required this.urgencyTodayBar,
+    required this.urgencySoonBar,
+    required this.urgencySelfCareBar,
   });
 
   static const light = TeadColors(
@@ -226,6 +252,19 @@ class TeadColors extends ThemeExtension<TeadColors> {
     chart1: Color(0xFF0E6E85),
     chart2: Color(0xFF94CFE2),
     chartGrid: Color(0xFFE5E7EB),
+    bgSurfaceHover: Color(0xFFF9FAFB),
+    bgErrorHover: Color(0xFFB91C1C),
+    borderDisabled: Color(0xFFE5E7EB),
+    borderBrandSubtle: Color(0xFFBEE4F0),
+    borderSuccessSubtle: Color(0xFFBBF7D0),
+    borderWarningSubtle: Color(0xFFFDE68A),
+    borderErrorSubtle: Color(0xFFFECACA),
+    borderInfoSubtle: Color(0xFFBFDBFE),
+    iconTertiary: Color(0xFF9CA3AF),
+    urgencyEmergencyBar: Color(0xFFDC2626),
+    urgencyTodayBar: Color(0xFFB45309),
+    urgencySoonBar: Color(0xFF1D4ED8),
+    urgencySelfCareBar: Color(0xFF15803D),
   );
 
   static const dark = TeadColors(
@@ -301,6 +340,19 @@ class TeadColors extends ThemeExtension<TeadColors> {
     chart1: Color(0xFF65B1C8),
     chart2: Color(0xFF0E6E85),
     chartGrid: Color(0xFF1F2937),
+    bgSurfaceHover: Color(0xFF1F2937),
+    bgErrorHover: Color(0xFFB91C1C),
+    borderDisabled: Color(0xFF1F2937),
+    borderBrandSubtle: Color(0xFF024959),
+    borderSuccessSubtle: Color(0xFF166534),
+    borderWarningSubtle: Color(0xFF92400E),
+    borderErrorSubtle: Color(0xFF991B1B),
+    borderInfoSubtle: Color(0xFF1E40AF),
+    iconTertiary: Color(0xFF6B7280),
+    urgencyEmergencyBar: Color(0xFFEF4444),
+    urgencyTodayBar: Color(0xFFFBBF24),
+    urgencySoonBar: Color(0xFF60A5FA),
+    urgencySelfCareBar: Color(0xFF4ADE80),
   );
 
   @override

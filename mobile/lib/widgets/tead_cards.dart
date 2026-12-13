@@ -17,7 +17,7 @@ class TeadCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final radius = BorderRadius.circular(TeadSize.radiusLg);
+    final radius = BorderRadius.circular(TeadSize.radiusCard);
     return Material(
       color: color ?? c.bgSurface,
       shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: borderColor ?? c.borderSubtle)),
@@ -121,7 +121,7 @@ class BulletCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(color: c.bgSubtle, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: c.bgSubtle, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -243,18 +243,18 @@ class UrgencyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final (bg, fg, accent, icon, bars) = switch (level) {
-      UrgencyLevel.emergency => (c.urgencyEmergencyBg, c.urgencyEmergencyText, c.bgError, TeadIcons.alertTriangle, 4),
-      UrgencyLevel.urgent => (c.urgencyTodayBg, c.urgencyTodayText, c.bgWarning, TeadIcons.alertCircle, 3),
-      UrgencyLevel.soon => (c.urgencySoonBg, c.urgencySoonText, c.bgInfo, TeadIcons.calendar, 2),
-      UrgencyLevel.selfCare => (c.urgencySelfCareBg, c.urgencySelfCareText, c.bgSuccess, TeadIcons.home, 1),
+    final (bg, fg, accent, bar, border, icon, bars) = switch (level) {
+      UrgencyLevel.emergency => (c.bgErrorSubtle, c.textError, c.bgError, c.urgencyEmergencyBar, c.borderErrorSubtle, TeadIcons.alertTriangle, 4),
+      UrgencyLevel.urgent => (c.bgWarningSubtle, c.urgencyTodayText, c.bgWarning, c.urgencyTodayBar, c.borderWarningSubtle, TeadIcons.alertCircle, 3),
+      UrgencyLevel.soon => (c.bgInfoSubtle, c.urgencySoonText, c.bgInfo, c.urgencySoonBar, c.borderInfoSubtle, TeadIcons.calendar, 2),
+      UrgencyLevel.selfCare => (c.bgSuccessSubtle, c.urgencySelfCareText, c.bgSuccess, c.urgencySelfCareBar, c.borderSuccessSubtle, TeadIcons.home, 1),
     };
     return Semantics(
       container: true,
       label: '$levelLabel. $title',
       child: Container(
         padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusCard), border: Border.all(color: border)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -272,7 +272,7 @@ class UrgencyCard extends StatelessWidget {
                           children: [
                             for (var i = 0; i < 4; i++) ...[
                               if (i > 0) const SizedBox(width: 3),
-                              Container(width: 16, height: 6, decoration: BoxDecoration(color: i < bars ? accent : c.urgencyTrack, borderRadius: BorderRadius.circular(3))),
+                              Container(width: 16, height: 6, decoration: BoxDecoration(color: i < bars ? bar : c.urgencyTrack, borderRadius: BorderRadius.circular(3))),
                             ],
                             const SizedBox(width: 8),
                             Flexible(child: Text(levelLabel, style: TeadText.labelSmall.copyWith(color: fg))),
@@ -295,7 +295,9 @@ class UrgencyCard extends StatelessWidget {
                 style: FilledButton.styleFrom(
                   backgroundColor: level == UrgencyLevel.emergency ? c.bgError : c.bgBrand,
                   foregroundColor: c.textOnBrand,
-                  minimumSize: const Size.fromHeight(48),
+                  minimumSize: const Size.fromHeight(44),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
                 ),
                 icon: Icon(level == UrgencyLevel.emergency ? TeadIcons.phone : TeadIcons.calendar, size: 20),
@@ -327,8 +329,8 @@ class EmergencyBanner extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
       decoration: BoxDecoration(
         color: c.bgSurface,
-        borderRadius: BorderRadius.circular(TeadSize.radiusLg),
-        border: Border.all(color: c.borderError, width: 1.5),
+        borderRadius: BorderRadius.circular(TeadSize.radiusCard),
+        border: Border.all(color: c.urgencyEmergencyBar, width: 1.5),
       ),
       child: Row(
         children: [
@@ -341,9 +343,10 @@ class EmergencyBanner extends StatelessWidget {
             style: FilledButton.styleFrom(
               backgroundColor: c.bgError,
               foregroundColor: c.textOnBrand,
-              minimumSize: const Size(73, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+              minimumSize: const Size(73, 36),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
             ),
             icon: const Icon(TeadIcons.phone, size: 18),
             label: Text('103', style: TeadText.buttonSmall),
@@ -356,10 +359,12 @@ class EmergencyBanner extends StatelessWidget {
 
 /// Tead Symptom check card (Figma: Symptom check card) - нүүрний "Бие тань тавгүй байна уу?"
 class SymptomCheckCard extends StatelessWidget {
-  const SymptomCheckCard({super.key, required this.title, required this.description, required this.buttonLabel, required this.onPressed});
+  const SymptomCheckCard({super.key, required this.title, this.description, required this.buttonLabel, required this.onPressed});
 
   final String title;
-  final String description;
+
+  /// Type=Guest үед л тайлбар харагдана (Logged in-д null)
+  final String? description;
   final String buttonLabel;
   final VoidCallback onPressed;
 
@@ -370,8 +375,8 @@ class SymptomCheckCard extends StatelessWidget {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         color: c.bgBrandSubtle,
-        borderRadius: BorderRadius.circular(TeadSize.radiusLg),
-        border: Border.all(color: c.bgBrandSubtle),
+        borderRadius: BorderRadius.circular(TeadSize.radiusCard),
+        border: Border.all(color: c.borderBrandSubtle),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -383,15 +388,18 @@ class SymptomCheckCard extends StatelessWidget {
               Expanded(child: Text(title, style: TeadText.headingH4.copyWith(color: c.textPrimary))),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(description, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          if (description != null) ...[
+            const SizedBox(height: 12),
+            Text(description!, style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+          ],
           const SizedBox(height: 12),
           FilledButton.icon(
             onPressed: onPressed,
             style: FilledButton.styleFrom(
               backgroundColor: c.bgBrand,
               foregroundColor: c.textOnBrand,
-              minimumSize: const Size.fromHeight(48),
+              minimumSize: const Size.fromHeight(44),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
             ),
             icon: const Icon(TeadIcons.mic, size: 20),
@@ -439,7 +447,7 @@ class MedicationCard extends StatelessWidget {
       MedState.taken => (c.bgSuccessSubtle, c.iconSuccess),
       MedState.due => (c.bgSurface, c.iconWarning),
       MedState.missed => (c.bgErrorSubtle, c.iconError),
-      MedState.upcoming => (c.bgInfoSubtle, c.textInfo),
+      MedState.upcoming => (c.bgBrandSubtle, c.iconBrand),
     };
     final due = state == MedState.due;
     Widget? trailing;
@@ -449,8 +457,9 @@ class MedicationCard extends StatelessWidget {
         style: FilledButton.styleFrom(
           backgroundColor: c.bgBrand,
           foregroundColor: c.textOnBrand,
-          minimumSize: const Size(64, 44),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusSm)),
+          minimumSize: const Size(64, 40),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
         ),
         icon: const Icon(TeadIcons.check, size: 18),
         label: Text(statusLabel!, style: TeadText.buttonSmall),
@@ -483,7 +492,7 @@ class MedicationCard extends StatelessWidget {
           Container(
             width: 44,
             height: 44,
-            decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+            decoration: BoxDecoration(color: iconBg, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
             child: Icon(TeadIcons.pill, size: 22, color: iconFg),
           ),
           const SizedBox(width: 12),
@@ -638,7 +647,7 @@ class PillButton extends StatelessWidget {
         customBorder: const StadiumBorder(),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -666,17 +675,17 @@ class TeadAlert extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final (bg, fg, icon) = switch (type) {
-      AlertType.info => (c.bgInfoSubtle, c.textInfo, TeadIcons.info),
-      AlertType.success => (c.bgSuccessSubtle, c.iconSuccess, TeadIcons.circleCheck),
-      AlertType.warning => (c.bgWarningSubtle, c.iconWarning, TeadIcons.alertTriangle),
-      AlertType.error => (c.bgErrorSubtle, c.iconError, TeadIcons.alertCircle),
+    final (bg, fg, border, icon) = switch (type) {
+      AlertType.info => (c.bgInfoSubtle, c.textInfo, c.borderInfoSubtle, TeadIcons.info),
+      AlertType.success => (c.bgSuccessSubtle, c.iconSuccess, c.borderSuccessSubtle, TeadIcons.circleCheck),
+      AlertType.warning => (c.bgWarningSubtle, c.iconWarning, c.borderWarningSubtle, TeadIcons.alertTriangle),
+      AlertType.error => (c.bgErrorSubtle, c.iconError, c.borderErrorSubtle, TeadIcons.alertCircle),
     };
     return Semantics(
       liveRegion: true,
       child: Container(
         padding: const EdgeInsets.fromLTRB(12, 12, 16, 12),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusMd)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(TeadSize.radiusLg), border: Border.all(color: border)),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

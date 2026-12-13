@@ -121,9 +121,6 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
           },
         ),
       ],
-      bottom: [
-        TeadButton(label: context.t('add_medication'), type: TeadButtonType.secondary, icon: TeadIcons.plus, onPressed: () => context.push('/health/meds/add')),
-      ],
     );
   }
 }
