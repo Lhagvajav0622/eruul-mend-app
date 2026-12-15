@@ -1,15 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import '../../ui.dart';
 
-import '../../core/i18n/strings.dart';
-import '../../core/state/app_state.dart';
-import '../../core/theme/app_theme.dart';
-import '../../data/models.dart';
-import '../../widgets/section_header.dart';
-import '../../widgets/tead_button.dart';
-
-/// 1.1 / 1.2 Нүүр - Anujin.
-/// Энэ нь эхлэл: Symptom check card + 2 widget (дараагийн үзлэг, өнөөдрийн эм) API-аас уншдаг.
+/// 1.1 Нүүр · зочин / 1.2 Нүүр · нэвтэрсэн - Anujin
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -18,113 +9,126 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Future<(Appointment?, int, int)>? _data;
+  Future<List<Department>>? _deps;
+  Future<(Appointment?, int, int, String?)>? _mine;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final app = AppScope.of(context);
-    _data ??= app.isSignedIn ? _load(app) : null;
+    _deps ??= app.api.departments(app.locale.languageCode);
+    if (app.isSignedIn) _mine ??= _loadMine(app);
   }
 
-  Future<(Appointment?, int, int)> _load(AppState app) async {
+  Future<(Appointment?, int, int, String?)> _loadMine(AppState app) async {
     final appts = await app.api.myAppointments();
     final meds = await app.api.medsToday();
-    return (appts.isEmpty ? null : appts.first, meds.taken, meds.total);
+    final firstDose = meds.doses.where((d) => d.status == 'TO_TAKE').firstOrNull;
+    return (appts.firstOrNull, meds.taken, meds.total, firstDose?.time);
   }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final app = AppScope.of(context);
+    final signedIn = app.isSignedIn;
     return ListView(
-      // Доод 160 - floating tab bar-ын доор контент далдлагдахгүйн тулд
-      padding: const EdgeInsets.fromLTRB(TeadSize.spaceScreenX, TeadSize.spaceScreenX, TeadSize.spaceScreenX, 160),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
       children: [
-        // Symptom check card
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: c.bgBrandSubtle,
-            borderRadius: BorderRadius.circular(TeadSize.radiusCard),
-            border: Border.all(color: c.borderBrand.withValues(alpha: 0.2)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(context.t('not_feeling_well'), style: TeadText.headingH4.copyWith(color: c.textPrimary)),
-              const SizedBox(height: 12),
-              TeadButton(label: context.t('check_symptoms'), icon: Icons.mic_none, onPressed: () => context.go('/ai')),
-            ],
-          ),
+        AppHeader(
+          initials: signedIn ? initialsOf(context.t('bat_saraa')) : '',
+          onMenu: () => context.push('/home/menu'),
+          onBell: () => context.push('/home/notifications'),
+          signInLabel: signedIn ? null : context.t('sign_in'),
+          onSignIn: () => context.push('/login'),
+          unread: signedIn,
         ),
-        const SizedBox(height: TeadSize.spaceStackLg),
-        FutureBuilder(
-          future: _data,
-          builder: (context, snap) {
-            final d = snap.data;
-            return Row(
-              children: [
-                Expanded(
-                  child: _Widget(
-                    icon: Icons.calendar_month_outlined,
-                    label: context.t('next_visit'),
-                    value: d?.$1 == null ? '—' : TimeOfDay.fromDateTime(d!.$1!.startsAt).format(context),
-                    detail: d?.$1?.doctorName ?? '',
-                  ),
-                ),
-                const SizedBox(width: TeadSize.spaceStackLg),
-                Expanded(
-                  child: _Widget(
-                    icon: Icons.medication_outlined,
-                    label: context.t('today_s_meds'),
-                    value: d == null ? '—' : '${d.$2}/${d.$3}',
-                    detail: '',
-                  ),
-                ),
-              ],
-            );
+        const SizedBox(height: 16),
+        if (!signedIn) ...[
+          TeadSearchField(
+            hint: context.t('search_clinics_doctors'),
+            onSubmitted: (q) => context.push('/book/doctors?q=${Uri.encodeQueryComponent(q)}'),
+          ),
+          const SizedBox(height: 12),
+        ],
+        SymptomCheckCard(
+          title: context.t('not_feeling_well'),
+          description: signedIn ? null : context.t('describe_your_symptoms_and_learn_how_urg'),
+          buttonLabel: context.t('check_symptoms'),
+          onPressed: () {
+            TriageSession.instance.reset();
+            context.push('/ai/chat');
           },
         ),
-        const SizedBox(height: TeadSize.spaceSection),
-        SectionHeader(title: context.t('packages')),
+        const SizedBox(height: 16),
+        if (signedIn)
+          FutureBuilder(
+            future: _mine,
+            builder: (context, snap) {
+              final (appt, taken, total, nextTime) = snap.data ?? (null, 0, 0, null);
+              return IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Expanded(
+                      child: HomeWidget(
+                        icon: TeadIcons.calendar,
+                        label: context.t('next_visit'),
+                        value: appt == null ? '—' : hhmm(appt.startsAt),
+                        caption: appt == null ? context.t('no_upcoming_bookings') : '${context.relativeDay(appt.startsAt)} · ${appt.doctorName ?? ''}',
+                        onTap: () {
+                          if (appt == null) {
+                            context.go('/book');
+                          } else {
+                            context.push('/book/detail/${appt.id}');
+                          }
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: HomeWidget(
+                        icon: TeadIcons.pill,
+                        label: context.t('morning_meds'),
+                        value: nextTime ?? '✓',
+                        caption: context.tr('2_4_meds_taken', {'2/4': '$taken/$total'}),
+                        onTap: () => context.push('/health/meds'),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          )
+        else ...[
+          Semantics(header: true, child: Text(context.t('departments'), style: TeadText.headingH4.copyWith(color: c.textPrimary))),
+          const SizedBox(height: 12),
+          FutureBuilder<List<Department>>(
+            future: _deps,
+            builder: (context, snap) => Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final d in snap.data ?? const <Department>[])
+                  TeadTag(
+                    label: d.name,
+                    large: true,
+                    onTap: () {
+                      BookingDraft.instance
+                        ..reset()
+                        ..department = d;
+                      context.push('/book/doctors');
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+        Semantics(header: true, child: Text(context.t('packages'), style: TeadText.headingH4.copyWith(color: c.textPrimary))),
+        const SizedBox(height: 12),
+        PackageCard(title: context.t('full_body_check_up'), subtitle: context.t('100_000_12_markers'), onTap: () => context.go('/book')),
       ],
-    );
-  }
-}
-
-/// Home widget (Figma: Medication -> Home widget)
-class _Widget extends StatelessWidget {
-  const _Widget({required this.icon, required this.label, required this.value, required this.detail});
-
-  final IconData icon;
-  final String label;
-  final String value;
-  final String detail;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      label: '$label $value $detail',
-      excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: c.bgSurface,
-          borderRadius: BorderRadius.circular(TeadSize.radiusCard),
-          border: Border.all(color: c.borderSubtle),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(icon, color: c.iconBrand),
-            const SizedBox(height: 6),
-            Text(label, style: TeadText.labelSmall.copyWith(color: c.textSecondary)),
-            Text(value, style: TeadText.headingH2.copyWith(color: c.textPrimary)),
-            if (detail.isNotEmpty) Text(detail, style: TeadText.caption.copyWith(color: c.textSecondary)),
-          ],
-        ),
-      ),
     );
   }
 }
