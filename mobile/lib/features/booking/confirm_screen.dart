@@ -59,6 +59,12 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
       title: context.t('review_booking'),
       children: [
         TeadStepper(steps: [context.t('doctor'), context.t('visits_2'), context.t('review'), context.t('payment')], current: 3),
+        if (BookingDraft.instance.package != null)
+          SelectedPackageBanner(
+            name: BookingDraft.instance.package!.name,
+            price: money(BookingDraft.instance.package!.price),
+            selectedLabel: context.t('selected_package'),
+          ),
         TeadListItem(avatar: initialsOf(d.name), title: '${d.name} · ${d.department}', subtitle: '${context.slotLabel(slot.startsAt)} · ${d.hospital}'),
         SectionHeader(title: context.t('who_is_this_visit_for')),
         FutureBuilder<List<FamilyMember>>(

@@ -28,6 +28,9 @@ class _PayScreenState extends State<PayScreen> {
   Timer? _poll;
   Duration _left = Duration.zero;
   bool _checking = false;
+
+  /// Товч дээр эргэлдэх дүрс зөвхөн хэрэглэгч дарсан үед (3 секунд тутмын шалгалтад биш)
+  bool _busy = false;
   bool _showQr = false;
   String? _error;
 
@@ -107,7 +110,7 @@ class _PayScreenState extends State<PayScreen> {
     final id = _draft.created?.id;
     if (id == null || _checking || _stage != _Stage.waiting) return;
     _checking = true;
-    if (!silent) setState(() {});
+    if (!silent) setState(() => _busy = true);
     try {
       final status = await AppScope.read(context).api.paymentStatus(id);
       if (!mounted) return;
@@ -122,16 +125,16 @@ class _PayScreenState extends State<PayScreen> {
       // Сүлжээ түр тасарвал дараагийн удаа дахин шалгана
     } finally {
       _checking = false;
-      if (mounted && !silent) setState(() {});
+      if (mounted && !silent) setState(() => _busy = false);
     }
   }
 
   Future<void> _testPay() async {
     final id = _draft.created?.id;
     if (id == null) return;
-    setState(() => _checking = true);
+    setState(() => _busy = true);
     await AppScope.read(context).api.testPay(id);
-    _checking = false;
+    _busy = false;
     _onPaid();
   }
 
@@ -195,11 +198,11 @@ class _PayScreenState extends State<PayScreen> {
       bottom: _stage != _Stage.waiting
           ? const []
           : [
-              if (_info?.test == true) TeadButton(label: context.t('test_mark_paid'), loading: _checking, onPressed: _testPay),
+              if (_info?.test == true) TeadButton(label: context.t('test_mark_paid'), loading: _busy, onPressed: _testPay),
               TeadButton(
                 label: context.t('check_payment'),
                 type: _info?.test == true ? TeadButtonType.secondary : TeadButtonType.primary,
-                loading: _checking && _info?.test != true,
+                loading: _busy && _info?.test != true,
                 onPressed: () => _check(),
               ),
             ],
