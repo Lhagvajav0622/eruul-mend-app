@@ -155,6 +155,7 @@ export default function Today() {
                   <span className="spacer" />
                   <Urgency level={p.assessment?.urgency} />
                 </div>
+                {p.assessment?.ai?.summary && <p style={{ margin: "12px 0 0" }}>{p.assessment.ai.summary}</p>}
                 <ul style={{ margin: "12px 0 0", paddingLeft: 18, lineHeight: "26px" }}>
                   {p.reason && <li>{p.reason}</li>}
                   {p.assessment?.reasons?.map((r) => <li key={r}>{r}</li>)}

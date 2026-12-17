@@ -215,13 +215,17 @@ class FamilyMember {
 
 /// AI үнэлгээний эцсийн дүн
 class TriageResult {
-  TriageResult({required this.urgency, required this.specialty, required this.reasons});
+  TriageResult({required this.urgency, required this.specialty, required this.reasons, this.ai});
 
   factory TriageResult.fromJson(Map<String, dynamic> j) => TriageResult(
         urgency: j['urgency'] as String,
         specialty: j['specialty'] as String,
         reasons: (j['reasons'] as List? ?? const []).cast<String>(),
+        ai: j['ai'] == null ? null : AiAdvice.fromJson(j['ai'] as Map<String, dynamic>),
       );
+
+  /// AI-н тайлбар, зөвлөгөө. AI ажиллаагүй бол null (дүрмийн үнэлгээ хэвээр)
+  final AiAdvice? ai;
 
   /// EMERGENCY | TODAY | SOON | SELF_CARE
   final String urgency;
@@ -300,4 +304,19 @@ class AppNotification {
   final String title;
   final String body;
   final String link;
+}
+
+/// AI-н зөвлөгөө (2.5-2.8 үр дүн)
+class AiAdvice {
+  const AiAdvice({required this.summary, required this.advice, required this.seeDoctorIf});
+
+  factory AiAdvice.fromJson(Map<String, dynamic> j) => AiAdvice(
+        summary: j['summary'] as String? ?? '',
+        advice: (j['advice'] as List? ?? const []).cast<String>(),
+        seeDoctorIf: (j['seeDoctorIf'] as List? ?? const []).cast<String>(),
+      );
+
+  final String summary;
+  final List<String> advice;
+  final List<String> seeDoctorIf;
 }

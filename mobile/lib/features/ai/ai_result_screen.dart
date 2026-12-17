@@ -44,7 +44,11 @@ class AiResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final urgency = GoRouterState.of(context).uri.queryParameters['urgency'] ?? TriageSession.instance.result?.urgency ?? 'TODAY';
+    final override = GoRouterState.of(context).uri.queryParameters['urgency'];
+    final session = TriageSession.instance.result;
+    final urgency = override ?? session?.urgency ?? 'TODAY';
+    // Энэ үнэлгээний AI тайлбар (түүхээс нээсэн хуучин үр дүнд хэрэглэхгүй)
+    final ai = override == null || override == session?.urgency ? session?.ai : null;
     final disclaimer = Text(
       context.t('this_isn_t_a_diagnosis_and_doesn_t_repla'),
       textAlign: TextAlign.center,
@@ -89,7 +93,7 @@ class AiResultScreen extends StatelessWidget {
             level: UrgencyLevel.soon,
             levelLabel: context.t('see_a_doctor_soon'),
             title: context.t('see_a_doctor_soon'),
-            body: context.t('fever_above_38_5_for_2_days_we_recommend'),
+            body: ai != null && ai.summary.isNotEmpty ? ai.summary : context.t('fever_above_38_5_for_2_days_we_recommend'),
             actionLabel: context.t('book'),
             onAction: () => _book(context),
             disclaimer: context.t('ai_first_assessment_not_a_diagnosis'),
@@ -110,7 +114,7 @@ class AiResultScreen extends StatelessWidget {
             level: UrgencyLevel.selfCare,
             levelLabel: context.t('care_at_home'),
             title: context.t('care_at_home'),
-            body: context.t('if_the_same_or_worse_we_ll_check_again'),
+            body: ai != null && ai.summary.isNotEmpty ? ai.summary : context.t('if_the_same_or_worse_we_ll_check_again'),
             disclaimer: context.t('ai_first_assessment_not_a_diagnosis'),
           ),
           <Widget>[
@@ -130,7 +134,7 @@ class AiResultScreen extends StatelessWidget {
             level: UrgencyLevel.urgent,
             levelLabel: context.t('see_a_doctor_today'),
             title: context.t('see_a_doctor_today'),
-            body: context.t('fever_above_38_5_for_2_days_we_recommend'),
+            body: ai != null && ai.summary.isNotEmpty ? ai.summary : context.t('fever_above_38_5_for_2_days_we_recommend'),
             actionLabel: context.t('book_for_today'),
             onAction: () => _book(context),
             disclaimer: context.t('ai_first_assessment_not_a_diagnosis'),
@@ -148,10 +152,19 @@ class AiResultScreen extends StatelessWidget {
         ),
     };
 
+    // AI зөвлөгөө ирсэн бол ерөнхий жишээ зөвлөгөөний оронд түүнийг харуулна
+    final aiExtra = ai == null || urgency == 'EMERGENCY'
+        ? null
+        : <Widget>[
+            if (ai.advice.isNotEmpty) ...[SectionHeader(title: context.t('what_to_do_now')), BulletCard(items: ai.advice)],
+            if (ai.seeDoctorIf.isNotEmpty) ...[SectionHeader(title: context.t('see_a_doctor_if')), BulletCard(items: ai.seeDoctorIf)],
+            PackageCard(icon: null, title: context.t('why_this_result'), onTap: () => context.push('/ai/why')),
+          ];
+
     return TeadPage(
       title: context.t('assessment_result'),
       gap: 12,
-      children: [card, ...extra],
+      children: [card, ...(aiExtra ?? extra)],
       bottom: actions,
     );
   }

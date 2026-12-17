@@ -42,7 +42,7 @@ export type AdminAppointment = {
   reason: string | null;
   patient: { id: string; name: string | null; phone: string; registerNo: string | null; allergies?: string[]; bloodType?: string | null };
   doctor: { id: string; name: string; department: { nameMn: string } };
-  assessment: { urgency: Urgency | null; reasons?: string[] } | null;
+  assessment: { urgency: Urgency | null; reasons?: string[]; ai?: { summary: string } | null } | null;
   familyMember?: { name: string; relation: string } | null;
   doctorNote?: string | null;
 };
