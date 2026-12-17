@@ -342,7 +342,20 @@ class AppHeader extends StatelessWidget {
 
 /// Tead Coach mark (Figma: Coach mark) - 0.4, 0.5 заавар
 class CoachMark extends StatelessWidget {
-  const CoachMark({super.key, required this.title, required this.body, required this.step, required this.gotItLabel, required this.onGotIt, this.skipLabel, this.onSkip});
+  const CoachMark({
+    super.key,
+    required this.title,
+    required this.body,
+    required this.step,
+    required this.gotItLabel,
+    required this.onGotIt,
+    this.skipLabel,
+    this.onSkip,
+    this.arrowRight,
+  });
+
+  /// Доош заасан сум: картын баруун ирмэгээс хэдэн px зайд (заасан товч руу). null бол сумгүй.
+  final double? arrowRight;
 
   final String title;
   final String body;
@@ -355,9 +368,7 @@ class CoachMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    return Semantics(
-      liveRegion: true,
-      child: Container(
+    final card = Container(
         width: 296,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(color: c.bgInverse, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
@@ -392,7 +403,22 @@ class CoachMark extends StatelessWidget {
             ),
           ],
         ),
-      ),
+      );
+    return Semantics(
+      liveRegion: true,
+      child: arrowRight == null
+          ? card
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                card,
+                Padding(
+                  padding: EdgeInsets.only(right: arrowRight!),
+                  child: _BouncingArrow(color: c.bgInverse),
+                ),
+              ],
+            ),
     );
   }
 }
@@ -604,4 +630,54 @@ class SheetHandle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// CoachMark-ийн доош заасан гурвалжин сум. Бага зэрэг дээш доош хөдөлж анхаарал татна.
+class _BouncingArrow extends StatefulWidget {
+  const _BouncingArrow({required this.color});
+
+  final Color color;
+
+  @override
+  State<_BouncingArrow> createState() => _BouncingArrowState();
+}
+
+class _BouncingArrowState extends State<_BouncingArrow> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final arrow = CustomPaint(size: const Size(28, 16), painter: _TrianglePainter(widget.color));
+    if (MediaQuery.disableAnimationsOf(context)) return arrow;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, child) => Transform.translate(offset: Offset(0, 6 * Curves.easeInOut.transform(_c.value)), child: child),
+      child: arrow,
+    );
+  }
+}
+
+class _TrianglePainter extends CustomPainter {
+  const _TrianglePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_TrianglePainter old) => old.color != color;
 }

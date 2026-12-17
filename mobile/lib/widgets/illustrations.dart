@@ -204,3 +204,24 @@ class UrgencyScale extends StatelessWidget {
     );
   }
 }
+
+/// Шинэ элемент гарч ирэхэд зөөлөн дээш гулсаж тодорно (чат мессеж, карт).
+/// "Хөдөлгөөн багасгах" асаалттай бол шууд харуулна.
+class Appear extends StatelessWidget {
+  const Appear({super.key, required this.child, this.delay = Duration.zero});
+
+  final Widget child;
+  final Duration delay;
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 280) + delay,
+      curve: Interval(delay.inMilliseconds / (280 + delay.inMilliseconds), 1, curve: Curves.easeOutCubic),
+      builder: (_, t, c) => Opacity(opacity: t, child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: c)),
+      child: child,
+    );
+  }
+}

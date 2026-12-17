@@ -12,7 +12,18 @@ class AppShell extends StatelessWidget {
       extendBody: true,
       body: Stack(
         children: [
-          SafeArea(bottom: false, child: shell),
+          SafeArea(
+            bottom: false,
+            // Tab солиход шинэ дэлгэц зөөлөн тодорно
+            child: TweenAnimationBuilder<double>(
+              key: ValueKey(shell.currentIndex),
+              tween: Tween(begin: MediaQuery.disableAnimationsOf(context) ? 1 : 0, end: 1),
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOut,
+              builder: (_, t, child) => Opacity(opacity: 0.4 + 0.6 * t, child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child)),
+              child: shell,
+            ),
+          ),
           Positioned(right: 0, bottom: 130, child: SosHandle(onCall: () => context.push('/calling'))),
         ],
       ),

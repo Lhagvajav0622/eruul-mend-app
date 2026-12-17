@@ -1,14 +1,23 @@
 import '../../ui.dart';
 
 /// 3.12 Миний захиалгууд · 3.16 цуцалсны дараа - Khuyagaa
-class MyBookingsScreen extends StatefulWidget {
+/// "Цаг авах" tab дотор сегментээр солигддог (BookHomeScreen). /book/mine холбоосоор ирвэл энэ tab шууд нээгдэнэ.
+class MyBookingsScreen extends StatelessWidget {
   const MyBookingsScreen({super.key});
 
   @override
-  State<MyBookingsScreen> createState() => _MyBookingsScreenState();
+  Widget build(BuildContext context) => const BookHomeScreen(initialTab: 1);
 }
 
-class _MyBookingsScreenState extends State<MyBookingsScreen> {
+/// Миний захиалгуудын жагсаалт (Ирэх / Өнгөрсөн)
+class MyBookingsView extends StatefulWidget {
+  const MyBookingsView({super.key});
+
+  @override
+  State<MyBookingsView> createState() => _MyBookingsViewState();
+}
+
+class _MyBookingsViewState extends State<MyBookingsView> {
   bool _past = false;
   Future<List<Appointment>>? _list;
 
@@ -25,21 +34,9 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: TopBar(title: context.t('book'), showBack: false),
-      body: RefreshIndicator(
-        onRefresh: () async => _setPast(_past),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 140),
-          children: [
-            TeadSegment(
-              labels: [context.t('new_booking'), context.t('my_bookings')],
-              index: 1,
-              onChanged: (i) {
-                if (i == 0) context.go('/book');
-              },
-            ),
-            const SizedBox(height: 16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
             Row(
               children: [
                 TeadTag(label: context.t('upcoming'), large: true, selected: !_past, onTap: () => _setPast(false)),
@@ -74,9 +71,7 @@ class _MyBookingsScreenState extends State<MyBookingsScreen> {
               },
             ),
             NoteRow(icon: TeadIcons.clock, text: context.t('you_ll_get_a_reminder_1_hour_before')),
-          ],
-        ),
-      ),
+      ],
     );
   }
 }

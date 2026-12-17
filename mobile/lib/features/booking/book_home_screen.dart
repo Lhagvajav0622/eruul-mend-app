@@ -3,7 +3,10 @@ import '../../ui.dart';
 /// 3.1 Цаг авах (Цаг авах tab) - Khuyagaa
 /// Segment: "Шинэ цаг" (энэ) | "Миний захиалгууд" (3.12).
 class BookHomeScreen extends StatefulWidget {
-  const BookHomeScreen({super.key});
+  const BookHomeScreen({super.key, this.initialTab = 0});
+
+  /// 0 Шинэ цаг, 1 Миний захиалгууд
+  final int initialTab;
 
   @override
   State<BookHomeScreen> createState() => _BookHomeScreenState();
@@ -11,6 +14,7 @@ class BookHomeScreen extends StatefulWidget {
 
 class _BookHomeScreenState extends State<BookHomeScreen> {
   Future<(List<Department>, List<Doctor>)>? _data;
+  late int _tab = widget.initialTab;
 
   @override
   void didChangeDependencies() {
@@ -49,12 +53,38 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
         children: [
           TeadSegment(
             labels: [context.t('new_booking'), context.t('my_bookings')],
-            index: 0,
-            onChanged: (i) {
-              if (i == 1) context.go('/book/mine');
-            },
+            index: _tab,
+            onChanged: (i) => setState(() => _tab = i),
           ),
           const SizedBox(height: 14),
+          // Сегмент солиход хуудас бүтнээрээ биш, доорх агуулга л зөөлөн солигдоно
+          AnimatedSwitcher(
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 260),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            layoutBuilder: (current, previous) => Stack(alignment: Alignment.topCenter, children: [...previous, if (current != null) current]),
+            transitionBuilder: (child, anim) {
+              final fromRight = (child.key as ValueKey<int>).value == 1;
+              return FadeTransition(
+                opacity: anim,
+                child: SlideTransition(
+                  position: Tween(begin: Offset(fromRight ? 0.06 : -0.06, 0), end: Offset.zero).animate(anim),
+                  child: child,
+                ),
+              );
+            },
+            child: _tab == 1 ? const MyBookingsView(key: ValueKey(1)) : _newBooking(context, c),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _newBooking(BuildContext context, TeadColors c) {
+    return Column(
+      key: const ValueKey(0),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
           TeadSearchField(
             hint: context.t('search_doctors_clinics_specialties'),
             onSubmitted: (q) {
@@ -120,8 +150,7 @@ class _BookHomeScreenState extends State<BookHomeScreen> {
               ],
             ),
           ),
-        ],
-      ),
+      ],
     );
   }
 }

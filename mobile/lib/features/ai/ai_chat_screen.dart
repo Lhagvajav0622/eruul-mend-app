@@ -1,7 +1,8 @@
 import '../../ui.dart';
 
 /// 2.3 Шинж тэмдэг (AI чат) + 2.3b Нэвтэрч үргэлжлүүлэх - Namjilmaa
-/// Эхний асуулт (шинж тэмдгээ бичих) чатаар, дараагийнх нь 2.4 дэлгэц дээр.
+/// Хэрэглэгч шинж тэмдгээ чөлөөтэй бичнэ, AI 1-3 тодруулах асуулт асууна.
+/// Хангалттай болмогц үлдсэн асуултыг 2.4 дэлгэц дээр товчоор, эсвэл шууд дүн рүү.
 class AiChatScreen extends StatefulWidget {
   const AiChatScreen({super.key});
 
@@ -11,6 +12,7 @@ class AiChatScreen extends StatefulWidget {
 
 class _AiChatScreenState extends State<AiChatScreen> {
   final _input = TextEditingController();
+  final _scroll = ScrollController();
   final _messages = <(String, bool)>[]; // (текст, хэрэглэгчийнх эсэх)
   bool _loading = true;
   bool _playing = false;
@@ -27,6 +29,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
   @override
   void dispose() {
     _input.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -49,29 +52,44 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   Future<void> _send() async {
     final text = _input.text.trim();
-    final q = _s.question;
-    if (text.isEmpty || q == null || _s.id == null) return;
+    if (text.isEmpty || _s.id == null || _loading) return;
     _input.clear();
     setState(() {
       _messages.add((text, true));
       _loading = true;
+      _error = null;
     });
+    final history = [
+      for (final (t, mine) in _messages) {'role': mine ? 'user' : 'assistant', 'content': t},
+    ];
     try {
-      final res = await AppScope.read(context).api.answerTriage(_s.id!, q.id, text, guestToken: _s.guestToken);
-      _s.answers[q.id] = text;
-      _s.progress = TriageProgress.fromJson(res['progress'] as Map<String, dynamic>);
+      final app = AppScope.read(context);
+      final res = await app.api.chatTriage(_s.id!, history, guestToken: _s.guestToken);
       if (!mounted) return;
+      _s.answers.putIfAbsent('symptom', () => history.first['content']!);
+      final reply = res['reply'] as String?;
+      if (reply != null && reply.isNotEmpty) setState(() => _messages.add((reply, false)));
+      if (res['progress'] != null) _s.progress = TriageProgress.fromJson(res['progress'] as Map<String, dynamic>);
+
       if (res['result'] != null) {
         _s.result = TriageResult.fromJson(res['result'] as Map<String, dynamic>);
-        context.pushReplacement('/ai/result');
+        await Future<void>.delayed(const Duration(milliseconds: 900));
+        if (mounted) context.pushReplacement('/ai/result');
         return;
       }
-      _s.question = TriageQuestion.fromJson(res['question'] as Map<String, dynamic>);
-      // 2.3b: зочин удаан ярилцвал нэвтрэхийг санал болгоно
-      if (!AppScope.read(context).isSignedIn && _messages.length >= 3) await _askSignIn();
-      if (mounted) context.push('/ai/question');
+      if (res['question'] != null) {
+        _s.question = TriageQuestion.fromJson(res['question'] as Map<String, dynamic>);
+        // Хариуг уншиж амжих хугацаа өгөөд дараагийн алхам руу
+        await Future<void>.delayed(Duration(milliseconds: reply == null ? 0 : 1200));
+        if (!mounted) return;
+        // 2.3b: зочин удаан ярилцвал нэвтрэхийг санал болгоно
+        if (!app.isSignedIn && _messages.length >= 5) await _askSignIn();
+        if (mounted) context.push('/ai/question');
+      }
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? e.code);
+    } catch (_) {
+      if (mounted) setState(() => _error = context.t('check_your_connection_and_try_again'));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -90,25 +108,26 @@ class _AiChatScreenState extends State<AiChatScreen> {
         ],
       );
 
+  /// Шинэ мессеж ирэхэд доош нь гулсуулна
+  @override
+  void setState(VoidCallback fn) {
+    super.setState(fn);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) {
+        _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final p = _s.progress;
-    final lang = AppScope.of(context).locale.languageCode;
-    final first = _s.question?.text[lang] ?? '';
     return Scaffold(
       appBar: TopBar(title: context.t('check_symptoms')),
       body: SafeArea(
         child: ListView(
+          controller: _scroll,
           padding: const EdgeInsets.all(16),
           children: [
-            if (p != null)
-              AiQuestionProgress(
-                label: context.tr('question_3_7', {'3/7': '${p.current}/${p.total}'}),
-                hint: context.tr('4_questions_to_result', {'4': '${p.remaining}'}),
-                current: p.current,
-                total: p.total,
-              ),
-            const SizedBox(height: 16),
             AiMessage(text: context.t('hello_i_ll_listen_to_your_symptoms_and_g'), time: TimeOfDay.now().format(context)),
             const SizedBox(height: 16),
             ListenButton(
@@ -117,9 +136,11 @@ class _AiChatScreenState extends State<AiChatScreen> {
               // Дуугаар уншуулах (TTS)-д flutter_tts package хэрэгтэй - дараа нэмнэ.
               onTap: () => setState(() => _playing = !_playing),
             ),
-            for (final (text, mine) in _messages) ...[const SizedBox(height: 16), AiMessage(text: text, fromUser: mine)],
-            if (_messages.isNotEmpty && first.isNotEmpty && !_loading) ...[const SizedBox(height: 16), AiMessage(text: first)],
-            if (_loading) ...[const SizedBox(height: 16), AiMessage(typingLabel: context.t('ai_is_typing'))],
+            for (var i = 0; i < _messages.length; i++) ...[
+              const SizedBox(height: 16),
+              Appear(key: ValueKey(i), child: AiMessage(text: _messages[i].$1, fromUser: _messages[i].$2)),
+            ],
+            if (_loading && _s.id != null) ...[const SizedBox(height: 16), Appear(child: AiMessage(typingLabel: context.t('ai_is_typing')))],
             if (_error != null) ...[const SizedBox(height: 16), TeadAlert(type: AlertType.error, title: _error!)],
           ],
         ),

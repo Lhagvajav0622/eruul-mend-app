@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../core/theme/app_theme.dart';
 import 'tead_icons.dart';
@@ -545,34 +546,57 @@ class TeadSegment extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
+    final still = MediaQuery.disableAnimationsOf(context);
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(color: c.bgMuted, borderRadius: BorderRadius.circular(TeadSize.radiusLg)),
-      child: Row(
+      child: Stack(
         children: [
-          for (var i = 0; i < labels.length; i++)
-            Expanded(
-              child: Semantics(
-                button: true,
-                selected: i == index,
-                child: Material(
-                  color: i == index ? c.bgSurface : Colors.transparent,
-                  elevation: i == index ? 1 : 0,
-                  shadowColor: const Color(0x33000000),
+          // Сонгосон хэсгийн цагаан "thumb" нь гулсаж шилжинэ
+          AnimatedAlign(
+            alignment: Alignment(labels.length == 1 ? 0 : -1 + 2 * index / (labels.length - 1), 0),
+            duration: still ? Duration.zero : const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic,
+            child: FractionallySizedBox(
+              widthFactor: 1 / labels.length,
+              child: Container(
+                height: 40,
+                decoration: BoxDecoration(
+                  color: c.bgSurface,
                   borderRadius: BorderRadius.circular(9),
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(9),
-                    onTap: () => onChanged(i),
-                    child: SizedBox(
-                      height: 40,
-                      child: Center(
-                        child: Text(labels[i], style: TeadText.labelMedium.copyWith(color: i == index ? c.textPrimary : c.textSecondary)),
+                  boxShadow: const [BoxShadow(color: Color(0x22000000), blurRadius: 3, offset: Offset(0, 1))],
+                ),
+              ),
+            ),
+          ),
+          Row(
+            children: [
+              for (var i = 0; i < labels.length; i++)
+                Expanded(
+                  child: Semantics(
+                    button: true,
+                    selected: i == index,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(9),
+                      onTap: () {
+                        if (i != index) HapticFeedback.selectionClick();
+                        onChanged(i);
+                      },
+                      child: SizedBox(
+                        height: 40,
+                        child: Center(
+                          child: AnimatedDefaultTextStyle(
+                            duration: still ? Duration.zero : const Duration(milliseconds: 200),
+                            style: TeadText.labelMedium.copyWith(color: i == index ? c.textPrimary : c.textSecondary),
+                            child: Text(labels[i]),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ),
+            ],
+          ),
         ],
       ),
     );
