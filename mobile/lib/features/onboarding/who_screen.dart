@@ -16,6 +16,13 @@ class _WhoScreenState extends State<WhoScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.colors;
+    final looks = {
+      'myself': (TeadIcons.user, c.bgBrandSubtle, c.iconBrand),
+      'child': (TeadIcons.baby, c.bgInfoSubtle, c.textInfo),
+      'elderly': (TeadIcons.heartHandshake, c.bgWarningSubtle, c.iconWarning),
+      'chronic': (TeadIcons.activity, c.bgSuccessSubtle, c.iconSuccess),
+    };
     final options = [
       ('myself', 'myself', 'your_own_symptoms_visits_and_meds'),
       ('child', 'for_my_child', 'questions_suited_to_age_and_weight'),
@@ -39,6 +46,9 @@ class _WhoScreenState extends State<WhoScreen> {
         const SizedBox(height: 4),
         for (final (id, title, sub) in options)
           OptionCard(
+            icon: looks[id]!.$1,
+            iconBackground: looks[id]!.$2,
+            iconColor: looks[id]!.$3,
             title: context.t(title),
             subtitle: context.t(sub),
             selected: _selected.contains(id),

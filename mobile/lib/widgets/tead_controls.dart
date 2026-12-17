@@ -379,7 +379,22 @@ class TeadStepper extends StatelessWidget {
 
 /// Tead Option card (Figma: Option card) - радио сонголттой карт (OB.3).
 class OptionCard extends StatelessWidget {
-  const OptionCard({super.key, required this.title, this.subtitle, required this.selected, required this.onTap, this.multi = false});
+  const OptionCard({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.selected,
+    required this.onTap,
+    this.multi = false,
+    this.icon,
+    this.iconBackground,
+    this.iconColor,
+  });
+
+  /// Зүүн талын өнгөт дүрс (заавал биш)
+  final IconData? icon;
+  final Color? iconBackground;
+  final Color? iconColor;
 
   final String title;
   final String? subtitle;
@@ -408,6 +423,17 @@ class OptionCard extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             child: Row(
               children: [
+                if (icon != null) ...[
+                  ExcludeSemantics(
+                    child: Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(color: iconBackground ?? c.bgBrandSubtle, borderRadius: BorderRadius.circular(14)),
+                      child: Icon(icon, size: 26, color: iconColor ?? c.iconBrand),
+                    ),
+                  ),
+                  const SizedBox(width: 14),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

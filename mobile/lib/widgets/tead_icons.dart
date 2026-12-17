@@ -10,6 +10,7 @@ abstract final class TeadIcons {
   static const IconData ambulance = LucideIcons.ambulance;
   static const IconData arrowLeft = LucideIcons.arrowLeft;
   static const IconData assistant = LucideIcons.messageCircleHeart;
+  static const IconData baby = LucideIcons.baby;
   static const IconData bell = LucideIcons.bell;
   static const IconData calendar = LucideIcons.calendar;
   static const IconData calendarCheck = LucideIcons.calendarCheck;
@@ -26,6 +27,7 @@ abstract final class TeadIcons {
   static const IconData eye = LucideIcons.eye;
   static const IconData file = LucideIcons.file;
   static const IconData fileText = LucideIcons.fileText;
+  static const IconData heartHandshake = LucideIcons.heartHandshake;
   static const IconData heartPulse = LucideIcons.heartPulse;
   static const IconData home = LucideIcons.house;
   static const IconData hospital = LucideIcons.hospital;
