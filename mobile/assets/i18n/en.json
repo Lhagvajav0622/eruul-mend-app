@@ -652,5 +652,6 @@
   "urgency_scale_title": "AI advice has 3 levels",
   "level_call_103": "Call 103",
   "level_today": "Doctor today",
-  "level_home": "Watch at home"
+  "level_home": "Watch at home",
+  "emergency_generic_body": "Your symptoms may need urgent care. Call 103 now."
 }

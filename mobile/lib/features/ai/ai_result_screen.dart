@@ -62,7 +62,10 @@ class AiResultScreen extends StatelessWidget {
             level: UrgencyLevel.emergency,
             levelLabel: context.t('emergency'),
             title: context.t('emergency_care_needed'),
-            body: context.t('chest_pain_and_shortness_of_breath_need_'),
+            // Цээж/амьсгалын шинж бол тодорхой текст, бусад (AI чатаар илэрсэн) үед ерөнхий текст
+            body: (session?.reasons ?? const []).any((r) => r.contains('chest_pain') || r.contains('breathless')) || session == null
+                ? context.t('chest_pain_and_shortness_of_breath_need_')
+                : context.t('emergency_generic_body'),
             actionLabel: context.t('call_103'),
             onAction: call103,
             disclaimer: context.t('ai_first_assessment_not_a_diagnosis'),
