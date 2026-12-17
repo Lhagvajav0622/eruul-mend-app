@@ -16,7 +16,7 @@ class AppState extends ChangeNotifier {
         _readAloud = _prefs.getBool('readAloud') ?? false,
         _token = _prefs.getString('token'),
         _onboardingSeen = _prefs.getBool('onboardingSeen') ?? false {
-    api = Api(ApiClient(tokenProvider: () => _token));
+    api = Api(ApiClient(tokenProvider: () => _token, localeProvider: () => _locale.languageCode));
   }
 
   /// Backend API. Жишээ: `AppScope.read(context).api.doctors()`

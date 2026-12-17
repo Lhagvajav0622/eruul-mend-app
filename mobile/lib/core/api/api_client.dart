@@ -21,11 +21,14 @@ class ApiException implements Exception {
 
 /// Бүх API дуудлага энэ классаар дамжина. Token-ийг автоматаар толгойд нэмнэ.
 class ApiClient {
-  ApiClient({required this.tokenProvider, http.Client? client, String? baseUrl})
+  ApiClient({required this.tokenProvider, this.localeProvider, http.Client? client, String? baseUrl})
       : _http = client ?? http.Client(),
         _base = baseUrl ?? apiBaseUrl;
 
   final String? Function() tokenProvider;
+
+  /// Апп-ын хэл (mn/en). Backend AI зөвлөгөөг энэ хэлээр бичнэ.
+  final String Function()? localeProvider;
   final http.Client _http;
   final String _base;
 
@@ -33,6 +36,7 @@ class ApiClient {
     final token = tokenProvider();
     return {
       'content-type': 'application/json',
+      'accept-language': localeProvider?.call() ?? 'mn',
       if (token != null) 'authorization': 'Bearer $token',
     };
   }
