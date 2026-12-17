@@ -645,5 +645,12 @@
   "something_went_wrong": "Something went wrong",
   "no_history_yet": "No visits or assessments yet",
   "test_code": "Test code",
-  "see_a_doctor_if": "See a doctor if"
+  "see_a_doctor_if": "See a doctor if",
+  "feature_urgent_body": "Describe your symptoms and the AI tells you how urgent it is and which doctor to see, in 2 minutes.",
+  "feature_book_body": "See free slots and book a doctor without queuing.",
+  "feature_meds_body": "Get medication reminders and see glucose and lab results in one place.",
+  "urgency_scale_title": "AI advice has 3 levels",
+  "level_call_103": "Call 103",
+  "level_today": "Doctor today",
+  "level_home": "Watch at home"
 }

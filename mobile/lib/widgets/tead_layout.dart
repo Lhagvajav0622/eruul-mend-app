@@ -50,7 +50,7 @@ class TeadPage extends StatelessWidget {
     }
     return Scaffold(
       backgroundColor: background,
-      appBar: showTopBar && title != null ? TopBar(title: title!, showBack: showBack, actions: actions) : null,
+      appBar: showTopBar && title != null && header == null ? TopBar(title: title!, showBack: showBack, actions: actions) : null,
       body: SafeArea(
         bottom: bottom == null,
         child: Column(
