@@ -55,6 +55,10 @@ class Api {
   Future<Map<String, dynamic>> chatTriage(String id, List<Map<String, String>> messages, {String? guestToken}) async =>
       await _c.post('/api/triage/$id/chat', {'messages': messages, if (guestToken != null) 'guestToken': guestToken}) as Map<String, dynamic>;
 
+  /// 2.12 Дуут горим: бичсэн дууг текст болгоно
+  Future<String> transcribe(String base64Audio, String mimeType) async =>
+      (await _c.post('/api/ai/transcribe', {'audio': base64Audio, 'mimeType': mimeType}) as Map<String, dynamic>)['text'] as String? ?? '';
+
   // ---------- Цаг захиалга (3.x) ----------
   Future<List<Department>> departments(String lang) async =>
       (await _c.get('/api/departments', query: {'lang': lang}) as List).map((e) => Department.fromJson(e as Map<String, dynamic>)).toList();

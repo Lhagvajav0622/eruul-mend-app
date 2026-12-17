@@ -18,6 +18,60 @@
   <style>html,body{margin:0;background:#FFFFFF}</style>
 </head>
 <body>
+  <script>
+    // Дуу: чангаар унших (speechSynthesis) ба микрофоноор бичлэг хийх (MediaRecorder).
+    // Flutter (lib/core/speech_web.dart) эдгээрийг дуудна.
+    window.emSpeech = (function () {
+      var rec = null, chunks = [], stream = null;
+      function pickVoice(lang) {
+        var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+        var pref = lang === 'mn' ? ['mn', 'ru'] : ['en'];
+        for (var i = 0; i < pref.length; i++) {
+          for (var j = 0; j < vs.length; j++) if (vs[j].lang && vs[j].lang.toLowerCase().indexOf(pref[i]) === 0) return vs[j];
+        }
+        return null;
+      }
+      return {
+        canSpeak: function () { return 'speechSynthesis' in window; },
+        speak: function (text, lang, onEnd) {
+          if (!('speechSynthesis' in window)) { onEnd(); return; }
+          speechSynthesis.cancel();
+          var u = new SpeechSynthesisUtterance(text);
+          var v = pickVoice(lang);
+          if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = lang === 'mn' ? 'mn-MN' : 'en-US'; }
+          u.rate = 0.95;
+          u.onend = function () { onEnd(); };
+          u.onerror = function () { onEnd(); };
+          speechSynthesis.speak(u);
+        },
+        stop: function () { if ('speechSynthesis' in window) speechSynthesis.cancel(); },
+        canRecord: function () { return !!(navigator.mediaDevices && window.MediaRecorder); },
+        startRecording: function (onError) {
+          chunks = [];
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+            stream = s;
+            var type = ['audio/mp4', 'audio/ogg;codecs=opus', 'audio/webm;codecs=opus', 'audio/webm'].filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
+            rec = new MediaRecorder(s, type ? { mimeType: type } : undefined);
+            rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+            rec.start();
+          }).catch(function (e) { onError(String(e && e.name || e)); });
+        },
+        // onDone(base64, mimeType)
+        stopRecording: function (onDone) {
+          if (!rec) { onDone('', ''); return; }
+          rec.onstop = function () {
+            var blob = new Blob(chunks, { type: rec.mimeType || 'audio/mp4' });
+            if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+            var r = new FileReader();
+            r.onloadend = function () { onDone(String(r.result).split(',')[1] || '', blob.type); rec = null; };
+            r.readAsDataURL(blob);
+          };
+          rec.stop();
+        }
+      };
+    })();
+    if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

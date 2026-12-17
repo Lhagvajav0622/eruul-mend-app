@@ -10,6 +10,7 @@ export 'core/config.dart';
 export 'core/i18n/format.dart';
 export 'core/i18n/strings.dart';
 export 'core/links.dart';
+export 'core/speech.dart';
 export 'core/state/app_state.dart';
 export 'core/state/flows.dart';
 export 'core/theme/app_theme.dart';

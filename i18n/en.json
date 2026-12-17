@@ -673,5 +673,13 @@
   "test_bank_tap": "Test mode: bank apps do not open. Use the \"Test\" button below.",
   "awaiting_payment": "Not paid yet",
   "add_to_calendar_hint": "Adds to your phone calendar with a reminder 1 hour before",
-  "selected_package": "Selected package"
+  "selected_package": "Selected package",
+  "voice_not_supported": "Voice doesn't work on this device",
+  "mic_permission_needed": "Microphone access is needed. Allow it in Safari settings.",
+  "could_not_hear_try_again": "Couldn't hear that. Please try again.",
+  "listening_tap_to_stop": "Listening… tap again when you're done",
+  "turning_speech_into_text": "Turning speech into text…",
+  "is_this_right": "Did I hear that right?",
+  "record_again": "Record again",
+  "send": "Send"
 }

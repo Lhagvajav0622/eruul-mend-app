@@ -28,6 +28,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
 
   @override
   void dispose() {
+    Speech.stop();
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -95,6 +96,23 @@ class _AiChatScreenState extends State<AiChatScreen> {
     }
   }
 
+  /// Сүүлийн AI мессежийг (эсвэл мэндчилгээг) чангаар уншина
+  Future<void> _listen() async {
+    if (_playing) {
+      Speech.stop();
+      setState(() => _playing = false);
+      return;
+    }
+    if (!Speech.canSpeak) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('voice_not_supported'))));
+      return;
+    }
+    final lastAi = _messages.lastWhere((m) => !m.$2, orElse: () => (context.t('hello_i_ll_listen_to_your_symptoms_and_g'), false)).$1;
+    setState(() => _playing = true);
+    await Speech.speak(lastAi, AppScope.read(context).locale.languageCode);
+    if (mounted) setState(() => _playing = false);
+  }
+
   Future<void> _askSignIn() => showTeadSheet<void>(
         context,
         title: context.t('sign_in_to_continue'),
@@ -133,8 +151,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
             ListenButton(
               label: context.t('listen'),
               playing: _playing,
-              // Дуугаар уншуулах (TTS)-д flutter_tts package хэрэгтэй - дараа нэмнэ.
-              onTap: () => setState(() => _playing = !_playing),
+              onTap: _listen,
             ),
             for (var i = 0; i < _messages.length; i++) ...[
               const SizedBox(height: 16),
@@ -152,7 +169,13 @@ class _AiChatScreenState extends State<AiChatScreen> {
             controller: _input,
             hint: context.t('describe_your_symptoms'),
             onSend: _send,
-            onMic: () => context.push('/ai/voice'),
+            onMic: () async {
+              final text = await context.push<String>('/ai/voice');
+              if (text != null && text.trim().isNotEmpty && mounted) {
+                _input.text = text.trim();
+                _send();
+              }
+            },
           ),
         ),
       ),
