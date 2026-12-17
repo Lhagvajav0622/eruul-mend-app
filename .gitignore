@@ -17,3 +17,10 @@ admin/.env.local
 
 .DS_Store
 .vscode/
+mobile/.flutter-sdk/
+mobile/android/
+mobile/ios/
+mobile/windows/
+mobile/linux/
+mobile/macos/
+mobile/.metadata
