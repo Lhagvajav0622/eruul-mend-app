@@ -43,7 +43,11 @@ class _MenuScreenState extends State<MenuScreen> {
               children: [
                 Row(children: [Icon(icon, size: 16, color: c.iconSecondary), const SizedBox(width: 6), Text(label, style: TeadText.labelSmall.copyWith(color: c.textSecondary))]),
                 const SizedBox(height: 4),
-                Text(value, style: TeadText.bodyLargeSemibold.copyWith(color: c.textPrimary)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(value, maxLines: 1, style: TeadText.bodyLargeSemibold.copyWith(color: c.textPrimary)),
+                ),
               ],
             ),
           ),
@@ -86,17 +90,18 @@ class _MenuScreenState extends State<MenuScreen> {
                       ),
                       if (app.isSignedIn) ...[
                         const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            tile(TeadIcons.droplet, context.t('blood_type'), u?.bloodType ?? '—', c.bgErrorSubtle),
-                            const SizedBox(width: 10),
-                            tile(TeadIcons.alertTriangle, context.t('allergy'), (u?.allergies.isNotEmpty ?? false) ? u!.allergies.join(', ') : '—', c.bgWarningSubtle),
-                          ],
+                         IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              tile(TeadIcons.droplet, context.t('blood_type'), u?.bloodType ?? '—', c.bgErrorSubtle),
+                              const SizedBox(width: 10),
+                              tile(TeadIcons.alertTriangle, context.t('allergy'), (u?.allergies.isNotEmpty ?? false) ? u!.allergies.join(', ') : '—', c.bgWarningSubtle),
+                            ],
+                          ),
                         ),
                       ],
                       const SizedBox(height: 16),
-                      item(TeadIcons.user, 'profile', '/profile'),
-                      gap(),
                       item(TeadIcons.users, 'family_members', '/profile/family'),
                       gap(),
                       item(TeadIcons.calendarCheck, 'my_bookings', '/book/mine'),

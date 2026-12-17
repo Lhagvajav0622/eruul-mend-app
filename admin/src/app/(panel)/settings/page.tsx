@@ -37,7 +37,7 @@ export default function Settings() {
           ))}
         </nav>
         {section !== 1 ? (
-          <div className="card muted">«{SECTIONS[section]}» — backend-ийн тохиргооны API нэмэгдмэгц энд харагдана.</div>
+          <div className="card muted">"{SECTIONS[section]}" - backend-ийн тохиргооны API нэмэгдмэгц энд харагдана.</div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <div className="row">

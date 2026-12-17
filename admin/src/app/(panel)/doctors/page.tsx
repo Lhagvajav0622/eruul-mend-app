@@ -43,6 +43,7 @@ export default function Doctors() {
           <Icon name="plus" size={18} /> Эмч нэмэх
         </button>
       </div>
+      <div style={{ overflowX: "auto" }}>
       <table className="data">
         <thead>
           <tr>
@@ -87,6 +88,7 @@ export default function Doctors() {
           ))}
         </tbody>
       </table>
+      </div>
       <Pager page={1} pages={1} total={shown.length} from={shown.length ? 1 : 0} to={shown.length} onPage={() => undefined} />
       {adding && (
         <AddDoctor
