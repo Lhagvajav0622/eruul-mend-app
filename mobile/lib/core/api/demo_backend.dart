@@ -131,6 +131,25 @@ class DemoBackend {
       return {'question': _questions[_triageAnswers], 'progress': _progress()};
     }
 
+    // Demo: AI чатгүй, эхний мессежийг шинж тэмдэг гэж аваад асуулт руу
+    if (seg.length == 4 && seg[1] == 'triage' && seg[3] == 'chat') {
+      _triageAnswers = 1;
+      return {'mode': 'fallback', 'question': _questions[1], 'progress': _progress()};
+    }
+
+    if (key == 'GET packages') {
+      return [
+        {
+          'id': 'full-checkup',
+          'name': 'Бүтэн биеийн шинжилгээ',
+          'description': '12 үзүүлэлт, дотрын эмчийн үзлэгтэй',
+          'price': 100000,
+          'departmentSlug': 'internal',
+          'items': ['Цусны ерөнхий шинжилгээ', 'Сахар, холестерин', 'Элэг, бөөр', 'Шээс', 'ЭКГ', 'Эмчийн зөвлөгөө'],
+        },
+      ];
+    }
+
     // ---------- Цаг захиалга ----------
     if (key == 'GET departments') {
       return [
@@ -174,9 +193,27 @@ class DemoBackend {
       }).toList();
     }
     if (key == 'POST appointments') {
-      final row = _appt('a${_appointments.length + 1}', DateTime.parse(b['startsAt'] as String).toLocal(), 'CONFIRMED', b['doctorId'] as String, b['reason'] as String?);
+      final row = _appt('a${_appointments.length + 1}', DateTime.parse(b['startsAt'] as String).toLocal(), 'PENDING', b['doctorId'] as String, b['reason'] as String?);
       _appointments.add(row);
       return row;
+    }
+    // Demo төлбөр: туршилтын горим, "Тест: төлөгдсөнд тооцох" дарахад төлөгдөнө
+    if (seg.length >= 4 && seg[1] == 'appointments' && seg[3] == 'payment') {
+      final a = _appointments.firstWhere((x) => x['id'] == seg[2], orElse: () => throw ApiException(404, 'NOT_FOUND'));
+      if (seg.length == 5) {
+        a['status'] = 'CONFIRMED';
+        a['paid'] = true;
+      }
+      final paid = a['paid'] == true;
+      if (method == 'GET') return {'status': paid ? 'PAID' : 'UNPAID'};
+      return {
+        'status': paid ? 'PAID' : 'UNPAID',
+        'amount': 15000,
+        'code': 'EMDEMO',
+        'test': true,
+        'expiresAt': DateTime.now().add(const Duration(minutes: 10)).toUtc().toIso8601String(),
+        'links': <Object>[],
+      };
     }
     if (seg.length == 3 && seg[1] == 'appointments') {
       final a = _appointments.firstWhere((x) => x['id'] == seg[2], orElse: () => throw ApiException(404, 'NOT_FOUND'));

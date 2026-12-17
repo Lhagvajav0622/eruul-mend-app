@@ -44,8 +44,7 @@ class _DoneScreenState extends State<DoneScreen> {
           label: context.t('add_to_calendar'),
           type: TeadButtonType.secondary,
           icon: TeadIcons.calendar,
-          // Хуанлид нэмэхэд add_2_calendar package хэрэгтэй - дараа нэмнэ.
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('add_to_calendar')))),
+          onPressed: a == null ? null : () => addToCalendar(a),
         ),
         TeadButton(
           label: context.t('back_to_home'),

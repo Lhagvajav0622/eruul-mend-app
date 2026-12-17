@@ -96,17 +96,26 @@ class _BookingDetailScreenState extends State<BookingDetailScreen> {
             SummaryCard(rows: [
               (context.t('date'), context.slotLabel(a.startsAt), null),
               (context.t('room'), '${d?.hospital ?? ''}${d?.room != null ? ', ${d!.room}' : ''}', null),
-              (context.t('for_2'), context.t('saraa_me'), null),
-              (context.t('payment'), context.t('paid_qpay'), c.textSuccess),
+              (context.t('for_2'), context.t('myself'), null),
+              if (a.status == 'PENDING')
+                (context.t('payment'), context.t('awaiting_payment'), c.textWarning)
+              else if (a.status != 'CANCELLED')
+                (context.t('payment'), context.t('paid_qpay'), c.textSuccess),
               (context.t('booking_no'), '#${a.id.toUpperCase().padRight(6, '0').substring(0, 6)}', null),
             ]),
             TeadListItem(
               icon: TeadIcons.mapPin,
               title: context.t('get_directions'),
-              subtitle: context.t('nch_map'),
-              // Газрын зураг нээх (url_launcher -> Google Maps) - дараа нэмж болно
-              onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('nch_map')))),
+              subtitle: [d?.hospital, d?.hospitalAddress].whereType<String>().join(' · '),
+              onTap: () => openMap(d?.hospital ?? '', d?.hospitalAddress),
             ),
+            if (active)
+              TeadListItem(
+                icon: TeadIcons.calendar,
+                title: context.t('add_to_calendar'),
+                subtitle: context.t('add_to_calendar_hint'),
+                onTap: () => addToCalendar(a),
+              ),
             NoteRow(text: context.t('cancel_at_least_2_hours_before_for_a_ref')),
           ],
           bottom: active

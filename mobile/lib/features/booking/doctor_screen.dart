@@ -50,7 +50,10 @@ class _DoctorScreenState extends State<DoctorScreen> {
         ),
         SummaryCard(rows: [
           (context.t('clinic'), '${d.hospital}${d.room != null ? ', ${d.room}' : ''}', null),
-          (context.t('visit_fee'), money(d.fee), null),
+          if (BookingDraft.instance.package != null)
+            (context.t('selected_package'), '${BookingDraft.instance.package!.name} · ${money(BookingDraft.instance.package!.price)}', c.textSuccess)
+          else
+            (context.t('visit_fee'), money(d.fee), null),
           (context.t('insurance'), context.t('covered'), c.textSuccess),
         ]),
         SectionHeader(title: context.t('next_free_slots'), action: context.t('all'), onAction: () => context.push('/book/time')),

@@ -72,13 +72,18 @@ class Api {
     return (j['slots'] as List).map((e) => Slot.fromJson(e as Map<String, dynamic>)).toList();
   }
 
-  Future<Appointment> book({required String doctorId, required DateTime startsAt, String? reason, String? familyMemberId, String? assessmentId}) async =>
+  /// Нүүрний багцууд
+  Future<List<CarePackage>> packages() async =>
+      (await _c.get('/api/packages') as List).map((e) => CarePackage.fromJson(e as Map<String, dynamic>)).toList();
+
+  Future<Appointment> book({required String doctorId, required DateTime startsAt, String? reason, String? familyMemberId, String? assessmentId, String? packageId}) async =>
       Appointment.fromJson(await _c.post('/api/appointments', {
         'doctorId': doctorId,
         'startsAt': startsAt.toUtc().toIso8601String(),
         if (reason != null) 'reason': reason,
         if (familyMemberId != null) 'familyMemberId': familyMemberId,
         if (assessmentId != null) 'assessmentId': assessmentId,
+        if (packageId != null) 'packageId': packageId,
       }) as Map<String, dynamic>);
 
   Future<List<Appointment>> myAppointments({bool past = false}) async =>
@@ -89,6 +94,17 @@ class Api {
   Future<Appointment> appointment(String id) async => Appointment.fromJson(await _c.get('/api/appointments/$id') as Map<String, dynamic>);
 
   Future<void> cancelAppointment(String id) => _c.delete('/api/appointments/$id');
+
+  /// 3.10 QPay нэхэмжлэл (байвал дахин ашиглана)
+  Future<PaymentInfo> createPayment(String appointmentId) async =>
+      PaymentInfo.fromJson(await _c.post('/api/appointments/$appointmentId/payment') as Map<String, dynamic>);
+
+  /// Төлөгдсөн эсэх: UNPAID | PAID | EXPIRED
+  Future<String> paymentStatus(String appointmentId) async =>
+      (await _c.get('/api/appointments/$appointmentId/payment') as Map<String, dynamic>)['status'] as String;
+
+  /// Туршилтын горимд төлөгдсөнд тооцох
+  Future<void> testPay(String appointmentId) => _c.post('/api/appointments/$appointmentId/payment/test-pay');
 
   /// Цаг шилжүүлэх (3.17): шинэ цаг аваад хуучныг цуцална
   Future<Appointment> reschedule(Appointment old, DateTime startsAt) async {

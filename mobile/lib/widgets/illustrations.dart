@@ -225,3 +225,76 @@ class Appear extends StatelessWidget {
     );
   }
 }
+
+/// Сонгосон багцын тэмдэг: ногоон хүрээ, зөв тэмдэг, нэр, үнэ (цаг авах алхам бүрт харагдана)
+class SelectedPackageBanner extends StatelessWidget {
+  const SelectedPackageBanner({super.key, required this.name, required this.price, required this.selectedLabel, this.items = const [], this.onClear});
+
+  final String name;
+  final String price;
+  final String selectedLabel;
+  final List<String> items;
+  final VoidCallback? onClear;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Appear(
+      child: Semantics(
+        container: true,
+        label: '$selectedLabel: $name, $price',
+        child: Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(
+            color: c.bgSuccessSubtle,
+            borderRadius: BorderRadius.circular(TeadSize.radiusCard),
+            border: Border.all(color: c.iconSuccess, width: 1.5),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(color: c.iconSuccess, shape: BoxShape.circle),
+                    child: Icon(TeadIcons.check, size: 18, color: c.bgSurface),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(selectedLabel, style: TeadText.caption.copyWith(color: c.textSuccess)),
+                        Text(name, style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+                      ],
+                    ),
+                  ),
+                  Text(price, style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+                  if (onClear != null)
+                    IconButton(onPressed: onClear, icon: Icon(TeadIcons.x, size: 18, color: c.iconSecondary), tooltip: MaterialLocalizations.of(context).deleteButtonTooltip),
+                ],
+              ),
+              if (items.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final i in items)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(color: c.bgSurface, borderRadius: BorderRadius.circular(TeadSize.radiusFull)),
+                        child: Text(i, style: TeadText.caption.copyWith(color: c.textSecondary)),
+                      ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

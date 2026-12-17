@@ -415,7 +415,7 @@ class CoachMark extends StatelessWidget {
                 card,
                 Padding(
                   padding: EdgeInsets.only(right: arrowRight!),
-                  child: _BouncingArrow(color: c.bgInverse),
+                  child: CustomPaint(size: const Size(24, 12), painter: _TrianglePainter(c.bgInverse)),
                 ),
               ],
             ),
@@ -632,37 +632,7 @@ class SheetHandle extends StatelessWidget {
   }
 }
 
-/// CoachMark-ийн доош заасан гурвалжин сум. Бага зэрэг дээш доош хөдөлж анхаарал татна.
-class _BouncingArrow extends StatefulWidget {
-  const _BouncingArrow({required this.color});
-
-  final Color color;
-
-  @override
-  State<_BouncingArrow> createState() => _BouncingArrowState();
-}
-
-class _BouncingArrowState extends State<_BouncingArrow> with SingleTickerProviderStateMixin {
-  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _c.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final arrow = CustomPaint(size: const Size(28, 16), painter: _TrianglePainter(widget.color));
-    if (MediaQuery.disableAnimationsOf(context)) return arrow;
-    return AnimatedBuilder(
-      animation: _c,
-      builder: (_, child) => Transform.translate(offset: Offset(0, 6 * Curves.easeInOut.transform(_c.value)), child: child),
-      child: arrow,
-    );
-  }
-}
-
+/// CoachMark-ийн доош заасан гурвалжин сум (картанд наалдсан)
 class _TrianglePainter extends CustomPainter {
   const _TrianglePainter(this.color);
 

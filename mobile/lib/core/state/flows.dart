@@ -20,6 +20,12 @@ class BookingDraft {
   String? assessmentId;
   String? aiSummary;
 
+  /// Нүүрний багцаас ирсэн бол (Бүтэн биеийн шинжилгээ гэх мэт)
+  CarePackage? package;
+
+  /// Төлөх дүн: багц бол багцын үнэ, үгүй бол эмчийн үзлэгийн төлбөр
+  int get price => package?.price ?? doctor?.fee ?? 0;
+
   /// 3.10 төлбөрийн дараа үүссэн захиалга
   Appointment? created;
 
@@ -32,6 +38,7 @@ class BookingDraft {
     reasons.clear();
     note = '';
     member = null;
+    package = null;
     assessmentId = null;
     aiSummary = null;
     created = null;

@@ -11,12 +11,14 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   Future<List<Department>>? _deps;
   Future<(Appointment?, int, int, String?)>? _mine;
+  Future<List<CarePackage>>? _packages;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final app = AppScope.of(context);
     _deps ??= app.api.departments(app.locale.languageCode);
+    _packages ??= app.api.packages();
     if (app.isSignedIn) _mine ??= _loadMine(app);
   }
 
@@ -127,7 +129,28 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(height: 16),
         Semantics(header: true, child: Text(context.t('packages'), style: TeadText.headingH4.copyWith(color: c.textPrimary))),
         const SizedBox(height: 12),
-        PackageCard(title: context.t('full_body_check_up'), subtitle: context.t('100_000_12_markers'), onTap: () => context.go('/book')),
+        FutureBuilder<List<CarePackage>>(
+          future: _packages,
+          builder: (context, snap) => Column(
+            children: [
+              for (final p in snap.data ?? const <CarePackage>[]) ...[
+                PackageCard(
+                  title: p.name,
+                  subtitle: '${money(p.price)} · ${p.description}',
+                  onTap: () {
+                    // Багцыг сонгоод тухайн тасгийн эмч сонгох алхам руу шууд
+                    BookingDraft.instance
+                      ..reset()
+                      ..package = p
+                      ..department = Department(id: '', slug: p.departmentSlug, name: '', doctorCount: 0);
+                    context.push('/book/doctors');
+                  },
+                ),
+                const SizedBox(height: 12),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }

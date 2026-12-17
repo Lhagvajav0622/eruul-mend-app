@@ -50,13 +50,14 @@ class Department {
 }
 
 class Doctor {
-  Doctor({required this.id, required this.name, required this.department, required this.hospital, required this.fee, required this.rating, this.room});
+  Doctor({required this.id, required this.name, required this.department, required this.hospital, required this.fee, required this.rating, this.room, this.hospitalAddress});
 
   factory Doctor.fromJson(Map<String, dynamic> j) => Doctor(
         id: j['id'] as String,
         name: j['name'] as String,
         department: (j['department'] as Map<String, dynamic>?)?['nameMn'] as String? ?? '',
         hospital: (j['hospital'] as Map<String, dynamic>?)?['name'] as String? ?? '',
+        hospitalAddress: (j['hospital'] as Map<String, dynamic>?)?['address'] as String?,
         fee: j['fee'] as int? ?? 0,
         rating: (j['rating'] as num? ?? 0).toDouble(),
         room: j['room'] as String?,
@@ -66,6 +67,7 @@ class Doctor {
   final String name;
   final String department;
   final String hospital;
+  final String? hospitalAddress;
   final int fee;
   final double rating;
   final String? room;
@@ -81,7 +83,7 @@ class Slot {
 }
 
 class Appointment {
-  Appointment({required this.id, required this.startsAt, required this.status, required this.doctorId, this.doctorName, this.reason, this.doctor});
+  Appointment({required this.id, required this.startsAt, required this.status, required this.doctorId, this.doctorName, this.reason, this.doctor, this.calendarToken, this.price});
 
   factory Appointment.fromJson(Map<String, dynamic> j) {
     final d = j['doctor'] as Map<String, dynamic>?;
@@ -93,6 +95,8 @@ class Appointment {
       doctorName: d?['name'] as String?,
       reason: j['reason'] as String?,
       doctor: d == null ? null : Doctor.fromJson(d),
+      calendarToken: j['calendarToken'] as String?,
+      price: (j['price'] as num?)?.toInt(),
     );
   }
 
@@ -107,6 +111,12 @@ class Appointment {
   final String doctorId;
   final String? doctorName;
   final String? reason;
+
+  /// "Хуанлид нэмэх" холбоосын түлхүүр
+  final String? calendarToken;
+
+  /// Төлөх дүн (багц бол багцын үнэ)
+  final int? price;
 }
 
 /// AI үнэлгээний асуулт
@@ -319,4 +329,66 @@ class AiAdvice {
   final String summary;
   final List<String> advice;
   final List<String> seeDoctorIf;
+}
+
+/// QPay-ийн банкны апп (khanbank://... холбоос, лого)
+class BankLink {
+  const BankLink({required this.name, required this.link, this.logo});
+
+  factory BankLink.fromJson(Map<String, dynamic> j) => BankLink(
+        name: (j['description'] as String?)?.isNotEmpty == true ? j['description'] as String : j['name'] as String? ?? '',
+        link: j['link'] as String,
+        logo: j['logo'] as String?,
+      );
+
+  final String name;
+  final String link;
+  final String? logo;
+}
+
+/// 3.10 Төлбөрийн нэхэмжлэл
+class PaymentInfo {
+  const PaymentInfo({required this.status, required this.amount, this.expiresAt, this.test = false, this.qrImage, this.code, this.links = const []});
+
+  factory PaymentInfo.fromJson(Map<String, dynamic> j) => PaymentInfo(
+        status: j['status'] as String,
+        amount: (j['amount'] as num?)?.toInt() ?? 0,
+        expiresAt: j['expiresAt'] == null ? null : _date(j['expiresAt']),
+        test: j['test'] as bool? ?? false,
+        qrImage: j['qrImage'] as String?,
+        code: j['code'] as String?,
+        links: (j['links'] as List? ?? const []).map((e) => BankLink.fromJson(e as Map<String, dynamic>)).toList(),
+      );
+
+  /// UNPAID | PAID | EXPIRED
+  final String status;
+  final int amount;
+  final DateTime? expiresAt;
+  final bool test;
+
+  /// base64 PNG
+  final String? qrImage;
+  final String? code;
+  final List<BankLink> links;
+}
+
+/// Багц үйлчилгээ (Нүүр -> Багцууд)
+class CarePackage {
+  const CarePackage({required this.id, required this.name, required this.description, required this.price, required this.departmentSlug, this.items = const []});
+
+  factory CarePackage.fromJson(Map<String, dynamic> j) => CarePackage(
+        id: j['id'] as String,
+        name: j['name'] as String,
+        description: j['description'] as String? ?? '',
+        price: (j['price'] as num).toInt(),
+        departmentSlug: j['departmentSlug'] as String,
+        items: (j['items'] as List? ?? const []).cast<String>(),
+      );
+
+  final String id;
+  final String name;
+  final String description;
+  final int price;
+  final String departmentSlug;
+  final List<String> items;
 }

@@ -107,8 +107,13 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
       bottom: [
         Row(
           children: [
-            Expanded(child: Text(context.t('visit_fee'), style: TeadText.bodySmall.copyWith(color: c.textSecondary))),
-            Text(money(d.fee), style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
+            Expanded(
+              child: Text(
+                BookingDraft.instance.package?.name ?? context.t('visit_fee'),
+                style: TeadText.bodySmall.copyWith(color: c.textSecondary),
+              ),
+            ),
+            Text(money(BookingDraft.instance.price), style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary)),
           ],
         ),
         TeadButton(label: context.t('pay'), onPressed: () => context.push('/book/pay')),

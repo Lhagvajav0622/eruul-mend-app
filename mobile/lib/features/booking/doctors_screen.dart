@@ -26,7 +26,9 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final title = _draft.department != null ? '${_draft.department!.name} ${context.t('doctor').toLowerCase()}' : context.t('choose_doctor');
+    final title = _draft.department != null && _draft.department!.name.isNotEmpty
+        ? '${_draft.department!.name} ${context.t('doctor').toLowerCase()}'
+        : context.t('choose_doctor');
     return TeadPage(
       title: title,
       children: [
@@ -34,6 +36,13 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
           steps: [context.t('doctor'), context.t('visits_2'), context.t('review'), context.t('payment')],
           current: 1,
         ),
+        if (_draft.package != null)
+          SelectedPackageBanner(
+            name: _draft.package!.name,
+            price: money(_draft.package!.price),
+            selectedLabel: context.t('selected_package'),
+            items: _draft.package!.items,
+          ),
         if (_draft.aiSummary != null)
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -83,7 +92,7 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                     avatar: initialsOf(d.name),
                     title: d.name,
                     subtitle: '${d.hospital} · ★ ${d.rating.toStringAsFixed(1)}',
-                    meta: money(d.fee),
+                    meta: money(_draft.package?.price ?? d.fee),
                     onTap: () {
                       _draft.doctor = d;
                       context.push('/book/doctor');
