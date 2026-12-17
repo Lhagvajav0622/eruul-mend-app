@@ -643,5 +643,6 @@
   "book_visit": "Book a visit",
   "unread": "Unread",
   "something_went_wrong": "Something went wrong",
-  "no_history_yet": "No visits or assessments yet"
+  "no_history_yet": "No visits or assessments yet",
+  "test_code": "Test code"
 }

@@ -10,8 +10,14 @@ class Api {
 
   // ---------- Нэвтрэх (0.x / OB) ----------
   /// Код илгээх. Хөгжүүлэлтийн үед хариунд `devCode` ирнэ.
-  Future<Map<String, dynamic>> requestOtp(String phone) async =>
-      await _c.post('/api/auth/otp/request', {'phone': phone}) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> requestOtp(String phone) async {
+    final j = await _c.post('/api/auth/otp/request', {'phone': phone}) as Map<String, dynamic>;
+    lastDevCode = j['devCode'] as String?;
+    return j;
+  }
+
+  /// SMS үйлчилгээ холбогдоогүй үед backend кодыг хариунд буцаана (OTP_DEV_MODE)
+  String? lastDevCode;
 
   /// Код шалгах -> token буцаана
   Future<({String token, User user, bool isNew})> verifyOtp(String phone, String code) async {

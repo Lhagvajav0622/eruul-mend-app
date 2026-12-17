@@ -26,6 +26,9 @@ class _VerifyScreenState extends State<VerifyScreen> {
   void initState() {
     super.initState();
     _startTimer();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _devCode ??= AppScope.read(context).api.lastDevCode);
+    });
   }
 
   @override
@@ -94,7 +97,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
         ),
         OtpInput(controller: _code, error: _error, onCompleted: (_) => _verify()),
         if (_devCode != null || demoMode)
-          NoteRow(text: 'DEV: ${_devCode ?? '472910'}'),
+          NoteRow(text: '${context.t('test_code')}: ${_devCode ?? '472910'}'),
         Row(
           children: [
             Expanded(
