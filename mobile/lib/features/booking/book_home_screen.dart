@@ -1,4 +1,5 @@
 import '../../ui.dart';
+import 'my_bookings_screen.dart';
 
 /// 3.1 Цаг авах (Цаг авах tab) - Khuyagaa
 /// Segment: "Шинэ цаг" (энэ) | "Миний захиалгууд" (3.12).
