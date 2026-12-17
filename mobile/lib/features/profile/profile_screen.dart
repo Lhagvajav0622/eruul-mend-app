@@ -1,10 +1,102 @@
 import '../../ui.dart';
 
-/// 5.1 Профайл - хийх: Dashka
-/// Figma Hi-Fi дээрх 5.1 frame-ийг харж энэ файлыг бүхэлд нь солино.
-class ProfileScreen extends StatelessWidget {
+/// 5.1 Профайл · 5.6 Профайл зочин - Dashka
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => const TodoScreen(code: '5.1', title: 'Профайл', owner: 'Dashka');
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  Future<User>? _me;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final app = AppScope.of(context);
+    if (app.isSignedIn) _me ??= app.api.me();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final app = AppScope.of(context);
+
+    // 5.6 Зочин
+    if (!app.isSignedIn) {
+      return TeadPage(
+        title: context.t('profile'),
+        showBack: false,
+        center: true,
+        children: [
+          const Center(child: TeadAvatar(initials: '', size: 96, icon: TeadIcons.user)),
+          PageHeading(
+            title: context.t('you_re_not_signed_in'),
+            subtitle: '${context.t('sign_in_to_keep_your_assessments_booking')} ${context.t('medication_reminders').toLowerCase()}',
+            center: true,
+          ),
+        ],
+        bottom: [
+          TeadButton(label: context.t('sign_in_with_phone'), onPressed: () => context.push('/login?next=/profile')),
+          TeadListItem(icon: TeadIcons.shieldCheck, title: context.t('help_privacy'), onTap: () => context.push('/profile/help')),
+        ],
+      );
+    }
+
+    Widget group(String title, List<Widget> items) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 26),
+            SectionHeader(title: context.t(title)),
+            const SizedBox(height: 10),
+            for (final i in items) ...[i, const SizedBox(height: 10)],
+          ],
+        );
+
+    return TeadPage(
+      title: context.t('profile'),
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 20),
+      gap: 0,
+      children: [
+        FutureBuilder<User>(
+          future: _me,
+          builder: (context, snap) {
+            final u = snap.data;
+            final name = u?.name ?? context.t('saraa');
+            return TeadCard(
+              borderColor: c.borderDefault,
+              onTap: () => context.push('/profile/personal'),
+              child: Row(
+                children: [
+                  TeadAvatar(initials: initialsOf(name), size: 56),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(name, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
+                        const SizedBox(height: 4),
+                        Text('+976 ${u?.phone ?? ''}', style: TeadText.bodyMedium.copyWith(color: c.textTertiary)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
+        group('my_records', [
+          TeadListItem(icon: TeadIcons.user, title: context.t('personal_info'), onTap: () => context.push('/profile/personal')),
+          TeadListItem(icon: TeadIcons.users, title: context.t('family_members'), subtitle: context.t('temuujin_mom'), onTap: () => context.push('/profile/family')),
+          TeadListItem(icon: TeadIcons.calendarCheck, title: context.t('my_bookings'), subtitle: context.t('visit_history'), onTap: () => context.go('/book/mine')),
+        ]),
+        group('settings', [
+          TeadListItem(icon: TeadIcons.bell, title: context.t('notifications'), subtitle: context.t('reminders_alerts'), onTap: () => context.push('/profile/notifications')),
+          TeadListItem(icon: TeadIcons.eye, title: context.t('accessibility'), onTap: () => context.push('/profile/accessibility')),
+          TeadListItem(icon: TeadIcons.shieldCheck, title: context.t('help_privacy'), subtitle: context.t('faq_permissions'), onTap: () => context.push('/profile/help')),
+        ]),
+      ],
+    );
+  }
 }
