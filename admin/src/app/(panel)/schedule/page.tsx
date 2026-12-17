@@ -84,7 +84,7 @@ export default function Schedule() {
       </div>
 
       <div className="card" style={{ padding: 0, overflow: "auto" }}>
-        <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 6 }} aria-label={`${doctorName} — 7 хоногийн хуваарь`}>
+        <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 6 }} aria-label={`${doctorName} - 7 хоногийн хуваарь`}>
           <thead>
             <tr>
               <th scope="col" />

@@ -2,10 +2,6 @@ import '../../ui.dart';
 
 /// 1.3 Мэдэгдэл - Anujin
 /// Figma Hi-Fi: 1 · Нүүр -> 1.3 (Бүгд), 1.3b (Цаг), 1.3c (Эм), 1.3d (Дэлгэрэнгүй), 1.3e (Хоосон), 1.3f (Эм · хоосон)
-///
-/// Backend-д мэдэгдлийн API (/api/notifications) одоогоор алга тул жишээ өгөгдлөөр ажиллана.
-/// API гармагц `_load()`-ийг л солино.
-/// Хоосон төлөвийг харах: `/home/notifications?empty=1`
 class NotificationsScreen extends StatefulWidget {
   const NotificationsScreen({super.key});
 
