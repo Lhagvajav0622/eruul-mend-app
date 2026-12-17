@@ -54,7 +54,7 @@ class _MenuScreenState extends State<MenuScreen> {
         );
 
     return Scaffold(
-      backgroundColor: c.bgOverlay,
+      backgroundColor: Colors.transparent,
       body: Row(
         children: [
           Container(

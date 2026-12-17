@@ -43,7 +43,7 @@ class _MedsTodayScreenState extends State<MedsTodayScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (final d in days)
-              Flexible(
+              Expanded(
                 child: DateChip(
                   weekday: context.weekdayShort(d),
                   day: '${d.day}',

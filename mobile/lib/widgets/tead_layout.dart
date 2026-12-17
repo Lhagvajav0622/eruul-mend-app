@@ -561,7 +561,8 @@ Future<T?> showTeadSheet<T>(BuildContext context, {String? title, required List<
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(TeadSize.radiusSheet))),
     builder: (context) {
       final c = context.colors;
-      return Padding(
+      // Гар (keyboard) гарахад агуулга гүйлгэгдэнэ, доор нь overflow гарахгүй
+      return SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,

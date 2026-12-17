@@ -60,27 +60,34 @@ class _SosHandleState extends State<SosHandle> {
             color: c.bgError,
             borderRadius: const BorderRadius.horizontal(left: Radius.circular(48)),
           ),
-          child: open
-              ? Row(
-                  children: [
-                    CircleAvatar(radius: 28, backgroundColor: Colors.white, child: Icon(Icons.phone, color: c.iconError)),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        _ready ? 'Тавихад 103 руу залгана' : '← Чирээд 103 руу залгах',
-                        style: TeadText.labelLarge.copyWith(color: c.textOnBrand),
-                        maxLines: 2,
+          clipBehavior: Clip.hardEdge,
+          // Хөдөлгөөний үеэр бодит өргөнөөр нь шийднэ, тэгэхгүй бол агшин зуур overflow гарна
+          child: LayoutBuilder(
+            builder: (context, box) => open && box.maxWidth >= 110
+                ? Row(
+                    children: [
+                      CircleAvatar(radius: 28, backgroundColor: Colors.white, child: Icon(Icons.phone, color: c.iconError)),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          _ready ? 'Тавихад 103 руу залгана' : '← Чирээд 103 руу залгах',
+                          style: TeadText.labelLarge.copyWith(color: c.textOnBrand),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
+                    ],
+                  )
+                : Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.phone, color: c.iconOnBrand, size: 20),
+                        Text('103', style: TeadText.labelXSmall.copyWith(color: c.textOnBrand)),
+                      ],
                     ),
-                  ],
-                )
-              : Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.phone, color: c.iconOnBrand, size: 20),
-                    Text('103', style: TeadText.labelXSmall.copyWith(color: c.textOnBrand)),
-                  ],
-                ),
+                  ),
+          ),
         ),
       ),
     );

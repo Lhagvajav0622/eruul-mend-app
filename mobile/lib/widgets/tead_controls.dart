@@ -122,7 +122,10 @@ class DateChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.colors;
     final fg = disabled ? c.textDisabled : (selected ? c.textOnBrand : c.textPrimary);
-    return Semantics(
+    // Мөрөнд зэрэгцэхэд хооронд нь 4px зай үлдэнэ
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Semantics(
       button: true,
       selected: selected,
       enabled: !disabled,
@@ -149,6 +152,7 @@ class DateChip extends StatelessWidget {
           ),
         ),
       ),
+    ),
     );
   }
 }

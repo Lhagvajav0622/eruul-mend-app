@@ -105,7 +105,20 @@ GoRouter buildRouter(AppState app) => GoRouter(
 
         // ---------- 1 · Нүүр (Anujin) ----------
         _r('/home/notifications', const NotificationsScreen()),
-        _r('/home/menu', const MenuScreen()),
+        // Зүүн талаас гарч ирдэг цэс: доорх нүүр дэлгэц бүдгэрч харагдана
+        GoRoute(
+          path: '/home/menu',
+          pageBuilder: (_, __) => CustomTransitionPage(
+            opaque: false,
+            barrierColor: const Color(0x80000000),
+            barrierDismissible: true,
+            child: const MenuScreen(),
+            transitionsBuilder: (_, anim, __, child) => SlideTransition(
+              position: Tween(begin: const Offset(-1, 0), end: Offset.zero).animate(CurvedAnimation(parent: anim, curve: Curves.easeOutCubic)),
+              child: child,
+            ),
+          ),
+        ),
         _r('/calling', const CallingScreen()),
 
         // ---------- 2 · AI (Namjilmaa) ----------
