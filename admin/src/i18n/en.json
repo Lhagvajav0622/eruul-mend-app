@@ -641,5 +641,7 @@
   "booking_confirmed_body": "Your 14:00 visit with Dr. Bat-Erdene on 11/12 is confirmed. Please arrive 15 minutes early and check in at registration.",
   "added_to_calendar": "Added to calendar",
   "book_visit": "Book a visit",
-  "unread": "Unread"
+  "unread": "Unread",
+  "something_went_wrong": "Something went wrong",
+  "no_history_yet": "No visits or assessments yet"
 }

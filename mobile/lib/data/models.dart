@@ -263,3 +263,41 @@ class Medication {
 
   bool get finished => endDate != null && endDate!.isBefore(DateTime.now());
 }
+
+/// Дууссан AI үнэлгээ (4.4 Өвчний түүх)
+class PastAssessment {
+  const PastAssessment({required this.id, this.urgency, this.specialty, required this.completedAt});
+
+  factory PastAssessment.fromJson(Map<String, dynamic> j) => PastAssessment(
+        id: j['id'] as String,
+        urgency: j['urgency'] as String?,
+        specialty: j['specialty'] as String?,
+        completedAt: _date(j['completedAt']),
+      );
+
+  final String id;
+  final String? urgency;
+  final String? specialty;
+  final DateTime completedAt;
+}
+
+/// Мэдэгдэл (1.3). kind: APPOINTMENT | MEDICATION | CANCELLED
+class AppNotification {
+  const AppNotification({required this.id, required this.kind, required this.at, required this.title, required this.body, required this.link});
+
+  factory AppNotification.fromJson(Map<String, dynamic> j) => AppNotification(
+        id: j['id'] as String,
+        kind: j['kind'] as String,
+        at: _date(j['at']),
+        title: j['title'] as String,
+        body: j['body'] as String,
+        link: j['link'] as String,
+      );
+
+  final String id;
+  final String kind;
+  final DateTime at;
+  final String title;
+  final String body;
+  final String link;
+}

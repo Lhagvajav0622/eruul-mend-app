@@ -24,21 +24,37 @@ export default function Dashboard() {
     load();
   }
 
+  const total = stats?.appointments ?? 0;
+  const share = (n: number) => (total ? `${((n / total) * 100).toFixed(1)}%` : "0%");
+  const nowMs = Date.now();
+  const nextHour = rows.filter((r) => {
+    const t = new Date(r.startsAt).getTime();
+    return t >= nowMs && t < nowMs + 3600_000 && r.status !== "CANCELLED";
+  }).length;
   const kpis = [
-    { label: "Өнөөдрийн захиалга", value: stats?.appointments, note: "+8 өчигдрөөс", tone: "success" },
-    { label: "Ирсэн", value: stats?.byStatus.ARRIVED ?? 0, note: "одоо хүлээлгэд 6", tone: "success" },
-    { label: "Хүлээгдэж буй", value: stats?.byStatus.PENDING ?? 0, note: "дараагийн нэг цагт 9", tone: "" },
-    { label: "Ирээгүй", value: stats?.byStatus.NO_SHOW ?? 0, note: "6.2%", tone: "error" },
-    { label: "Цуцалсан", value: stats?.byStatus.CANCELLED ?? 0, note: "2 нь аппаас", tone: "error" },
+    { label: "Өнөөдрийн захиалга", value: stats?.appointments, note: `${stats?.activeDoctors ?? 0} эмч ажиллаж байна`, tone: "" },
+    { label: "Ирсэн", value: stats?.byStatus.ARRIVED ?? 0, note: `${share(stats?.byStatus.ARRIVED ?? 0)} нь`, tone: "success" },
+    { label: "Хүлээгдэж буй", value: (stats?.byStatus.PENDING ?? 0) + (stats?.byStatus.CONFIRMED ?? 0), note: `дараагийн нэг цагт ${nextHour}`, tone: "" },
+    { label: "Ирээгүй", value: stats?.byStatus.NO_SHOW ?? 0, note: share(stats?.byStatus.NO_SHOW ?? 0), tone: "error" },
+    { label: "Цуцалсан", value: stats?.byStatus.CANCELLED ?? 0, note: share(stats?.byStatus.CANCELLED ?? 0), tone: "error" },
     { label: "Яаралтай", value: stats?.urgent, note: "AI үнэлгээгээр", tone: "" },
   ];
   const upcoming = rows.filter((r) => r.status === "CONFIRMED" || r.status === "PENDING").slice(0, 6);
-  const load_ = [
-    ["Др. Бат-Эрдэнэ", 25],
-    ["Др. Саруул", 50],
-    ["Др. Номин", 75],
-    ["Др. Ганболд", 50],
-  ] as const;
+  // Эмч бүрийн өнөөдрийн ачаалал: 09-17 цагт 20 минутын 24 цагаас хэд нь захиалагдсан
+  const perDoctor = new Map<string, number>();
+  for (const r of rows) if (r.status !== "CANCELLED") perDoctor.set(r.doctor.name, (perDoctor.get(r.doctor.name) ?? 0) + 1);
+  const load_ = [...perDoctor.entries()]
+    .map(([name, n]) => [name, Math.min(100, Math.round((n / 24) * 100))] as const)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+  const urgentRows = rows.filter((r) => r.assessment?.urgency === "EMERGENCY" && r.status !== "CANCELLED" && r.status !== "COMPLETED");
+  const alerts: [string, string, string, string][] = [
+    ...urgentRows.map((r) => ["alert", "var(--bg-error-subtle)", `Яаралтай: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}. AI 103 зөвлөсөн, холбогдоно уу.`] as [string, string, string, string]),
+    ...rows
+      .filter((r) => r.status === "PENDING")
+      .slice(0, 3)
+      .map((r) => ["info", "var(--bg-subtle)", `Баталгаажаагүй: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}`] as [string, string, string, string]),
+  ];
 
   return (
     <Page title="Хянах самбар">
@@ -106,13 +122,10 @@ export default function Dashboard() {
             <div className="row" style={{ marginBottom: 12 }}>
               <h2 id="att" className="t-heading-h4">Анхаарах</h2>
               <span className="spacer" />
-              <span className="badge" style={{ background: "var(--bg-error-subtle)", color: "var(--text-error)" }}>3</span>
+              <span className="badge" style={{ background: "var(--bg-error-subtle)", color: "var(--text-error)" }}>{alerts.length}</span>
             </div>
-            {[
-              ["alert", "var(--bg-error-subtle)", "Яаралтай түвшинтэй өвчтөн", "10:42-д AI 103 зөвлөсөн. Холбогдох уу?"],
-              ["swap", "var(--bg-warning-subtle)", "Др. Ганбат 15:00-аас ирэхгүй", "3 захиалгыг шилжүүлэх шаардлагатай"],
-              ["info", "var(--bg-subtle)", "Төлбөр амжилтгүй · 2", "10 минутын дараа цаг чөлөөлөгдөнө"],
-            ].map(([icon, bg, title, sub]) => (
+            {!alerts.length && <p className="muted">Анхаарах зүйл алга</p>}
+            {alerts.map(([icon, bg, title, sub]) => (
               <div key={title} className="row" style={{ background: bg, padding: 14, borderRadius: 12, marginBottom: 10, alignItems: "flex-start" }}>
                 <Icon name={icon} />
                 <div>
@@ -129,6 +142,7 @@ export default function Dashboard() {
             <h2 id="load" className="t-heading-h4" style={{ marginBottom: 12 }}>
               Эмч нарын ачаалал
             </h2>
+            {!load_.length && <p className="muted">Өнөөдөр захиалга алга</p>}
             {load_.map(([name, pct]) => (
               <div key={name} style={{ marginBottom: 12 }}>
                 <div className="row">

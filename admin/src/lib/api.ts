@@ -40,9 +40,11 @@ export type AdminAppointment = {
   startsAt: string;
   status: AppointmentStatus;
   reason: string | null;
-  patient: { id: string; name: string | null; phone: string; registerNo: string | null };
+  patient: { id: string; name: string | null; phone: string; registerNo: string | null; allergies?: string[]; bloodType?: string | null };
   doctor: { id: string; name: string; department: { nameMn: string } };
-  assessment: { urgency: Urgency | null } | null;
+  assessment: { urgency: Urgency | null; reasons?: string[] } | null;
+  familyMember?: { name: string; relation: string } | null;
+  doctorNote?: string | null;
 };
 
 export type Stats = {
@@ -62,3 +64,74 @@ export type Doctor = {
   department: { nameMn: string };
   hospital: { name: string };
 };
+
+export type Visit = { startsAt: string; department: string; status: AppointmentStatus };
+
+export type PatientRow = {
+  id: string;
+  name: string | null;
+  phone: string;
+  registerNo: string | null;
+  birthDate: string | null;
+  sex: string | null;
+  visits: number;
+  lastVisit: Visit | null;
+  nextVisit: Visit | null;
+};
+
+export type PatientDetail = {
+  patient: {
+    id: string;
+    name: string | null;
+    phone: string;
+    registerNo: string | null;
+    sex: string | null;
+    birthDate: string | null;
+    bloodType: string | null;
+    allergies: string[];
+    createdAt: string;
+  };
+  visits: {
+    id: string;
+    startsAt: string;
+    status: AppointmentStatus;
+    reason: string | null;
+    doctorNote: string | null;
+    doctor: { id: string; name: string; department: { nameMn: string } };
+    assessment: { urgency: Urgency | null; specialty: string | null } | null;
+    familyMember: { name: string; relation: string } | null;
+  }[];
+  assessments: { id: string; urgency: Urgency | null; specialty: string | null; reasons: string[]; completedAt: string | null; createdAt: string }[];
+  medications: { id: string; name: string; strength: string | null; times: string[]; endDate: string | null }[];
+  glucose: { id: string; value: number; level: string; takenAt: string }[];
+};
+
+export type Report = {
+  days: number;
+  total: number;
+  previousTotal: number;
+  withTriage: number;
+  byStatus: Partial<Record<AppointmentStatus, number>>;
+  perDay: { date: string; n: number }[];
+  byDepartment: { department: string; total: number; completed: number; noShow: number; cancelled: number }[];
+};
+
+/** Регистрийн дугаараас нас (жишээ: УБ95031212 -> 1995) эсвэл төрсөн огнооноос */
+export function ageOf(p: { birthDate: string | null; registerNo: string | null }): number | null {
+  let born: Date | null = p.birthDate ? new Date(p.birthDate) : null;
+  const m = p.registerNo?.match(/^[А-ЯӨҮЁ]{2}(\d{2})(\d{2})(\d{2})/);
+  if (!born && m) {
+    let yy = Number(m[1]);
+    let mm = Number(m[2]);
+    if (mm > 20) {
+      mm -= 20;
+      yy += 2000;
+    } else yy += 1900;
+    born = new Date(yy, mm - 1, Number(m[3]));
+  }
+  if (!born || Number.isNaN(born.getTime())) return null;
+  const now = new Date();
+  let age = now.getFullYear() - born.getFullYear();
+  if (now < new Date(now.getFullYear(), born.getMonth(), born.getDate())) age--;
+  return age;
+}

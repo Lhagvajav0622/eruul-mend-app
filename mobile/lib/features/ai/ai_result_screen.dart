@@ -44,7 +44,7 @@ class AiResultScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final urgency = TriageSession.instance.result?.urgency ?? 'TODAY';
+    final urgency = GoRouterState.of(context).uri.queryParameters['urgency'] ?? TriageSession.instance.result?.urgency ?? 'TODAY';
     final disclaimer = Text(
       context.t('this_isn_t_a_diagnosis_and_doesn_t_repla'),
       textAlign: TextAlign.center,

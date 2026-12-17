@@ -117,4 +117,17 @@ class Api {
   /// source: NFC | MANUAL
   Future<GlucoseReading> addGlucose(double value, {String source = 'MANUAL', String? context}) async =>
       GlucoseReading.fromJson(await _c.post('/api/glucose', {'value': value, 'source': source, if (context != null) 'context': context}) as Map<String, dynamic>);
+
+  // ---------- Түүх, мэдэгдэл (4.4, 1.3) ----------
+  /// Өнгөрсөн үзлэгүүд ба дууссан AI үнэлгээнүүд
+  Future<({List<Appointment> visits, List<PastAssessment> assessments})> history() async {
+    final j = await _c.get('/api/me/history') as Map<String, dynamic>;
+    return (
+      visits: (j['visits'] as List).map((e) => Appointment.fromJson(e as Map<String, dynamic>)).toList(),
+      assessments: (j['assessments'] as List).map((e) => PastAssessment.fromJson(e as Map<String, dynamic>)).toList(),
+    );
+  }
+
+  Future<List<AppNotification>> notifications() async =>
+      (await _c.get('/api/notifications') as List).map((e) => AppNotification.fromJson(e as Map<String, dynamic>)).toList();
 }

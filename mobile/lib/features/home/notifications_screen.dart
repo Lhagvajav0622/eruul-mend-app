@@ -105,7 +105,57 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _items ??= GoRouterState.of(context).uri.queryParameters['empty'] == '1' ? [] : _load();
+    if (_items != null || _loading) return;
+    if (GoRouterState.of(context).uri.queryParameters['empty'] == '1') {
+      _items = [];
+    } else if (demoMode) {
+      _items = _load();
+    } else {
+      _fetch();
+    }
+  }
+
+  bool _loading = false;
+
+  /// Backend-ээс: ойрын цаг, эм уух цаг, цуцлагдсан цаг
+  Future<void> _fetch() async {
+    _loading = true;
+    final api = AppScope.read(context).api;
+    List<_Notif> items;
+    try {
+      final list = await api.notifications();
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      items = [
+        for (final n in list)
+          _Notif(
+            id: n.id,
+            kind: n.kind == 'MEDICATION' ? _Kind.med : _Kind.visit,
+            group: !n.at.isBefore(today)
+                ? _Group.today
+                : !n.at.isBefore(today.subtract(const Duration(days: 1)))
+                    ? _Group.yesterday
+                    : _Group.earlier,
+            icon: switch (n.kind) {
+              'MEDICATION' => TeadIcons.pill,
+              'CANCELLED' => TeadIcons.alertCircle,
+              _ => TeadIcons.calendar,
+            },
+            title: (_) => n.title,
+            subtitle: (_) => n.body,
+            time: (_) => !n.at.isBefore(today) ? hhmm(n.at) : mmdd(n.at),
+            unread: !n.at.isBefore(today),
+            route: n.link,
+          ),
+      ];
+    } catch (_) {
+      items = [];
+    }
+    if (!mounted) return;
+    setState(() {
+      _items = items;
+      _loading = false;
+    });
   }
 
   bool _isUnread(_Notif n) => n.unread && !_read.contains(n.id);
@@ -127,6 +177,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (_items == null) {
+      return TeadPage(
+        title: context.t('notifications'),
+        center: true,
+        children: const [Center(child: CircularProgressIndicator())],
+      );
+    }
     final items = _items!;
     final visible = _visible;
     final settings = IconButton(
