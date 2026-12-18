@@ -34,6 +34,20 @@ class Api {
   Future<List<FamilyMember>> family() async =>
       (await _c.get('/api/me/family') as List).map((e) => FamilyMember.fromJson(e as Map<String, dynamic>)).toList();
 
+  Future<FamilyMember> updateFamilyMember(String id, {required String name, required String relation, String? registerNo}) async =>
+      FamilyMember.fromJson(await _c.patch('/api/me/family/$id', {
+        'name': name,
+        'relation': relation,
+        if (registerNo != null) 'registerNo': registerNo,
+      }) as Map<String, dynamic>);
+
+  /// Эмнэлгийн нэр, хаяг, утас
+  Future<Map<String, dynamic>?> hospital() async => await _c.get('/api/hospital') as Map<String, dynamic>?;
+
+  Future<void> deleteFamilyMember(String id) => _c.delete('/api/me/family/$id');
+
+  Future<void> deleteMedication(String id) => _c.delete('/api/medications/$id');
+
   Future<FamilyMember> addFamilyMember({required String name, required String relation, String? registerNo}) async =>
       FamilyMember.fromJson(await _c.post('/api/me/family', {
         'name': name,

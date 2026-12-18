@@ -168,11 +168,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   void _open(_Notif n) {
     setState(() => _read.add(n.id));
-    if (n.route != null) {
-      context.push(n.route!);
-    } else {
-      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const _BookingNotificationDetail()));
-    }
+    if (n.route != null) context.push(n.route!);
   }
 
   List<_Notif> get _visible => switch (_filter) {
@@ -308,59 +304,6 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
             onTap: () => _open(list[i]),
           ),
         ],
-      ],
-    );
-  }
-}
-
-/// 1.3d Мэдэгдлийн дэлгэрэнгүй - "Захиалга баталгаажлаа"
-/// router.dart-ийг өөрчлөхгүйн тулд Navigator.push-оор нээнэ.
-class _BookingNotificationDetail extends StatelessWidget {
-  const _BookingNotificationDetail();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return TeadPage(
-      title: context.t('notifications'),
-      padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
-      bottom: [
-        TeadButton(label: context.t('view_booking'), onPressed: () => context.push('/book/detail/A-2041')),
-        TeadButton(
-          label: context.t('add_to_calendar'),
-          type: TeadButtonType.secondary,
-          onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('added_to_calendar')))),
-        ),
-      ],
-      children: [
-        Row(
-          children: [
-            Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(color: c.bgSuccessSubtle, borderRadius: BorderRadius.circular(TeadSize.radiusXl)),
-              child: Icon(TeadIcons.circleCheck, size: 28, color: c.iconSuccess),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(context.t('booking_confirmed'), style: TeadText.headingH3.copyWith(color: c.textPrimary)),
-                  const SizedBox(height: 4),
-                  Text('11/05 · 14:32', style: TeadText.bodySmall.copyWith(color: c.textTertiary)),
-                ],
-              ),
-            ),
-          ],
-        ),
-        Text(context.t('booking_confirmed_body'), style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
-        SummaryCard(rows: [
-          (context.t('doctor'), context.t('dr_bat_erdene'), null),
-          (context.t('date'), '11/12 · 14:00', null),
-          (context.t('department'), context.t('internal'), null),
-          (context.t('booking_number'), '#A-2041', null),
-        ]),
       ],
     );
   }

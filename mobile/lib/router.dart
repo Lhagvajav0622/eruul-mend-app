@@ -49,6 +49,7 @@ import 'features/onboarding/who_screen.dart';
 import 'features/profile/accessibility_screen.dart';
 import 'features/profile/add_member_screen.dart';
 import 'features/profile/family_screen.dart';
+import 'features/profile/help_article_screen.dart';
 import 'features/profile/help_screen.dart';
 import 'features/profile/notification_settings_screen.dart';
 import 'features/profile/personal_screen.dart';
@@ -164,6 +165,13 @@ GoRouter buildRouter(AppState app) => GoRouter(
         _r('/profile/personal', const PersonalScreen()),
         _r('/profile/family', const FamilyScreen()),
         _r('/profile/family/add', const AddMemberScreen()),
+        GoRoute(
+          path: '/profile/family/edit',
+          // extra байхгүй бол (хуудас дахин ачаалсан) жагсаалт руу буцаана
+          redirect: (_, s) => s.extra is FamilyMember ? null : '/profile/family',
+          builder: (_, s) => AddMemberScreen(member: s.extra as FamilyMember),
+        ),
+        GoRoute(path: '/help/:topic', builder: (_, s) => HelpArticleScreen(topic: s.pathParameters['topic']!)),
         _r('/profile/notifications', const NotificationSettingsScreen()),
         _r('/profile/help', const HelpScreen()),
         _r('/profile/accessibility', const AccessibilityScreen()),

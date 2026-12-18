@@ -79,6 +79,38 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
     return MedicationCard(name: m.name, dosage: _dosage(m), time: t, state: MedState.taken, statusLabel: context.tr('taken_08_04', {'08:04': t}));
   }
 
+  /// Дууссан эмийн дэлгэрэнгүй: хугацаа, тун, жагсаалтаас хасах
+  Future<void> _finishedSheet(Medication m) async {
+    final remove = await showTeadSheet<bool>(
+      context,
+      title: m.name,
+      children: [
+        Text(_dosage(m), style: TeadText.bodyLarge.copyWith(color: context.colors.textPrimary)),
+        if (m.startDate != null && m.endDate != null) ...[
+          const SizedBox(height: 4),
+          Text('${mmdd(m.startDate!)} – ${mmdd(m.endDate!)}', style: TeadText.bodyMedium.copyWith(color: context.colors.textSecondary)),
+        ],
+        if (m.times.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(m.times.join(' · '), style: TeadText.bodyMedium.copyWith(color: context.colors.textSecondary)),
+        ],
+        const SizedBox(height: 16),
+        Builder(builder: (c) => TeadButton(label: c.t('remove_from_list'), type: TeadButtonType.destructive, onPressed: () => Navigator.pop(c, true))),
+        const SizedBox(height: 8),
+        Builder(builder: (c) => TeadButton(label: c.t('close'), type: TeadButtonType.secondary, onPressed: () => Navigator.pop(c, false))),
+      ],
+    );
+    if (remove != true || !mounted) return;
+    try {
+      await AppScope.read(context).api.deleteMedication(m.id);
+      if (!mounted) return;
+      setState(() => _data = _load());
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(behavior: SnackBarBehavior.floating, content: Text(context.t('removed'))));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('check_your_connection_and_try_again'))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return TeadPage(
@@ -111,7 +143,7 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
                       subtitle: m.startDate != null && m.endDate != null
                           ? '${mmdd(m.startDate!)} – ${mmdd(m.endDate!)} · ${context.tr('7_days', {'7': '${m.endDate!.difference(m.startDate!).inDays + 1}'})}'
                           : null,
-                      onTap: () {},
+                      onTap: () => _finishedSheet(m),
                     ),
                     const SizedBox(height: 12),
                   ],

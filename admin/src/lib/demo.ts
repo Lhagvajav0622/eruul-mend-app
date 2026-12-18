@@ -68,6 +68,12 @@ export async function demoApi(path: string, method: string, body: unknown): Prom
     return { date, slots: ["10:00", "10:20", "11:40", "14:00", "15:20"].map((t) => ({ startsAt: new Date(`${date}T${t}:00+08:00`).toISOString() })) };
   }
   if (p === "/api/admin/appointments" && method === "POST") return { id: "ax", status: "CONFIRMED" };
+  if (p === "/api/admin/packages" && method === "GET") {
+    return [
+      { id: "full-checkup", nameMn: "Бүтэн биеийн шинжилгээ", nameEn: "Full body check-up", descriptionMn: "Цус, шээс, зүрх, элэг, бөөрний 12 үзүүлэлт", descriptionEn: "", price: 100000, departmentSlug: "internal", items: [{ mn: "Цусны ерөнхий шинжилгээ", en: "" }, { mn: "ЭКГ", en: "" }], active: true },
+    ];
+  }
+  if (p.startsWith("/api/admin/packages")) return { ok: true };
   if (p === "/api/admin/staff" && method === "GET") {
     return [
       { id: "s1", name: "Н. Сарантуяа", phone: "+97699119911", role: "ADMIN", createdAt: day(-90) },

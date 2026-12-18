@@ -10,6 +10,7 @@ const NAV = [
   { href: "/schedule", label: "Хуваарь", icon: "calendar" },
   { href: "/doctors", label: "Эмч нар", icon: "stethoscope" },
   { href: "/patients", label: "Өвчтөнүүд", icon: "users" },
+  { href: "/packages", label: "Багц", icon: "clipboard" },
   { href: "/reports", label: "Тайлан", icon: "chart" },
   { href: "/settings", label: "Тохиргоо", icon: "settings" },
 ];

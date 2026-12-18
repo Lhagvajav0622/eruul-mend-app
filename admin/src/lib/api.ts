@@ -173,3 +173,15 @@ export function downloadCsv(name: string, head: string[], rows: (string | number
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+export type AdminPackage = {
+  id: string;
+  nameMn: string;
+  nameEn: string;
+  descriptionMn: string;
+  descriptionEn: string;
+  price: number;
+  departmentSlug: string;
+  items: { mn: string; en: string }[];
+  active: boolean;
+};

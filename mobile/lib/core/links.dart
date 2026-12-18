@@ -30,3 +30,6 @@ Future<bool> addToCalendar(Appointment a) {
   });
   return launchUrl(uri, mode: LaunchMode.externalApplication);
 }
+
+/// Утас руу залгах
+Future<bool> callPhone(String phone) => launchUrl(Uri.parse('tel:${phone.replaceAll(' ', '')}'));
