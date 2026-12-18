@@ -54,9 +54,10 @@ class _CoachScreenState extends State<CoachScreen> {
           ),
           // Coach mark
           Positioned(
-            right: 16,
-            // Сум нь заасан товчийн яг дээр ирнэ: 1/2 - 103 товч (bottom 150, өндөр 96), 2/2 - AI товч
-            bottom: _step == 1 ? 150 + 96 + 8 : 104,
+            // 1/2: карт 103 товчийн зүүн талд, сум нь товчийн голыг баруун тийш заана (товч: right 0, bottom 150, 48x96)
+            // 2/2: карт AI товчийн дээр, сум доош заана
+            right: _step == 1 ? 48 + 6 : 16,
+            bottom: _step == 1 ? 150 : 104,
             child: CoachMark(
               title: context.t(_step == 1 ? 'call_103_fast' : 'talk_to_ai'),
               body: context.t(_step == 1 ? 'drag_the_bottom_right_button_to_the_left' : 'tap_here_to_type_or_say_your_symptoms_th'),
@@ -65,7 +66,8 @@ class _CoachScreenState extends State<CoachScreen> {
               onSkip: _done,
               gotItLabel: context.t('got_it'),
               onGotIt: () => _step == 1 ? setState(() => _step = 2) : _done(),
-              arrowRight: _step == 1 ? 0 : 18,
+              arrowRight: _step == 1 ? null : 18,
+              arrowSideBottom: _step == 1 ? 48 : null,
             ),
           ),
         ],

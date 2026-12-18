@@ -352,7 +352,11 @@ class CoachMark extends StatelessWidget {
     this.skipLabel,
     this.onSkip,
     this.arrowRight,
+    this.arrowSideBottom,
   });
+
+  /// Баруун тийш заасан сум: картын баруун ирмэг дээр, доод талаас хэдэн px өндөрт (сумын төв). null бол байхгүй.
+  final double? arrowSideBottom;
 
   /// Доош заасан сум: картын баруун ирмэгээс хэдэн px зайд (заасан товч руу). null бол сумгүй.
   final double? arrowRight;
@@ -406,7 +410,19 @@ class CoachMark extends StatelessWidget {
       );
     return Semantics(
       liveRegion: true,
-      child: arrowRight == null
+      child: arrowSideBottom != null
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                card,
+                Padding(
+                  padding: EdgeInsets.only(bottom: arrowSideBottom! - 12),
+                  child: CustomPaint(size: const Size(12, 24), painter: _SideTrianglePainter(c.bgInverse)),
+                ),
+              ],
+            )
+          : arrowRight == null
           ? card
           : Column(
               mainAxisSize: MainAxisSize.min,
@@ -650,4 +666,24 @@ class _TrianglePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TrianglePainter old) => old.color != color;
+}
+
+
+class _SideTrianglePainter extends CustomPainter {
+  const _SideTrianglePainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, size.height / 2)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_SideTrianglePainter old) => old.color != color;
 }
