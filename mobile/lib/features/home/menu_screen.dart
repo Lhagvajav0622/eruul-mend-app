@@ -30,7 +30,8 @@ class _MenuScreenState extends State<MenuScreen> {
           title: Text(context.t(key), style: TeadText.bodyLarge.copyWith(color: c.textPrimary)),
           trailing: Icon(TeadIcons.chevronRight, size: 18, color: c.iconSecondary),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(TeadSize.radiusButton)),
-          onTap: () => context.pushReplacement(to),
+          // Tab-ын дэлгэц рүү go-оор очно: push хийвэл доод цэс буруу tab харуулж, tab солигдохгүй болдог
+          onTap: () => to.startsWith('/book') ? context.go(to) : context.pushReplacement(to),
         );
     Widget gap() => const SizedBox(height: 16);
 
