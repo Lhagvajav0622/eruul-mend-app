@@ -9,3 +9,9 @@ class Speech {
   static Future<String?> startRecording() async => 'unsupported';
   static Future<({String base64, String mimeType})> stopRecording() async => (base64: '', mimeType: '');
 }
+
+/// Байршил, мэдэгдэл (вэб бишд байхгүй)
+class Device {
+  static Future<({double lat, double lng})?> location() async => null;
+  static Future<String> requestNotifications() async => 'unsupported';
+}

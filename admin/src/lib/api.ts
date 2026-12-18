@@ -135,3 +135,41 @@ export function ageOf(p: { birthDate: string | null; registerNo: string | null }
   if (now < new Date(now.getFullYear(), born.getMonth(), born.getDate())) age--;
   return age;
 }
+
+export type AdminDoctor = {
+  id: string;
+  name: string;
+  room: string | null;
+  fee: number;
+  rating: number;
+  slotMinutes: number;
+  workDays: number[];
+  workStart: string;
+  workEnd: string;
+  visibleInApp: boolean;
+  bio: string | null;
+  bookedToday: number;
+  department: { slug: string; nameMn: string };
+};
+export type AdminDoctors = { departments: { slug: string; nameMn: string }[]; doctors: AdminDoctor[] };
+
+export type ScheduleSlot = { startsAt: string; state: "free" | "booked" | "blocked" | "past"; patient?: string | null; appointmentId?: string; blockId?: string };
+export type Schedule = {
+  doctor: { id: string; name: string; workStart: string; workEnd: string; slotMinutes: number; workDays: number[] };
+  from: string;
+  days: { date: string; working: boolean; slots: ScheduleSlot[] }[];
+  blocks: { id: string; startsAt: string; endsAt: string; reason: string | null }[];
+};
+
+export type Staff = { id: string; name: string | null; phone: string; role: "ADMIN" | "DOCTOR"; createdAt: string };
+
+/** CSV татах (Excel нээнэ) */
+export function downloadCsv(name: string, head: string[], rows: (string | number | null | undefined)[][]) {
+  const esc = (v: unknown) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const text = "\uFEFF" + [head.map(esc).join(","), ...rows.map((r) => r.map(esc).join(","))].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  a.download = name;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}

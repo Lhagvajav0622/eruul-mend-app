@@ -71,6 +71,23 @@
       };
     })();
     if ('speechSynthesis' in window) speechSynthesis.getVoices();
+    // Байршил (103-т хэлэх) ба мэдэгдлийн зөвшөөрөл
+    window.emDevice = {
+      // onDone(lat, lng, error)
+      location: function (onDone) {
+        if (!navigator.geolocation) { onDone(0, 0, 'unsupported'); return; }
+        navigator.geolocation.getCurrentPosition(
+          function (p) { onDone(p.coords.latitude, p.coords.longitude, ''); },
+          function (e) { onDone(0, 0, String(e && e.code || 'error')); },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
+        );
+      },
+      // onDone('granted' | 'denied' | 'default' | 'unsupported')
+      notifications: function (onDone) {
+        if (!('Notification' in window)) { onDone('unsupported'); return; }
+        try { Notification.requestPermission().then(function (r) { onDone(r); }); } catch (e) { onDone('unsupported'); }
+      }
+    };
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

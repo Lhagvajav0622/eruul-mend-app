@@ -59,6 +59,9 @@ class Api {
   Future<String> transcribe(String base64Audio, String mimeType) async =>
       (await _c.post('/api/ai/transcribe', {'audio': base64Audio, 'mimeType': mimeType}) as Map<String, dynamic>)['text'] as String? ?? '';
 
+  /// Зочноор хийсэн үнэлгээг нэвтэрсэн хэрэглэгчид холбох
+  Future<void> claimTriage(String id, String guestToken) => _c.post('/api/triage/$id/claim', {'guestToken': guestToken});
+
   // ---------- Цаг захиалга (3.x) ----------
   Future<List<Department>> departments(String lang) async =>
       (await _c.get('/api/departments', query: {'lang': lang}) as List).map((e) => Department.fromJson(e as Map<String, dynamic>)).toList();

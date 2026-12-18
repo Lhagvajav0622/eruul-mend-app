@@ -65,7 +65,7 @@ class _MenuScreenState extends State<MenuScreen> {
                 future: _me,
                 builder: (context, snap) {
                   final u = snap.data;
-                  final name = u?.name ?? context.t('bat_saraa');
+                  final name = u?.name ?? app.userName ?? '';
                   return ListView(
                     padding: const EdgeInsets.all(20),
                     children: [

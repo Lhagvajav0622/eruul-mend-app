@@ -72,6 +72,7 @@ class _VerifyScreenState extends State<VerifyScreen> {
     try {
       final res = await app.api.verifyOtp(widget.phone, _code.text);
       app.signIn(res.token);
+      app.setUserName(res.user.name);
       if (mounted) context.go(widget.next);
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? context.t('wrong_code_2_attempts_left'));

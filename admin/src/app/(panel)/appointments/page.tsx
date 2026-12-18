@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api, type AdminAppointment, type AppointmentStatus, type Doctor } from "@/lib/api";
+import { api, downloadCsv, type AdminAppointment, type AppointmentStatus, type Doctor } from "@/lib/api";
 import { Avatar, Drawer, Icon, Modal, Page, Pager, StatusBadge, Urgency, hhmm, mmdd, todayIso, useToast } from "@/components/ui";
 
 const TABS: { status: AppointmentStatus | ""; label: string }[] = [
@@ -23,6 +23,7 @@ export default function Appointments() {
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<AdminAppointment>();
   const [adding, setAdding] = useState(false);
+  const [moving, setMoving] = useState<AdminAppointment>();
   const [error, setError] = useState<string>();
   const [toast, show] = useToast();
 
@@ -67,7 +68,13 @@ export default function Appointments() {
           </select>
         </label>
         <span className="spacer" />
-        <button className="btn btn-secondary" onClick={() => show("Excel файл татагдлаа")}>
+        <button className="btn btn-secondary" onClick={() =>
+            downloadCsv(
+              `zahialga-${date}.csv`,
+              ["Цаг", "Өвчтөн", "Регистр", "Утас", "Эмч", "Тасаг", "Төлөв", "Шалтгаан"],
+              filtered.map((r) => [hhmm(r.startsAt), r.patient.name, r.patient.registerNo, r.patient.phone, r.doctor.name, r.doctor.department.nameMn, r.status, r.reason]),
+            )
+          }>
           <Icon name="download" size={18} /> Татах
         </button>
         <button className="btn btn-primary" onClick={() => setAdding(true)}>
@@ -150,7 +157,7 @@ export default function Appointments() {
               <button className="btn btn-primary" onClick={() => setStatus(open, "ARRIVED", "Ирсэн гэж тэмдэглэлээ")}>
                 Ирсэн гэж тэмдэглэх
               </button>
-              <button className="btn btn-secondary" onClick={() => show("Шилжүүлэх цонх (дараа нэмнэ)")}>
+              <button className="btn btn-secondary" onClick={() => setMoving(open)}>
                 Шилжүүлэх
               </button>
               <span className="spacer" />
@@ -192,56 +199,174 @@ export default function Appointments() {
 
       {/* Захиалга нэмэх */}
       {adding && (
-        <Modal
-          title="Захиалга нэмэх"
+        <AddAppointment
+          doctors={doctors}
+          date={date}
           onClose={() => setAdding(false)}
-          footer={
-            <>
-              <span className="spacer" />
-              <button className="btn btn-ghost" onClick={() => setAdding(false)}>
-                Болих
-              </button>
-              <button
-                className="btn btn-primary"
-                onClick={() => {
-                  setAdding(false);
-                  show("Захиалга нэмэгдлээ");
-                }}
-              >
-                Хадгалах
-              </button>
-            </>
-          }
-        >
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            <div className="field">
-              <label htmlFor="pn">Өвчтөний утас эсвэл регистр</label>
-              <input id="pn" placeholder="8811 2233" />
-            </div>
-            <div className="field">
-              <label htmlFor="dc">Эмч</label>
-              <select id="dc">
-                {doctors.map((d) => (
-                  <option key={d.id}>{d.name}</option>
-                ))}
-              </select>
-            </div>
-            <div className="field">
-              <label htmlFor="dt">Огноо</label>
-              <input id="dt" type="date" defaultValue={date} />
-            </div>
-            <div className="field">
-              <label htmlFor="tm">Цаг</label>
-              <input id="tm" type="time" defaultValue="14:00" />
-            </div>
-          </div>
-          <div className="field">
-            <label htmlFor="rs">Шалтгаан</label>
-            <textarea id="rs" placeholder="Халуурах, толгой өвдөх…" />
-          </div>
-        </Modal>
+          onDone={() => {
+            setAdding(false);
+            show("Захиалга нэмэгдлээ");
+            load();
+          }}
+        />
+      )}
+      {moving && (
+        <Reschedule
+          appt={moving}
+          onClose={() => setMoving(undefined)}
+          onDone={() => {
+            setMoving(undefined);
+            setOpen(undefined);
+            show("Цаг шилжлээ");
+            load();
+          }}
+        />
       )}
       {toast}
     </Page>
+  );
+}
+
+function AddAppointment({ doctors, date, onClose, onDone }: { doctors: Doctor[]; date: string; onClose: () => void; onDone: () => void }) {
+  const [f, setF] = useState({ phone: "", name: "", doctorId: doctors[0]?.id ?? "", date: date < todayIso() ? todayIso() : date, time: "", reason: "" });
+  const [slots, setSlots] = useState<{ startsAt: string }[]>();
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    if (!f.doctorId) return;
+    setSlots(undefined);
+    api<{ slots: { startsAt: string }[] }>(`/api/doctors/${f.doctorId}/slots?date=${f.date}`)
+      .then((r) => setSlots(r.slots))
+      .catch(() => setSlots([]));
+  }, [f.doctorId, f.date]);
+  async function save() {
+    if (!f.time) return setError("Цаг сонгоно уу");
+    try {
+      await api("/api/admin/appointments", { method: "POST", json: { ...f, name: f.name || undefined, reason: f.reason || undefined } });
+      onDone();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Алдаа гарлаа");
+    }
+  }
+  const free = slots ?? [];
+  return (
+    <Modal
+      title="Захиалга нэмэх"
+      onClose={onClose}
+      footer={
+        <>
+          <span className="spacer" />
+          <button className="btn btn-ghost" onClick={onClose}>
+            Болих
+          </button>
+          <button className="btn btn-primary" onClick={save}>
+            Хадгалах
+          </button>
+        </>
+      }
+    >
+      {error && <p className="help error" role="alert">⚠ {error}</p>}
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+        <div className="field">
+          <label htmlFor="pn">Өвчтөний утас</label>
+          <input id="pn" inputMode="tel" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} placeholder="8811 2233" />
+        </div>
+        <div className="field">
+          <label htmlFor="nm">Нэр (шинэ өвчтөн бол)</label>
+          <input id="nm" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+        </div>
+        <div className="field">
+          <label htmlFor="dc">Эмч</label>
+          <select id="dc" value={f.doctorId} onChange={(e) => setF({ ...f, doctorId: e.target.value, time: "" })}>
+            {doctors.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="dt">Огноо</label>
+          <input id="dt" type="date" min={todayIso()} value={f.date} onChange={(e) => setF({ ...f, date: e.target.value, time: "" })} />
+        </div>
+      </div>
+      <div className="field">
+        <span style={{ fontWeight: 500 }}>Сул цаг</span>
+        <div className="row" style={{ flexWrap: "wrap" }}>
+          {!slots && <span className="muted">Ачаалж байна…</span>}
+          {slots && !free.length && <span className="muted">Энэ өдөр сул цаг алга</span>}
+          {free.map((s) => (
+            <button key={s.startsAt} type="button" className="chip" aria-pressed={f.time === hhmm(s.startsAt)} onClick={() => setF({ ...f, time: hhmm(s.startsAt) })}>
+              {hhmm(s.startsAt)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="field">
+        <label htmlFor="rs">Шалтгаан</label>
+        <textarea id="rs" value={f.reason} onChange={(e) => setF({ ...f, reason: e.target.value })} placeholder="Халуурах, толгой өвдөх…" />
+      </div>
+    </Modal>
+  );
+}
+
+function Reschedule({ appt, onClose, onDone }: { appt: AdminAppointment; onClose: () => void; onDone: () => void }) {
+  const [day, setDay] = useState(todayIso() > appt.startsAt.slice(0, 10) ? todayIso() : new Date(new Date(appt.startsAt).getTime() + 8 * 3600_000).toISOString().slice(0, 10));
+  const [time, setTime] = useState("");
+  const [slots, setSlots] = useState<{ startsAt: string }[]>();
+  const [error, setError] = useState<string>();
+  useEffect(() => {
+    setSlots(undefined);
+    api<{ slots: { startsAt: string }[] }>(`/api/doctors/${appt.doctor.id}/slots?date=${day}`)
+      .then((r) => setSlots(r.slots))
+      .catch(() => setSlots([]));
+  }, [appt.doctor.id, day]);
+  async function save() {
+    if (!time) return setError("Шинэ цаг сонгоно уу");
+    try {
+      await api(`/api/admin/appointments/${appt.id}`, { method: "PATCH", json: { startsAt: `${day}T${time}:00+08:00` } });
+      onDone();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Алдаа гарлаа");
+    }
+  }
+  const free = slots ?? [];
+  return (
+    <Modal
+      title={`Цаг шилжүүлэх · ${appt.patient.name}`}
+      onClose={onClose}
+      footer={
+        <>
+          <span className="spacer" />
+          <button className="btn btn-ghost" onClick={onClose}>
+            Болих
+          </button>
+          <button className="btn btn-primary" onClick={save}>
+            Шилжүүлэх
+          </button>
+        </>
+      }
+    >
+      {error && <p className="help error" role="alert">⚠ {error}</p>}
+      <p className="muted">
+        Одоогийн цаг: {mmdd(appt.startsAt)} · {hhmm(appt.startsAt)} · {appt.doctor.name}
+      </p>
+      <div className="field">
+        <label htmlFor="rd">Шинэ огноо</label>
+        <input id="rd" type="date" min={todayIso()} value={day} onChange={(e) => { setDay(e.target.value); setTime(""); }} />
+      </div>
+      <div className="field">
+        <span style={{ fontWeight: 500 }}>Сул цаг</span>
+        <div className="row" style={{ flexWrap: "wrap" }}>
+          {!slots && <span className="muted">Ачаалж байна…</span>}
+          {slots && !free.length && <span className="muted">Энэ өдөр сул цаг алга</span>}
+          {free.map((s) => (
+            <button key={s.startsAt} type="button" className="chip" aria-pressed={time === hhmm(s.startsAt)} onClick={() => setTime(hhmm(s.startsAt))}>
+              {hhmm(s.startsAt)}
+            </button>
+          ))}
+        </div>
+      </div>
+      <p className="help">ⓘ Өвчтөний апп дээр шинэ цаг автоматаар харагдана.</p>
+    </Modal>
   );
 }

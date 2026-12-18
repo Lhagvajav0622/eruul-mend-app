@@ -79,6 +79,18 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Нэвтэрсэн хэрэглэгчийн нэр (нүүр, цэсэнд)
+  String? get userName => _prefs.getString('userName');
+
+  void setUserName(String? v) {
+    if (v == null || v.isEmpty) {
+      _prefs.remove('userName');
+    } else {
+      _prefs.setString('userName', v);
+    }
+    notifyListeners();
+  }
+
   void signIn(String token) {
     _token = token;
     _prefs.setString('token', token);
@@ -88,6 +100,7 @@ class AppState extends ChangeNotifier {
   void signOut() {
     _token = null;
     _prefs.remove('token');
+    _prefs.remove('userName');
     notifyListeners();
   }
 }

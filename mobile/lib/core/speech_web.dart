@@ -1,6 +1,11 @@
 import 'dart:async';
 import 'dart:js_interop';
 
+@JS('emDevice.location')
+external void _location(JSFunction onDone);
+@JS('emDevice.notifications')
+external void _notifications(JSFunction onDone);
+
 @JS('emSpeech.canSpeak')
 external JSBoolean _canSpeak();
 @JS('emSpeech.canRecord')
@@ -73,5 +78,31 @@ class Speech {
       done.complete((base64: '', mimeType: ''));
     }
     return done.future;
+  }
+}
+
+/// Байршил, мэдэгдэл (web/index.html -> window.emDevice)
+class Device {
+  /// Хэрэглэгч зөвшөөрөөгүй, эсвэл олдохгүй бол null
+  static Future<({double lat, double lng})?> location() {
+    final done = Completer<({double lat, double lng})?>();
+    try {
+      _location(((JSNumber lat, JSNumber lng, JSString err) {
+        done.complete(err.toDart.isEmpty ? (lat: lat.toDartDouble, lng: lng.toDartDouble) : null);
+      }).toJS);
+    } catch (_) {
+      done.complete(null);
+    }
+    return done.future.timeout(const Duration(seconds: 20), onTimeout: () => null);
+  }
+
+  static Future<String> requestNotifications() {
+    final done = Completer<String>();
+    try {
+      _notifications(((JSString r) => done.complete(r.toDart)).toJS);
+    } catch (_) {
+      done.complete('unsupported');
+    }
+    return done.future.timeout(const Duration(seconds: 30), onTimeout: () => 'default');
   }
 }

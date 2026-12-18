@@ -79,8 +79,10 @@ class _DoctorScreenState extends State<DoctorScreen> {
             );
           },
         ),
-        SectionHeader(title: context.t('about')),
-        Text(context.t('12_years_in_internal_medicine_and_infect'), style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+        if ((d.bio ?? '').trim().isNotEmpty) ...[
+          SectionHeader(title: context.t('about')),
+          Text(d.bio!.trim(), style: TeadText.bodyMedium.copyWith(color: c.textSecondary)),
+        ],
       ],
       bottom: [
         TeadButton(

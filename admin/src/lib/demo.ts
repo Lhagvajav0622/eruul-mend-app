@@ -59,7 +59,66 @@ export async function demoApi(path: string, method: string, body: unknown): Prom
   if (p.endsWith("/medications") && method === "POST") return { id: "rx", ...(body as object) };
   if (p.startsWith("/api/admin/patients/")) return patientDetail(p.split("/").pop()!);
   if (p === "/api/admin/reports") return report(Number(url.searchParams.get("days") ?? 30));
+  if (p === "/api/admin/doctors" && method === "GET") return { departments: deps, doctors: adminDoctors() };
+  if (p.startsWith("/api/admin/doctors")) return { id: "dx", ...(body as object) };
+  if (p === "/api/admin/schedule") return schedule(url.searchParams.get("doctorId") ?? "d1", url.searchParams.get("from") ?? new Date().toISOString().slice(0, 10));
+  if (p.startsWith("/api/admin/schedule-blocks")) return { id: "b1", ...(body as object) };
+  if (p.match(/^\/api\/doctors\/[^/]+\/slots$/)) {
+    const date = url.searchParams.get("date")!;
+    return { date, slots: ["10:00", "10:20", "11:40", "14:00", "15:20"].map((t) => ({ startsAt: new Date(`${date}T${t}:00+08:00`).toISOString() })) };
+  }
+  if (p === "/api/admin/appointments" && method === "POST") return { id: "ax", status: "CONFIRMED" };
+  if (p === "/api/admin/staff" && method === "GET") {
+    return [
+      { id: "s1", name: "Н. Сарантуяа", phone: "+97699119911", role: "ADMIN", createdAt: day(-90) },
+      { id: "s2", name: "Б. Оюунчимэг", phone: "+97699112233", role: "ADMIN", createdAt: day(-60) },
+      { id: "s3", name: "Др. Бат-Эрдэнэ", phone: "+97688001122", role: "DOCTOR", createdAt: day(-30) },
+    ];
+  }
+  if (p.startsWith("/api/admin/staff")) return { ok: true };
   throw new Error(`Demo: ${method} ${p}`);
+}
+
+const deps = [
+  { slug: "internal", nameMn: "Дотрын" },
+  { slug: "neuro", nameMn: "Мэдрэлийн" },
+  { slug: "cardio", nameMn: "Зүрх судасны" },
+  { slug: "pediatrics", nameMn: "Хүүхдийн" },
+];
+
+function adminDoctors() {
+  return doctors.map((d, i) => ({
+    id: d.id,
+    name: d.name,
+    room: `${200 + i * 4} тоот`,
+    fee: 15000 + (i % 2) * 5000,
+    rating: 4.6 + (i % 4) / 10,
+    slotMinutes: 20,
+    workDays: i === 3 ? [1, 3, 5] : [1, 2, 3, 4, 5],
+    workStart: "09:00",
+    workEnd: "17:00",
+    visibleInApp: i !== 4,
+    bio: null,
+    bookedToday: 8 - i,
+    department: deps.find((x) => x.nameMn === d.department.nameMn) ?? deps[0],
+  }));
+}
+
+function schedule(doctorId: string, from: string) {
+  const d = doctors.find((x) => x.id === doctorId) ?? doctors[0];
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(new Date(`${from}T12:00:00+08:00`).getTime() + i * 86_400_000).toISOString().slice(0, 10);
+    const working = i < 5;
+    const slots = working
+      ? Array.from({ length: 8 }, (_, h) => {
+          const startsAt = new Date(`${date}T${String(9 + h).padStart(2, "0")}:00:00+08:00`).toISOString();
+          const state = (h + i) % 3 === 0 ? "booked" : h === 4 ? "blocked" : "free";
+          return { startsAt, state, patient: state === "booked" ? names[(h + i) % 8] : null, blockId: state === "blocked" ? "b1" : undefined };
+        })
+      : [];
+    return { date, working, slots };
+  });
+  return { doctor: { id: d.id, name: d.name, workStart: "09:00", workEnd: "17:00", slotMinutes: 60, workDays: [1, 2, 3, 4, 5] }, from, days, blocks: [] };
 }
 
 const day = (offset: number, hm = "10:00") => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10) + `T${hm}:00+08:00`;

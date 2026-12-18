@@ -15,11 +15,23 @@ class _LabsScreenState extends State<LabsScreen> {
   Widget build(BuildContext context) {
     final c = context.colors;
     // (төрөл, нэр, огноо, хэвийн эсэх)
-    final labs = [
-      ('blood', 'complete_blood_count', '11_05_nch', true),
-      ('blood', 'glucose', '11_05_nch', false),
-      ('urine', 'urinalysis', '10_12_nch', true),
-    ];
+    // Шинжилгээний хариуг эмнэлгийн лабораторийн системээс авна (холбогдоогүй үед хоосон)
+    final labs = demoMode
+        ? [
+            ('blood', 'complete_blood_count', '11_05_nch', true),
+            ('blood', 'glucose', '11_05_nch', false),
+            ('urine', 'urinalysis', '10_12_nch', true),
+          ]
+        : const <(String, String, String, bool)>[];
+    if (labs.isEmpty) {
+      return TeadPage(
+        title: context.t('lab_results'),
+        center: true,
+        children: [
+          EmptyState(icon: TeadIcons.fileText, title: context.t('no_lab_results_yet'), body: context.t('no_lab_results_yet_body')),
+        ],
+      );
+    }
     return TeadPage(
       title: context.t('lab_results'),
       padding: const EdgeInsets.all(24),
@@ -38,8 +50,7 @@ class _LabsScreenState extends State<LabsScreen> {
               title: context.t(name),
               subtitle: context.t(date),
               trailing: TeadBadge(label: context.t(ok ? 'normal' : 'attention'), color: ok ? BadgeColor.success : BadgeColor.warning),
-              // PDF нээх - дараа нэмнэ
-              onTap: () {},
+              onTap: null,
             ),
         Text(context.t('ask_your_doctor_to_explain_the_values'), style: TeadText.bodySmall.copyWith(color: c.textPlaceholder)),
       ],

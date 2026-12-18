@@ -681,5 +681,21 @@
   "turning_speech_into_text": "Яриаг текст болгож байна…",
   "is_this_right": "Зөв сонссон уу?",
   "record_again": "Дахин ярих",
-  "send": "Илгээх"
+  "send": "Илгээх",
+  "me": "би",
+  "check_symptoms_with_ai": "AI-аар шинж тэмдгээ шалгах",
+  "see_tomorrow": "Маргаашийн цаг харах",
+  "finding_your_location": "Байршлыг тодорхойлж байна…",
+  "location_not_available_tap_to_retry": "Байршил олдсонгүй. Дарж дахин оролдоно уу",
+  "copy": "Хуулах",
+  "dermatology": "Арьс",
+  "nfc_needs_app": "NFC утасны апп-д ажиллана",
+  "nfc_needs_app_body": "Safari NFC мэдрэгч уншиж чаддаггүй. Одоохондоо сахараа гараар оруулна уу.",
+  "no_lab_results_yet": "Шинжилгээний хариу алга",
+  "no_lab_results_yet_body": "Эмнэлэгт шинжилгээ өгсний дараа хариу энд автоматаар орж ирнэ.",
+  "mild_symptoms_only": "Аюултай шинж тэмдэг илрээгүй",
+  "ai_explanation": "AI-н тайлбар",
+  "no_assessments_yet": "Одоогоор үнэлгээ хийгээгүй байна",
+  "call_103_again": "103 руу дахин залгах",
+  "close": "Хаах"
 }

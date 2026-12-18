@@ -3,7 +3,8 @@ import 'dart:async';
 import '../../ui.dart';
 
 /// 1.6 103 · залгаж байна - Anujin
-/// SOS handle-ээр залгасны дараа. "Ярьж чадахгүй" хэллэгүүдийг апп чангаар хэлнэ (TTS - дараа нэмнэ).
+/// SOS handle-ээр залгасны дараа (дуудлага өөрөө утасны апп-аар явна).
+/// Ярьж чадахгүй бол хэллэгийг апп чанга яригчаар хэлнэ, байршлаа GPS-ээр харуулна.
 class CallingScreen extends StatefulWidget {
   const CallingScreen({super.key});
 
@@ -14,8 +15,6 @@ class CallingScreen extends StatefulWidget {
 class _CallingScreenState extends State<CallingScreen> {
   Timer? _timer;
   int _sec = 0;
-  bool _speaker = true;
-  bool _mute = false;
 
   @override
   void initState() {
@@ -29,35 +28,15 @@ class _CallingScreenState extends State<CallingScreen> {
     super.dispose();
   }
 
-  void _say(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('🔊 $text')));
+  void _say(String text) {
+    if (text.trim().isEmpty) return;
+    Speech.speak(text, AppScope.read(context).locale.languageCode);
+  }
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final white = c.textInverse;
-    Widget control(IconData icon, String key, bool on, VoidCallback onTap) => Expanded(
-          child: Semantics(
-            button: true,
-            toggled: on,
-            label: context.t(key),
-            child: GestureDetector(
-              onTap: onTap,
-              child: Column(
-                children: [
-                  Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(color: on ? white : white.withValues(alpha: 0.15), shape: BoxShape.circle),
-                    child: Icon(icon, color: on ? c.bgInverse : white),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(context.t(key), style: TeadText.labelSmall.copyWith(color: white)),
-                ],
-              ),
-            ),
-          ),
-        );
-
     return Scaffold(
       backgroundColor: c.bgInverse,
       body: SafeArea(
@@ -83,26 +62,13 @@ class _CallingScreenState extends State<CallingScreen> {
             Semantics(
               liveRegion: true,
               child: Text(
-                context.tr('connected_00_24', {'00:24': '${two(_sec ~/ 60)}:${two(_sec % 60)}'}),
+                '${context.t('calling_103')} · ${two(_sec ~/ 60)}:${two(_sec % 60)}',
                 textAlign: TextAlign.center,
                 style: TeadText.labelMedium.copyWith(color: white),
               ),
             ),
             const SizedBox(height: 8),
-            Center(
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
-                decoration: BoxDecoration(color: white.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(TeadSize.radiusFull)),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(TeadIcons.mapPin, size: 16, color: white),
-                    const SizedBox(width: 6),
-                    Flexible(child: Text(context.t('location_sent_bayanzurkh_26th_khoroo_bld'), style: TeadText.labelSmall.copyWith(color: white))),
-                  ],
-                ),
-              ),
-            ),
+            const LocationCard(dark: true),
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(16),
@@ -141,15 +107,9 @@ class _CallingScreenState extends State<CallingScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Row(
-                children: [
-                  control(TeadIcons.volume, 'speaker', _speaker, () => setState(() => _speaker = !_speaker)),
-                  control(TeadIcons.mic, 'mute', _mute, () => setState(() => _mute = !_mute)),
-                  control(TeadIcons.mapPin, 'location', false, () {}),
-                ],
-              ),
-              const SizedBox(height: 20),
-              TeadButton(label: context.t('end_call'), type: TeadButtonType.destructive, icon: TeadIcons.phone, onPressed: () => context.pop()),
+              TeadButton(label: context.t('call_103_again'), type: TeadButtonType.destructive, icon: TeadIcons.phone, onPressed: call103),
+              const SizedBox(height: 8),
+              TeadButton(label: context.t('close'), type: TeadButtonType.secondary, onPressed: () => context.pop()),
             ],
           ),
         ),

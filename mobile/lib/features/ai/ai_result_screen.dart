@@ -14,8 +14,9 @@ class AiResultScreen extends StatelessWidget {
     BookingDraft.instance
       ..reset()
       ..assessmentId = s.id
-      ..aiSummary = context.t('ai_assessment_see_a_doctor_today')
-      ..department = Department(id: specialty, slug: specialty, name: context.t('internal_medicine'), doctorCount: 0);
+      ..aiSummary = s.result?.ai?.summary ?? context.t('ai_assessment_see_a_doctor_today')
+      // Нэрийг эмч сонгох дэлгэц backend-ээс авсан эмч нарын тасгаар харуулна
+      ..department = Department(id: specialty, slug: specialty == 'emergency' ? 'internal' : specialty, name: '', doctorCount: 0);
     context.push('/book/doctors');
   }
 
@@ -73,16 +74,7 @@ class AiResultScreen extends StatelessWidget {
           <Widget>[
             SectionHeader(title: context.t('until_the_ambulance_arrives')),
             BulletCard(items: [context.t('don_t_leave_them_alone'), context.t('don_t_give_food_or_water'), context.t('keep_the_door_unlocked')]),
-            PackageCard(
-              icon: TeadIcons.mapPin,
-              title: context.t('your_location'),
-              subtitle: context.t('bayanzurkh_26th_khoroo'),
-              trailing: Icon(TeadIcons.copy, color: context.colors.iconSecondary),
-              onTap: () {
-                Clipboard.setData(ClipboardData(text: context.t('bayanzurkh_26th_khoroo')));
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('copied'))));
-              },
-            ),
+            const LocationCard(),
           ],
           <Widget>[
             disclaimer,

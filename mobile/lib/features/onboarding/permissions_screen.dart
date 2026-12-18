@@ -47,8 +47,15 @@ class PermissionsScreen extends StatelessWidget {
         NoteRow(icon: TeadIcons.shieldCheck, text: context.t('we_never_share_your_data')),
       ],
       bottom: [
-        // Жинхэнэ зөвшөөрөл (байршил, мэдэгдэл) асуухад permission_handler package хэрэгтэй - дараа нэмнэ.
-        TeadButton(label: context.t('allow'), onPressed: () => _openSignUp(context)),
+        // Утасны байршил, мэдэгдлийн зөвшөөрлийг хөтчөөр асууна (iPhone: Safari-ийн цонх гарна)
+        TeadButton(
+          label: context.t('allow'),
+          onPressed: () async {
+            await Device.location();
+            await Device.requestNotifications();
+            if (context.mounted) _openSignUp(context);
+          },
+        ),
         TeadButton(label: context.t('later'), type: TeadButtonType.tertiary, onPressed: () => _openSignUp(context)),
       ],
     );

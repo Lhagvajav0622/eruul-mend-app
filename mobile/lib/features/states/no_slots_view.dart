@@ -18,25 +18,12 @@ class NoSlotsView extends StatelessWidget {
       children: [
         TeadAlert(type: AlertType.warning, title: context.t('no_free_slots_today')),
         const SizedBox(height: 12),
-        if (onTomorrow != null) ...[
-          SectionHeader(title: context.t('next_free_slots')),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: TimeSlot(time: context.t('tomorrow_09_00'), onTap: onTomorrow)),
-              const SizedBox(width: 8),
-              Expanded(child: TimeSlot(time: context.t('tomorrow_11_30'), onTap: onTomorrow)),
-            ],
-          ),
-          const SizedBox(height: 12),
-        ],
-        SectionHeader(title: context.t('other_doctors_free_today')),
+        if (onTomorrow != null) TeadButton(label: context.t('see_tomorrow'), icon: TeadIcons.calendar, onPressed: onTomorrow),
         const SizedBox(height: 8),
-        TeadListItem(
-          avatar: initialsOf(context.t('dr_ganbat_internal')),
-          title: context.t('dr_ganbat_internal'),
-          subtitle: context.t('today_16_30'),
-          onTap: onOtherDoctors ?? () => context.push('/book/doctors'),
+        TeadButton(
+          label: context.t('other_doctors_free_today'),
+          type: TeadButtonType.secondary,
+          onPressed: onOtherDoctors ?? () => context.pop(),
         ),
       ],
     );

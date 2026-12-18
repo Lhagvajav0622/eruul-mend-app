@@ -17,6 +17,7 @@ export 'core/theme/app_theme.dart';
 export 'data/models.dart';
 export 'widgets/floating_tab_bar.dart';
 export 'widgets/illustrations.dart';
+export 'widgets/location_card.dart';
 export 'widgets/notification_item.dart';
 export 'widgets/section_header.dart';
 export 'widgets/sos_handle.dart';

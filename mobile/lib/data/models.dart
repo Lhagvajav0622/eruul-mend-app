@@ -50,7 +50,7 @@ class Department {
 }
 
 class Doctor {
-  Doctor({required this.id, required this.name, required this.department, required this.hospital, required this.fee, required this.rating, this.room, this.hospitalAddress});
+  Doctor({required this.id, required this.name, required this.department, required this.hospital, required this.fee, required this.rating, this.room, this.hospitalAddress, this.bio});
 
   factory Doctor.fromJson(Map<String, dynamic> j) => Doctor(
         id: j['id'] as String,
@@ -61,6 +61,7 @@ class Doctor {
         fee: j['fee'] as int? ?? 0,
         rating: (j['rating'] as num? ?? 0).toDouble(),
         room: j['room'] as String?,
+        bio: j['bio'] as String?,
       );
 
   final String id;
@@ -68,6 +69,7 @@ class Doctor {
   final String department;
   final String hospital;
   final String? hospitalAddress;
+  final String? bio;
   final int fee;
   final double rating;
   final String? room;

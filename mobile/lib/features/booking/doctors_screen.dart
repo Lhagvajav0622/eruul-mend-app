@@ -56,7 +56,6 @@ class _DoctorsScreenState extends State<DoctorsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(_draft.aiSummary!, style: TeadText.bodySmallSemibold.copyWith(color: c.textPrimary)),
-                      Text(context.t('headache_fever_38_5_2_days'), style: TeadText.caption.copyWith(color: c.textSecondary)),
                     ],
                   ),
                 ),

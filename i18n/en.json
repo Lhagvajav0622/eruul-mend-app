@@ -681,5 +681,21 @@
   "turning_speech_into_text": "Turning speech into text…",
   "is_this_right": "Did I hear that right?",
   "record_again": "Record again",
-  "send": "Send"
+  "send": "Send",
+  "me": "me",
+  "check_symptoms_with_ai": "Check symptoms with AI",
+  "see_tomorrow": "See tomorrow's times",
+  "finding_your_location": "Finding your location…",
+  "location_not_available_tap_to_retry": "Location not found. Tap to try again",
+  "copy": "Copy",
+  "dermatology": "Dermatology",
+  "nfc_needs_app": "NFC works in the phone app",
+  "nfc_needs_app_body": "Safari can't read NFC sensors. Please enter your glucose manually for now.",
+  "no_lab_results_yet": "No lab results yet",
+  "no_lab_results_yet_body": "Results appear here automatically after your tests at the hospital.",
+  "mild_symptoms_only": "No danger signs found",
+  "ai_explanation": "AI explanation",
+  "no_assessments_yet": "No assessments yet",
+  "call_103_again": "Call 103 again",
+  "close": "Close"
 }

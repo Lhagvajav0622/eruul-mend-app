@@ -15,8 +15,7 @@ class NoDoctorsView extends StatelessWidget {
           title: context.t('no_doctors_in_this_specialty_right_now'),
           body: context.t('please_contact_your_family_clinic_for_ad'),
         ),
-        // Өрхийн эмнэлгийн дугаарыг профайлаас авна (дараа нэмнэ)
-        TeadButton(label: context.t('call_family_clinic'), icon: TeadIcons.phone, onPressed: () {}),
+        TeadButton(label: context.t('check_symptoms_with_ai'), icon: TeadIcons.assistant, onPressed: () => context.push('/ai/chat')),
         const SizedBox(height: 8),
         TeadButton(label: context.t('back_to_home'), type: TeadButtonType.tertiary, onPressed: () => context.go('/home')),
       ],

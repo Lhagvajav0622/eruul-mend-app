@@ -113,9 +113,9 @@ class GlucoseCardFor extends StatelessWidget {
       nfcLabel: context.t('scan_nfc'),
       onNfc: () => context.push('/health/glucose/scan'),
       listenLabel: context.t('listen'),
-      // Дуугаар уншуулах (flutter_tts) - дараа нэмнэ
-      onListen: () => ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${reading.value.toStringAsFixed(1)} ${context.t('mmol_l')}')),
+      onListen: () => Speech.speak(
+        '${context.t('blood_glucose')} ${reading.value.toStringAsFixed(1)} ${context.t('mmol_l')}',
+        AppScope.read(context).locale.languageCode,
       ),
     );
   }

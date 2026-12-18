@@ -25,22 +25,68 @@ class AiHomeScreen extends StatelessWidget {
         const SizedBox(height: 24),
         SectionHeader(title: context.t('previous_assessments')),
         const SizedBox(height: 12),
-        HospitalCard(
-          title: context.t('headache_today'),
-          subtitle: context.t('11_05_saraa'),
-          onTap: () => context.push(signedIn ? '/health/history' : '/login?next=/health/history'),
-        ),
-        const SizedBox(height: 12),
-        HospitalCard(
-          title: context.t('cough_home_care'),
-          subtitle: context.t('10_28_temuujin'),
-          onTap: () => context.push(signedIn ? '/health/history' : '/login?next=/health/history'),
-        ),
+        if (demoMode) ...[
+          HospitalCard(
+            title: context.t('headache_today'),
+            subtitle: context.t('11_05_saraa'),
+            onTap: () => context.push('/health/history'),
+          ),
+          const SizedBox(height: 12),
+        ] else if (signedIn)
+          _RecentAssessments()
+        else
+          Text(context.t('no_assessments_yet'), style: TeadText.bodySmall.copyWith(color: c.textSecondary)),
         if (!signedIn) ...[
           const SizedBox(height: 16),
           NoteRow(text: context.t('sign_in_to_save_assessments')),
         ],
       ],
+    );
+  }
+}
+
+/// Сүүлийн 3 үнэлгээ (backend: /api/me/history)
+class _RecentAssessments extends StatefulWidget {
+  @override
+  State<_RecentAssessments> createState() => _RecentAssessmentsState();
+}
+
+class _RecentAssessmentsState extends State<_RecentAssessments> {
+  Future<List<PastAssessment>>? _list;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _list ??= AppScope.read(context).api.history().then((h) => h.assessments.take(3).toList());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<PastAssessment>>(
+      future: _list,
+      builder: (context, snap) {
+        final list = snap.data ?? const <PastAssessment>[];
+        if (snap.connectionState != ConnectionState.done) return const SizedBox(height: 40);
+        if (list.isEmpty) {
+          return Text(context.t('no_assessments_yet'), style: TeadText.bodySmall.copyWith(color: context.colors.textSecondary));
+        }
+        return Column(
+          children: [
+            for (final a in list) ...[
+              HospitalCard(
+                title: context.t(switch (a.urgency) {
+                  'EMERGENCY' => 'emergency',
+                  'TODAY' || 'SOON' => 'see_a_doctor_soon',
+                  _ => 'care_at_home',
+                }),
+                subtitle: '${mmdd(a.completedAt)} · ${hhmm(a.completedAt)}',
+                onTap: () => context.push('/ai/result?urgency=${a.urgency ?? 'SELF_CARE'}'),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ],
+        );
+      },
     );
   }
 }

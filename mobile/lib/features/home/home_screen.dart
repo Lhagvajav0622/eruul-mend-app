@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
       children: [
         AppHeader(
-          initials: signedIn ? initialsOf(context.t('bat_saraa')) : '',
+          initials: signedIn ? initialsOf(app.userName ?? '') : '',
           onMenu: () => context.push('/home/menu'),
           onBell: () => context.push('/home/notifications'),
           signInLabel: signedIn ? null : context.t('sign_in'),

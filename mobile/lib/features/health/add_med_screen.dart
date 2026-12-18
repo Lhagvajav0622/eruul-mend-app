@@ -124,13 +124,6 @@ class _AddMedScreenState extends State<AddMedScreen> {
         return [
           _heading('which_medication'),
           TeadInput(label: context.t('medication_name'), controller: _name, helper: context.t('type_the_name_from_the_label'), onChanged: (_) => setState(() {})),
-          TeadButton(
-            label: context.t('scan_the_label_with_camera'),
-            type: TeadButtonType.secondary,
-            icon: Icons.photo_camera_outlined,
-            // Камерын OCR (google_mlkit_text_recognition) - дараа нэмнэ
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.t('scan_the_label_with_camera')))),
-          ),
           _label('form'),
           _tags(_forms.values.toList(), _forms[_form]!, (k) => setState(() => _form = _forms.entries.firstWhere((e) => e.value == k).key)),
         ];
