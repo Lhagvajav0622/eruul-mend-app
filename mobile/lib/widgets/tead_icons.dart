@@ -11,6 +11,7 @@ abstract final class TeadIcons {
   static const IconData arrowLeft = LucideIcons.arrowLeft;
   static const IconData assistant = LucideIcons.messageCircleHeart;
   static const IconData baby = LucideIcons.baby;
+  static const IconData camera = LucideIcons.camera;
   static const IconData bell = LucideIcons.bell;
   static const IconData calendar = LucideIcons.calendar;
   static const IconData calendarCheck = LucideIcons.calendarCheck;

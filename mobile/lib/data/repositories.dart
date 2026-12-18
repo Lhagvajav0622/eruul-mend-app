@@ -73,6 +73,10 @@ class Api {
   Future<String> transcribe(String base64Audio, String mimeType) async =>
       (await _c.post('/api/ai/transcribe', {'audio': base64Audio, 'mimeType': mimeType}) as Map<String, dynamic>)['text'] as String? ?? '';
 
+  /// Эмийн хайрцаг, шошгоны зургаас нэр, тун, хэлбэр уншина (олдоогүй нь null)
+  Future<Map<String, dynamic>> scanMedication(String base64Image, String mimeType) async =>
+      await _c.post('/api/ai/med-scan', {'image': base64Image, 'mimeType': mimeType}) as Map<String, dynamic>;
+
   /// Зочноор хийсэн үнэлгээг нэвтэрсэн хэрэглэгчид холбох
   Future<void> claimTriage(String id, String guestToken) => _c.post('/api/triage/$id/claim', {'guestToken': guestToken});
 

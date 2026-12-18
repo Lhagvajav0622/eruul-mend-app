@@ -3,6 +3,8 @@ import 'dart:js_interop';
 
 @JS('emDevice.location')
 external void _location(JSFunction onDone);
+@JS('emDevice.pickImage')
+external void _pickImage(JSFunction onDone);
 @JS('emDevice.notifications')
 external void _notifications(JSFunction onDone);
 
@@ -95,6 +97,21 @@ class Device {
     }
     return done.future.timeout(const Duration(seconds: 20), onTimeout: () => null);
   }
+
+  /// Камер эсвэл зургийн сангаас зураг (base64 JPEG). Болиулсан бол null
+  static Future<({String base64, String mimeType})?> pickImage() {
+    final done = Completer<({String base64, String mimeType})?>();
+    try {
+      _pickImage(((JSString b, JSString m, JSString err) {
+        if (!done.isCompleted) done.complete(err.toDart.isEmpty ? (base64: b.toDart, mimeType: m.toDart) : null);
+      }).toJS);
+    } catch (_) {
+      done.complete(null);
+    }
+    return done.future;
+  }
+
+  static bool get canPickImage => true;
 
   static Future<String> requestNotifications() {
     final done = Completer<String>();

@@ -91,6 +91,36 @@
           { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
         );
       },
+      // Камер эсвэл зургийн сангаас зураг авч, 1280px хүртэл жижигрүүлээд base64 JPEG буцаана.
+      // onDone(base64, mimeType, error). Болиулсан бол error = 'cancelled'
+      pickImage: function (onDone) {
+        var input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.style.display = 'none';
+        document.body.appendChild(input);
+        var finished = false;
+        function done(b, m, e) { if (finished) return; finished = true; input.remove(); onDone(b, m, e); }
+        input.addEventListener('cancel', function () { done('', '', 'cancelled'); });
+        input.addEventListener('change', function () {
+          var file = input.files && input.files[0];
+          if (!file) { done('', '', 'cancelled'); return; }
+          var url = URL.createObjectURL(file);
+          var img = new Image();
+          img.onload = function () {
+            var max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+            var canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * k);
+            canvas.height = Math.round(img.height * k);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            URL.revokeObjectURL(url);
+            done(canvas.toDataURL('image/jpeg', 0.82).split(',')[1], 'image/jpeg', '');
+          };
+          img.onerror = function () { URL.revokeObjectURL(url); done('', '', 'unreadable'); };
+          img.src = url;
+        });
+        input.click();
+      },
       // onDone('granted' | 'denied' | 'default' | 'unsupported')
       notifications: function (onDone) {
         if (!('Notification' in window)) { onDone('unsupported'); return; }

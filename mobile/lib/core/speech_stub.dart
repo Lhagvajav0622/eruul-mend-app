@@ -14,4 +14,6 @@ class Speech {
 class Device {
   static Future<({double lat, double lng})?> location() async => null;
   static Future<String> requestNotifications() async => 'unsupported';
+  static Future<({String base64, String mimeType})?> pickImage() async => null;
+  static bool get canPickImage => false;
 }

@@ -31,6 +31,9 @@ class _AddMedScreenState extends State<AddMedScreen> {
   String _colour = 'yellow';
   bool _reminder = true;
   bool _saving = false;
+  bool _scanning = false;
+  /// null: уншаагүй, true: AI бөглөсөн, false: зургаас эм олдсонгүй
+  bool? _scanned;
   String? _error;
 
   static const _forms = {'TABLET': 'tablet', 'CAPSULE': 'capsule', 'LIQUID': 'liquid', 'INJECTION': 'injection', 'DROPS': 'drops', 'OINTMENT': 'ointment'};
@@ -61,6 +64,48 @@ class _AddMedScreenState extends State<AddMedScreen> {
         _times[i] = t;
       }
     });
+  }
+
+  /// Эмийн хайрцаг, шошгоны зураг дарж AI-аар нэр, тун, хэлбэрийг бөглүүлнэ
+  Future<void> _scan() async {
+    final img = await Device.pickImage();
+    if (img == null || !mounted) return;
+    setState(() {
+      _scanning = true;
+      _scanned = null;
+      _error = null;
+    });
+    try {
+      final r = await AppScope.read(context).api.scanMedication(img.base64, img.mimeType);
+      final name = (r['name'] as String?)?.trim() ?? '';
+      if (!mounted) return;
+      setState(() {
+        _scanned = name.isNotEmpty;
+        if (name.isEmpty) return;
+        _name.text = name;
+        final strength = (r['strength'] as String?)?.trim() ?? '';
+        if (strength.isNotEmpty) _strength.text = strength;
+        final form = r['form'] as String?;
+        if (form != null && _forms.containsKey(form)) {
+          _form = form;
+          _shape = switch (form) { 'TABLET' => 'round', 'LIQUID' || 'DROPS' || 'INJECTION' => 'liquid', _ => 'capsule' };
+        }
+        final n = (r['timesPerDay'] as num?)?.toInt() ?? 0;
+        if (n > 0) {
+          const slots = [8, 13, 20, 22, 6, 10, 16, 18];
+          final hours = slots.take(n.clamp(1, slots.length)).toList()..sort();
+          _times
+            ..clear()
+            ..addAll(hours.map((h) => TimeOfDay(hour: h, minute: 0)));
+        }
+      });
+    } on ApiException catch (e) {
+      setState(() => _error = e.message ?? e.code);
+    } catch (_) {
+      setState(() => _error = context.t('check_your_connection_and_try_again'));
+    } finally {
+      if (mounted) setState(() => _scanning = false);
+    }
   }
 
   Future<void> _save() async {
@@ -123,6 +168,18 @@ class _AddMedScreenState extends State<AddMedScreen> {
       case 0:
         return [
           _heading('which_medication'),
+          if (Device.canPickImage) ...[
+            TeadButton(
+              label: context.t(_scanning ? 'reading_photo' : 'fill_from_photo'),
+              icon: TeadIcons.camera,
+              type: TeadButtonType.secondary,
+              loading: _scanning,
+              onPressed: _scanning ? null : _scan,
+            ),
+            if (_scanned == true) TeadAlert(type: AlertType.info, title: context.t('ai_filled_check')),
+            if (_scanned == false) TeadAlert(type: AlertType.warning, title: context.t('no_med_in_photo')),
+            if (_error != null && _step == 0) TeadAlert(type: AlertType.error, title: _error!),
+          ],
           TeadInput(label: context.t('medication_name'), controller: _name, helper: context.t('type_the_name_from_the_label'), onChanged: (_) => setState(() {})),
           _label('form'),
           _tags(_forms.values.toList(), _forms[_form]!, (k) => setState(() => _form = _forms.entries.firstWhere((e) => e.value == k).key)),
