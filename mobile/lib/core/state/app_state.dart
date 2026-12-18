@@ -79,6 +79,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Мэдэгдлийн тохиргоо (төхөөрөмж дээр хадгална)
+  bool notifOn(String key) => _prefs.getBool('notif.$key') ?? true;
+  String get notifChannel => _prefs.getString('notif.channel') ?? 'in_app';
+
+  void saveNotifSettings(Map<String, bool> on, String channel) {
+    on.forEach((k, v) => _prefs.setBool('notif.$k', v));
+    _prefs.setString('notif.channel', channel);
+    notifyListeners();
+  }
+
   /// Нэвтэрсэн хэрэглэгчийн нэр (нүүр, цэсэнд)
   String? get userName => _prefs.getString('userName');
 

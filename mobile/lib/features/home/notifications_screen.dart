@@ -123,7 +123,13 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
     final api = AppScope.read(context).api;
     List<_Notif> items;
     try {
-      final list = await api.notifications();
+      final app = AppScope.read(context);
+      // Тохиргоонд унтраасан төрлийг харуулахгүй
+      final list = (await api.notifications()).where((n) {
+        if (n.kind == 'MEDICATION') return app.notifOn('medication_reminders');
+        if (n.kind == 'APPOINTMENT') return app.notifOn('appointment_reminders');
+        return true;
+      }).toList();
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
       items = [
