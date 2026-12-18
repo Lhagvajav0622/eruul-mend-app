@@ -372,10 +372,21 @@ class CoachMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final card = Container(
-        width: 296,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(color: c.bgInverse, borderRadius: BorderRadius.circular(TeadSize.radiusCard)),
+    const tail = 12.0;
+    final side = arrowSideBottom != null;
+    final down = !side && arrowRight != null;
+    final card = CustomPaint(
+      // Карт ба сум нэг дүрс болж зурагдана: заагаад салсан мэт харагдахгүй
+      painter: _BubblePainter(
+        color: c.bgInverse,
+        radius: TeadSize.radiusCard,
+        tail: tail,
+        downRight: down ? arrowRight : null,
+        sideBottom: side ? arrowSideBottom : null,
+      ),
+      child: Container(
+        width: 296 + (side ? tail : 0),
+        padding: EdgeInsets.fromLTRB(20, 20, 20 + (side ? tail : 0), 20 + (down ? tail : 0)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -407,36 +418,58 @@ class CoachMark extends StatelessWidget {
             ),
           ],
         ),
-      );
-    return Semantics(
-      liveRegion: true,
-      child: arrowSideBottom != null
-          ? Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                card,
-                Padding(
-                  padding: EdgeInsets.only(bottom: arrowSideBottom! - 12),
-                  child: CustomPaint(size: const Size(12, 24), painter: _SideTrianglePainter(c.bgInverse)),
-                ),
-              ],
-            )
-          : arrowRight == null
-          ? card
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                card,
-                Padding(
-                  padding: EdgeInsets.only(right: arrowRight!),
-                  child: CustomPaint(size: const Size(24, 12), painter: _TrianglePainter(c.bgInverse)),
-                ),
-              ],
-            ),
+      ),
     );
+    return Semantics(liveRegion: true, child: card);
   }
+}
+
+/// Coach mark-ийн дэвсгэр: бөөрөнхий тэгш өнцөгт + сум, нэг path-аар
+class _BubblePainter extends CustomPainter {
+  const _BubblePainter({required this.color, required this.radius, required this.tail, this.downRight, this.sideBottom});
+
+  final Color color;
+  final double radius;
+  final double tail;
+  final double? downRight;
+  final double? sideBottom;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width - (sideBottom != null ? tail : 0);
+    final h = size.height - (downRight != null ? tail : 0);
+    var path = Path()..addRRect(RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, w, h), Radius.circular(radius)));
+    if (downRight != null) {
+      // Сумын төв: баруун ирмэгээс downRight + 12
+      final cx = (w - downRight! - 12).clamp(radius + 12, w - radius - 12).toDouble();
+      path = Path.combine(
+        PathOperation.union,
+        path,
+        Path()
+          ..moveTo(cx - 12, h - 1)
+          ..lineTo(cx + 12, h - 1)
+          ..lineTo(cx, h + tail)
+          ..close(),
+      );
+    }
+    if (sideBottom != null) {
+      final cy = (h - sideBottom!).clamp(radius + 12, h - radius - 12).toDouble();
+      path = Path.combine(
+        PathOperation.union,
+        path,
+        Path()
+          ..moveTo(w - 1, cy - 12)
+          ..lineTo(w + tail, cy)
+          ..lineTo(w - 1, cy + 12)
+          ..close(),
+      );
+    }
+    canvas.drawPath(path, Paint()..color = color..isAntiAlias = true);
+  }
+
+  @override
+  bool shouldRepaint(_BubblePainter old) =>
+      old.color != color || old.downRight != downRight || old.sideBottom != sideBottom || old.radius != radius;
 }
 
 /// Tead Listen button (Figma: Listen button) - "Сонсох"
@@ -646,44 +679,4 @@ class SheetHandle extends StatelessWidget {
       ),
     );
   }
-}
-
-/// CoachMark-ийн доош заасан гурвалжин сум (картанд наалдсан)
-class _TrianglePainter extends CustomPainter {
-  const _TrianglePainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width / 2, size.height)
-      ..close();
-    canvas.drawPath(path, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_TrianglePainter old) => old.color != color;
-}
-
-
-class _SideTrianglePainter extends CustomPainter {
-  const _SideTrianglePainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, size.height / 2)
-      ..lineTo(0, size.height)
-      ..close();
-    canvas.drawPath(path, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(_SideTrianglePainter old) => old.color != color;
 }
