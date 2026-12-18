@@ -15,9 +15,18 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
   <title>Эрүүл мэнд</title>
-  <style>html,body{margin:0;background:#FFFFFF}</style>
+  <style>html,body{margin:0;background:#FFFFFF;overscroll-behavior:none;touch-action:pan-y}</style>
 </head>
 <body>
+  <script>
+    // iOS: дэлгэцийн захаас чирэхэд Safari өөрөө "буцах" хөдөлгөөн хийж, апп-ын буцах хөдөлгөөнтэй давхцдаг.
+    // Захын 24px дотор эхэлсэн хүрэлтэд Safari-гийнхыг унтрааж, зөвхөн апп-ынхыг үлдээнэ.
+    document.addEventListener('touchstart', function (e) {
+      var t = e.touches[0];
+      if (!t) return;
+      if (t.pageX < 24 || t.pageX > window.innerWidth - 24) e.preventDefault();
+    }, { passive: false, capture: true });
+  </script>
   <script>
     // Дуу: чангаар унших (speechSynthesis) ба микрофоноор бичлэг хийх (MediaRecorder).
     // Flutter (lib/core/speech_web.dart) эдгээрийг дуудна.
