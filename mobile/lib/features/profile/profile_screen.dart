@@ -22,6 +22,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
+  /// Хувийн мэдээллээс буцаж ирэхэд шинэ нэрийг дахин ачаална
+  Future<void> _editPersonal() async {
+    await context.push('/profile/personal');
+    if (!mounted) return;
+    setState(() => _me = AppScope.read(context).api.me());
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -72,7 +79,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             final phone = (u?.phone ?? '').replaceFirst(RegExp(r'^\+?976'), '');
             return TeadCard(
               borderColor: c.borderDefault,
-              onTap: () => context.push('/profile/personal'),
+              onTap: _editPersonal,
               child: Row(
                 children: [
                   hasName ? TeadAvatar(initials: initialsOf(name), size: 56) : const TeadAvatar(initials: '', size: 56, icon: TeadIcons.user),
@@ -93,7 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
         ),
         group('my_records', [
-          TeadListItem(icon: TeadIcons.user, title: context.t('personal_info'), onTap: () => context.push('/profile/personal')),
+          TeadListItem(icon: TeadIcons.user, title: context.t('personal_info'), onTap: _editPersonal),
           FutureBuilder<List<FamilyMember>>(
             future: _family,
             builder: (context, snap) {

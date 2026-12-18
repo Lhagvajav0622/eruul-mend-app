@@ -40,7 +40,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
     try {
       final u = await AppScope.read(context).api.me();
       _name.text = u.name ?? '';
-      _phone.text = u.phone;
+      _phone.text = u.phone.replaceFirst(RegExp(r'^\+?976'), '');
       _email.text = u.email ?? '';
       final reg = u.registerNo ?? '';
       if (reg.length == 10) {
@@ -83,7 +83,20 @@ class _PersonalScreenState extends State<PersonalScreen> {
         if (_blood != null) 'bloodType': _blood,
       });
       app.setUserName(saved.name);
-      if (mounted) context.pop();
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          content: Row(
+            children: [
+              const Icon(Icons.check_circle, color: Colors.white, size: 20),
+              const SizedBox(width: 10),
+              Expanded(child: Text(context.t('changes_saved'))),
+            ],
+          ),
+        ),
+      );
+      context.pop(true);
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? e.code);
     } finally {
@@ -100,7 +113,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
       children: [
         TeadInput(label: context.t('full_name'), controller: _name, helper: context.t('same_as_on_your_id_card')),
-        PhoneInput(label: context.t('phone_number'), controller: _phone, helper: context.t('we_ll_send_a_verification_code')),
+        PhoneInput(label: context.t('phone_number'), controller: _phone),
         TeadInput(label: context.t('email_optional'), controller: _email, keyboardType: TextInputType.emailAddress, hint: 'name@example.com', helper: context.t('optional')),
         RegisterInput(
           label: context.t('registration_number'),
