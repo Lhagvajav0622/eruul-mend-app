@@ -74,13 +74,15 @@ class _PersonalScreenState extends State<PersonalScreen> {
       _error = null;
     });
     try {
-      await AppScope.read(context).api.updateMe({
+      final app = AppScope.read(context);
+      final saved = await app.api.updateMe({
         if (_name.text.trim().length >= 2) 'name': _name.text.trim(),
         'email': _email.text.trim(),
         if (_letters.every((l) => l.isNotEmpty) && _digits.text.length == 8) 'registerNo': '${_letters.join()}${_digits.text}',
         if (_sex != null) 'sex': _sex,
         if (_blood != null) 'bloodType': _blood,
       });
+      app.setUserName(saved.name);
       if (mounted) context.pop();
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? e.code);

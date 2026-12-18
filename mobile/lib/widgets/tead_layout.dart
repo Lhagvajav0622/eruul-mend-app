@@ -243,6 +243,8 @@ class TeadAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Нэргүй бол хоосон дугуй биш, хүний дүрс харуулна
+    final icon = this.icon ?? (initials.trim().isEmpty ? TeadIcons.user : null);
     final c = context.colors;
     return Container(
       width: size,

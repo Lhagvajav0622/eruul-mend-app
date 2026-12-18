@@ -22,6 +22,7 @@ import 'features/booking/pay_screen.dart';
 import 'features/booking/reschedule_screen.dart';
 import 'features/booking/specialty_screen.dart';
 import 'features/booking/time_screen.dart';
+import 'features/common/name_screen.dart';
 import 'features/common/shell.dart';
 import 'features/common/verify_screen.dart';
 import 'features/health/add_med_screen.dart';
@@ -81,6 +82,8 @@ GoRouter buildRouter(AppState app) => GoRouter(
           path: '/verify',
           builder: (_, s) => VerifyScreen(phone: s.uri.queryParameters['phone'] ?? '', next: s.uri.queryParameters['next'] ?? '/home'),
         ),
+
+        GoRoute(path: '/name', builder: (_, s) => NameScreen(next: s.uri.queryParameters['next'] ?? '/home')),
 
         // ---------- 0 · Эхлэл (Namjilmaa) ----------
         _r('/onboarding', const WelcomeScreen()),

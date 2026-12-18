@@ -77,10 +77,10 @@ class _MenuScreenState extends State<MenuScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(app.isSignedIn ? name : context.t('you_re_not_signed_in'), style: TeadText.headingH4.copyWith(color: c.textPrimary)),
+                                Text(!app.isSignedIn ? context.t('you_re_not_signed_in') : name.trim().isEmpty ? context.t('add_your_name') : name, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
                                 TextButton(
                                   style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 32), alignment: Alignment.centerLeft),
-                                  onPressed: () => context.pushReplacement(app.isSignedIn ? '/profile' : '/login'),
+                                  onPressed: () => context.pushReplacement(!app.isSignedIn ? '/login' : name.trim().isEmpty ? '/profile/personal' : '/profile'),
                                   child: Text(context.t(app.isSignedIn ? 'view_profile' : 'sign_in'), style: TeadText.labelSmall.copyWith(color: c.textBrand)),
                                 ),
                               ],
