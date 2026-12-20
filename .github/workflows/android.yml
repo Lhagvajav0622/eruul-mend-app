@@ -1,0 +1,64 @@
+name: Android APK
+
+# main-д апп өөрчлөгдөх бүрт суулгагдах APK гаргаж, "apk-latest" release-д хавсаргана.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    env:
+      # Repository variable API_URL байвал түүнийг, үгүй бол production API-г ашиглана
+      API_URL: ${{ vars.API_URL || 'https://eruul-mend-api.vercel.app' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Android төслийн файлуудыг үүсгэх
+        run: flutter create --platforms android --org mn.eruulmend --project-name eruul_mend .
+      - name: Нэр, интернэт зөвшөөрөл
+        run: |
+          python3 - <<'PY'
+          import re
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          if 'android.permission.INTERNET' not in s:
+              s = s.replace('<application', '<uses-permission android:name="android.permission.INTERNET"/>\n    <application', 1)
+          s = re.sub(r'android:label="[^"]*"', 'android:label="Эрүүл мэнд"', s, count=1)
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+      - run: flutter pub get
+      - name: APK build
+        run: flutter build apk --release --no-tree-shake-icons --dart-define=API_URL="$API_URL"
+      - name: Файлын нэр
+        run: cp build/app/outputs/flutter-apk/app-release.apk "$GITHUB_WORKSPACE/eruul-mend.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eruul-mend-apk
+          path: eruul-mend.apk
+      - name: Release-д хавсаргах
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Android APK (сүүлийн хувилбар)
+          body: main салбарын сүүлийн кодоос автоматаар гарсан суулгах файл.
+          files: eruul-mend.apk
+          make_latest: true
