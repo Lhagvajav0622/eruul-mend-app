@@ -61,6 +61,13 @@ class _BookLoginScreenState extends State<BookLoginScreen> {
       children: [
         Align(alignment: Alignment.centerLeft, child: IconCircle(TeadIcons.calendarCheck, size: 64, iconSize: 30)),
         PageHeading(title: context.t('sign_in_to_book_a_visit'), subtitle: context.t('sign_in_with_your_phone_in_1_minute_no_p')),
+        PhoneInput(
+          label: context.t('phone_number'),
+          controller: _phone,
+          helper: context.t('we_ll_send_a_verification_code'),
+          error: _error,
+          onSubmitted: (_) => _getCode(),
+        ),
         TeadCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,13 +79,6 @@ class _BookLoginScreenState extends State<BookLoginScreen> {
               check('book_for_your_family'),
             ],
           ),
-        ),
-        PhoneInput(
-          label: context.t('phone_number'),
-          controller: _phone,
-          helper: context.t('we_ll_send_a_verification_code'),
-          error: _error,
-          onSubmitted: (_) => _getCode(),
         ),
       ],
       bottom: [
