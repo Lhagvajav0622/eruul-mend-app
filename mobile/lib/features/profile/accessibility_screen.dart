@@ -50,6 +50,14 @@ class _AccessibilityScreenState extends State<AccessibilityScreen> {
         TeadCard(child: Text(context.t('tomorrow_14_00_dr_bat_erdene'), style: TeadText.bodyMediumSemibold.copyWith(color: c.textPrimary))),
         TeadCard(
           child: ToggleItem(
+            title: context.t('simple_mode'),
+            subtitle: context.t('simple_mode_hint'),
+            value: app.simpleMode,
+            onChanged: app.setSimpleMode,
+          ),
+        ),
+        TeadCard(
+          child: ToggleItem(
             title: context.t('high_contrast'),
             subtitle: context.t('dark_background_bold_outlines'),
             value: app.highContrast,

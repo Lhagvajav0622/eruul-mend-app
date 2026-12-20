@@ -73,6 +73,13 @@ class ReadingScreen extends StatelessWidget {
                 value: app.highContrast,
                 onChanged: app.setHighContrast,
               ),
+              Divider(height: 28, color: c.borderSubtle),
+              ToggleItem(
+                title: context.t('simple_mode'),
+                subtitle: context.t('simple_mode_hint'),
+                value: app.simpleMode,
+                onChanged: app.setSimpleMode,
+              ),
             ],
           ),
         ),

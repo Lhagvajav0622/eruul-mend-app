@@ -8,6 +8,8 @@ class AppShell extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Энгийн горимд нүүр дэлгэц доод цэсгүй, бусад хэсэгт буцах зам болж үлдэнэ
+    final hideTabs = AppScope.of(context).simpleMode && shell.currentIndex == 0;
     return Scaffold(
       extendBody: true,
       body: Stack(
@@ -27,10 +29,12 @@ class AppShell extends StatelessWidget {
           Positioned(right: 0, bottom: 130, child: SosHandle(onCall: () => context.push('/calling'))),
         ],
       ),
-      bottomNavigationBar: FloatingTabBar(
-        index: shell.currentIndex,
-        onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-      ),
+      bottomNavigationBar: hideTabs
+          ? null
+          : FloatingTabBar(
+              index: shell.currentIndex,
+              onTap: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+            ),
     );
   }
 }

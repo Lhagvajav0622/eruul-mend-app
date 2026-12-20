@@ -3,13 +3,35 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/config.dart';
+import '../core/i18n/strings.dart';
 import '../core/theme/app_theme.dart';
+import 'tead_button.dart';
+import 'tead_layout.dart';
 
 /// 103 руу шууд залгах (Emergency banner, 2.9 г.м.)
 Future<void> call103() => launchUrl(Uri(scheme: 'tel', path: emergencyNumber));
 
+/// Нэг дарахад баталгаажуулах цонх гаргаад 103 руу залгана. Залгасан бол true.
+Future<bool> confirmCall103(BuildContext context) async {
+  final ok = await showTeadSheet<bool>(
+    context,
+    title: context.t('call_103_confirm'),
+    children: [
+      Builder(builder: (c) => Text(c.t('call_103_confirm_body'), style: TeadText.bodyLarge.copyWith(color: c.colors.textSecondary))),
+      const SizedBox(height: 16),
+      Builder(builder: (c) => TeadButton(label: c.t('call_103'), type: TeadButtonType.destructive, onPressed: () => Navigator.pop(c, true))),
+      const SizedBox(height: 8),
+      Builder(builder: (c) => TeadButton(label: c.t('close'), type: TeadButtonType.secondary, onPressed: () => Navigator.pop(c, false))),
+    ],
+  );
+  if (ok != true) return false;
+  HapticFeedback.heavyImpact();
+  await call103();
+  return true;
+}
+
 /// 103 swipe handle - баруун доод ирмэгт хагас дугуй. Зүүн тийш чирж 103 руу залгана.
-/// Санамсаргүй дарахаас хамгаална. Screen reader-т давхар товшилтоор залгах action-тай.
+/// Чирэх хэцүү хүнд: нэг дарахад баталгаажуулах цонх гарна. Screen reader-т давхар товшилтоор залгах action-тай.
 class SosHandle extends StatefulWidget {
   const SosHandle({super.key, this.onCall});
 
@@ -46,6 +68,9 @@ class _SosHandleState extends State<SosHandle> {
       onTap: _call,
       excludeSemantics: true,
       child: GestureDetector(
+        onTap: () async {
+          if (await confirmCall103(context)) widget.onCall?.call();
+        },
         onHorizontalDragUpdate: (d) => setState(() => _drag = (_drag - d.delta.dx).clamp(0, _full)),
         onHorizontalDragEnd: (_) {
           if (_ready) _call();

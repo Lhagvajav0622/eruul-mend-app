@@ -29,11 +29,59 @@ class _HomeScreenState extends State<HomeScreen> {
     return (appts.firstOrNull, meds.taken, meds.total, firstDose?.time);
   }
 
+  /// Энгийн горим: цөөн, том товч. Доод цэс харагдахгүй.
+  Widget _simple(BuildContext context, AppState app) {
+    final c = context.colors;
+    Widget big(IconData icon, String key, VoidCallback onTap, {bool danger = false}) => Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: TeadCard(
+            onTap: onTap,
+            padding: const EdgeInsets.all(20),
+            color: danger ? c.bgError : null,
+            child: Row(
+              children: [
+                Icon(icon, size: 32, color: danger ? c.iconOnBrand : c.textBrand),
+                const SizedBox(width: 16),
+                Expanded(child: Text(context.t(key), style: TeadText.headingH4.copyWith(color: danger ? c.textOnBrand : c.textPrimary))),
+                Icon(TeadIcons.chevronRight, color: danger ? c.iconOnBrand : c.textSecondary),
+              ],
+            ),
+          ),
+        );
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+      children: [
+        AppHeader(
+          initials: app.isSignedIn ? initialsOf(app.userName ?? '') : '',
+          onMenu: () => context.push('/home/menu'),
+          onBell: () => context.push('/home/notifications'),
+          signInLabel: app.isSignedIn ? null : context.t('sign_in'),
+          onSignIn: () => context.push('/login'),
+          unread: app.isSignedIn,
+        ),
+        const SizedBox(height: 16),
+        big(TeadIcons.stethoscope, 'check_symptoms', () {
+          TriageSession.instance.reset();
+          context.push('/ai/chat');
+        }),
+        big(TeadIcons.calendar, 'book_tab', () => context.go('/book')),
+        big(TeadIcons.pill, 'my_medications', () => context.push('/health/meds')),
+        big(TeadIcons.calendarCheck, 'my_bookings', () => context.go('/book/mine')),
+        big(TeadIcons.phone, 'call_103', () async {
+          if (await confirmCall103(context) && context.mounted) context.push('/calling');
+        }, danger: true),
+        const SizedBox(height: 4),
+        TeadButton(label: context.t('simple_mode_off'), type: TeadButtonType.link, onPressed: () => app.setSimpleMode(false)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final app = AppScope.of(context);
     final signedIn = app.isSignedIn;
+    if (app.simpleMode) return _simple(context, app);
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 140),
       children: [

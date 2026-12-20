@@ -14,6 +14,7 @@ class AppState extends ChangeNotifier {
         _textSize = TextSizeOption.values[_prefs.getInt('textSize') ?? 0],
         _highContrast = _prefs.getBool('highContrast') ?? false,
         _readAloud = _prefs.getBool('readAloud') ?? false,
+        _simpleMode = _prefs.getBool('simpleMode') ?? false,
         _token = _prefs.getString('token'),
         _onboardingSeen = _prefs.getBool('onboardingSeen') ?? false {
     api = Api(ApiClient(tokenProvider: () => _token, localeProvider: () => _locale.languageCode));
@@ -29,6 +30,7 @@ class AppState extends ChangeNotifier {
   TextSizeOption _textSize;
   bool _highContrast;
   bool _readAloud;
+  bool _simpleMode;
   String? _token;
   bool _onboardingSeen;
 
@@ -36,6 +38,9 @@ class AppState extends ChangeNotifier {
   TextSizeOption get textSize => _textSize;
   bool get highContrast => _highContrast;
   bool get readAloud => _readAloud;
+
+  /// Энгийн горим: нүүрт цөөн, том товч, доод цэсгүй
+  bool get simpleMode => _simpleMode;
   String? get token => _token;
   bool get isSignedIn => _token != null;
   bool get onboardingSeen => _onboardingSeen;
@@ -61,6 +66,12 @@ class AppState extends ChangeNotifier {
   void setReadAloud(bool v) {
     _readAloud = v;
     _prefs.setBool('readAloud', v);
+    notifyListeners();
+  }
+
+  void setSimpleMode(bool v) {
+    _simpleMode = v;
+    _prefs.setBool('simpleMode', v);
     notifyListeners();
   }
 
