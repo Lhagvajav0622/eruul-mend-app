@@ -8,19 +8,18 @@ class HelpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final app = AppScope.of(context);
     final rows = [
-      ('faq', 'how_to_use_the_app', TeadIcons.info, 'faq'),
-      ('contact_us', 'support_team', TeadIcons.phone, 'contact'),
-      ('privacy_policy', 'how_we_use_your_data', TeadIcons.shieldCheck, 'privacy'),
-      ('consent_settings', 'data_shared_with_doctors', TeadIcons.settings, 'sharing'),
-      ('terms', 'terms_of_service', TeadIcons.fileText, 'terms'),
+      ('faq', 'how_to_use_the_app', TeadIcons.info),
+      ('contact_us', 'support_team', TeadIcons.phone),
+      ('privacy_policy', 'how_we_use_your_data', TeadIcons.shieldCheck),
+      ('consent_settings', 'data_shared_with_doctors', TeadIcons.settings),
+      ('terms', 'terms_of_service', TeadIcons.fileText),
     ];
     return TeadPage(
       title: context.t('help_privacy'),
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
       gap: 10,
       children: [
-        for (final (title, sub, icon, topic) in rows)
-          TeadListItem(icon: icon, title: context.t(title), subtitle: context.t(sub), onTap: () => context.push('/help/$topic')),
+        for (final (title, sub, icon) in rows) TeadListItem(icon: icon, title: context.t(title), subtitle: context.t(sub), onTap: () {}),
       ],
       bottom: app.isSignedIn
           ? [

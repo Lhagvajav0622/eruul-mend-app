@@ -10,23 +10,12 @@ class ProfileScreen extends StatefulWidget {
 
 class _ProfileScreenState extends State<ProfileScreen> {
   Future<User>? _me;
-  Future<List<FamilyMember>>? _family;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final app = AppScope.of(context);
-    if (app.isSignedIn) {
-      _me ??= app.api.me();
-      _family ??= app.api.family().catchError((_) => <FamilyMember>[]);
-    }
-  }
-
-  /// Хувийн мэдээллээс буцаж ирэхэд шинэ нэрийг дахин ачаална
-  Future<void> _editPersonal() async {
-    await context.push('/profile/personal');
-    if (!mounted) return;
-    setState(() => _me = AppScope.read(context).api.me());
+    if (app.isSignedIn) _me ??= app.api.me();
   }
 
   @override
@@ -74,15 +63,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           future: _me,
           builder: (context, snap) {
             final u = snap.data;
-            final hasName = (u?.name ?? app.userName ?? '').trim().isNotEmpty;
-            final name = hasName ? (u?.name ?? app.userName)! : context.t('add_your_name');
-            final phone = (u?.phone ?? '').replaceFirst(RegExp(r'^\+?976'), '');
+            final name = u?.name ?? context.t('saraa');
             return TeadCard(
               borderColor: c.borderDefault,
-              onTap: _editPersonal,
+              onTap: () => context.push('/profile/personal'),
               child: Row(
                 children: [
-                  hasName ? TeadAvatar(initials: initialsOf(name), size: 56) : const TeadAvatar(initials: '', size: 56, icon: TeadIcons.user),
+                  TeadAvatar(initials: initialsOf(name), size: 56),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -90,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       children: [
                         Text(name, style: TeadText.headingH4.copyWith(color: c.textPrimary)),
                         const SizedBox(height: 4),
-                        Text(phone.isEmpty ? '' : '+976 $phone', style: TeadText.bodyMedium.copyWith(color: c.textTertiary)),
+                        Text('+976 ${u?.phone ?? ''}', style: TeadText.bodyMedium.copyWith(color: c.textTertiary)),
                       ],
                     ),
                   ),
@@ -100,19 +87,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           },
         ),
         group('my_records', [
-          TeadListItem(icon: TeadIcons.user, title: context.t('personal_info'), onTap: _editPersonal),
-          FutureBuilder<List<FamilyMember>>(
-            future: _family,
-            builder: (context, snap) {
-              final names = (snap.data ?? const <FamilyMember>[]).map((m) => m.name).join(', ');
-              return TeadListItem(
-                icon: TeadIcons.users,
-                title: context.t('family_members'),
-                subtitle: names.isEmpty ? null : names,
-                onTap: () => context.push('/profile/family'),
-              );
-            },
-          ),
+          TeadListItem(icon: TeadIcons.user, title: context.t('personal_info'), onTap: () => context.push('/profile/personal')),
+          TeadListItem(icon: TeadIcons.users, title: context.t('family_members'), subtitle: context.t('temuujin_mom'), onTap: () => context.push('/profile/family')),
           TeadListItem(icon: TeadIcons.calendarCheck, title: context.t('my_bookings'), subtitle: context.t('visit_history'), onTap: () => context.go('/book/mine')),
         ]),
         group('settings', [
@@ -124,3 +100,4 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
+

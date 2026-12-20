@@ -40,7 +40,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
     try {
       final u = await AppScope.read(context).api.me();
       _name.text = u.name ?? '';
-      _phone.text = u.phone.replaceFirst(RegExp(r'^\+?976'), '');
+      _phone.text = u.phone;
       _email.text = u.email ?? '';
       final reg = u.registerNo ?? '';
       if (reg.length == 10) {
@@ -74,29 +74,14 @@ class _PersonalScreenState extends State<PersonalScreen> {
       _error = null;
     });
     try {
-      final app = AppScope.read(context);
-      final saved = await app.api.updateMe({
+      await AppScope.read(context).api.updateMe({
         if (_name.text.trim().length >= 2) 'name': _name.text.trim(),
         'email': _email.text.trim(),
         if (_letters.every((l) => l.isNotEmpty) && _digits.text.length == 8) 'registerNo': '${_letters.join()}${_digits.text}',
         if (_sex != null) 'sex': _sex,
         if (_blood != null) 'bloodType': _blood,
       });
-      app.setUserName(saved.name);
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          behavior: SnackBarBehavior.floating,
-          content: Row(
-            children: [
-              const Icon(Icons.check_circle, color: Colors.white, size: 20),
-              const SizedBox(width: 10),
-              Expanded(child: Text(context.t('changes_saved'))),
-            ],
-          ),
-        ),
-      );
-      context.pop(true);
+      if (mounted) context.pop();
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? e.code);
     } finally {
@@ -113,7 +98,7 @@ class _PersonalScreenState extends State<PersonalScreen> {
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
       children: [
         TeadInput(label: context.t('full_name'), controller: _name, helper: context.t('same_as_on_your_id_card')),
-        PhoneInput(label: context.t('phone_number'), controller: _phone),
+        PhoneInput(label: context.t('phone_number'), controller: _phone, helper: context.t('we_ll_send_a_verification_code')),
         TeadInput(label: context.t('email_optional'), controller: _email, keyboardType: TextInputType.emailAddress, hint: 'name@example.com', helper: context.t('optional')),
         RegisterInput(
           label: context.t('registration_number'),

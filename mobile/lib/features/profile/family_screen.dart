@@ -30,17 +30,6 @@ class _FamilyScreenState extends State<FamilyScreen> {
     }
   }
 
-  Future<void> _edit(FamilyMember m) async {
-    final res = await context.push<Object?>('/profile/family/edit', extra: m);
-    if (!mounted) return;
-    setState(() => _data = _load());
-    if (res != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(behavior: SnackBarBehavior.floating, content: Text(context.t(res == 'deleted' ? 'member_removed' : 'changes_saved'))),
-      );
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -57,10 +46,10 @@ class _FamilyScreenState extends State<FamilyScreen> {
             final (me, family) = snap.data!;
             return Column(
               children: [
-                TeadListItem(avatar: initialsOf(me.name ?? ''), title: '${me.name ?? ''} (${context.t('me')})'.trim(), subtitle: me.phone),
+                TeadListItem(avatar: initialsOf(me.name ?? ''), title: context.t('saraa_me'), subtitle: context.t('31_female')),
                 for (final m in family) ...[
                   const SizedBox(height: 12),
-                  TeadListItem(avatar: m.initials, title: m.name, subtitle: m.relation, onTap: () => _edit(m)),
+                  TeadListItem(avatar: m.initials, title: m.name, subtitle: m.relation, onTap: () {}),
                 ],
               ],
             );
