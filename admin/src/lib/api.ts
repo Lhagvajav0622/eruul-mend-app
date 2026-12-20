@@ -49,6 +49,7 @@ export type AdminAppointment = {
 
 export type Stats = {
   date: string;
+  freeSlots?: number;
   appointments: number;
   byStatus: Partial<Record<AppointmentStatus, number>>;
   urgent: number;

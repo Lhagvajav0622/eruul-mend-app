@@ -40,6 +40,7 @@ export default function Dashboard() {
     { label: "Ирээгүй", value: stats?.byStatus.NO_SHOW ?? 0, note: share(stats?.byStatus.NO_SHOW ?? 0), tone: "error" },
     { label: "Цуцалсан", value: stats?.byStatus.CANCELLED ?? 0, note: share(stats?.byStatus.CANCELLED ?? 0), tone: "error" },
     { label: "Яаралтай", value: stats?.urgent, note: "AI үнэлгээгээр", tone: "" },
+    { label: "Сул цаг", value: stats?.freeSlots, note: "өнөөдөр үлдсэн", tone: "" },
   ];
   // Өнөөдрийн үлдсэн үзлэг, дутвал дараагийн өдрүүдийнхээр нөхнө
   const open = (r: AdminAppointment) => r.status === "CONFIRMED" || r.status === "PENDING";
@@ -57,10 +58,15 @@ export default function Dashboard() {
   const urgentRows = rows.filter((r) => r.assessment?.urgency === "EMERGENCY" && r.status !== "CANCELLED" && r.status !== "COMPLETED");
   const alerts: [string, string, string, string][] = [
     ...urgentRows.map((r) => ["alert", "var(--bg-error-subtle)", `Яаралтай: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}. AI 103 зөвлөсөн, холбогдоно уу.`] as [string, string, string, string]),
+    // Цаг нь 10 минутаас илүү өнгөрсөн ч ирсэн гэж тэмдэглэгдээгүй
+    ...rows
+      .filter((r) => r.status === "CONFIRMED" && new Date(r.startsAt).getTime() < nowMs - 10 * 60_000)
+      .slice(0, 3)
+      .map((r) => ["alert", "var(--bg-warning-subtle)", `Хоцорч байна: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}`] as [string, string, string, string]),
     ...rows
       .filter((r) => r.status === "PENDING")
       .slice(0, 3)
-      .map((r) => ["info", "var(--bg-subtle)", `Баталгаажаагүй: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}`] as [string, string, string, string]),
+      .map((r) => ["info", "var(--bg-subtle)", `Төлбөр төлөгдөөгүй: ${r.patient.name ?? r.patient.phone}`, `${hhmm(r.startsAt)} · ${r.doctor.name}`] as [string, string, string, string]),
   ];
 
   return (

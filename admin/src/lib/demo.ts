@@ -37,7 +37,7 @@ export async function demoApi(path: string, method: string, body: unknown): Prom
   if (p === "/api/auth/otp/verify") return { token: "demo", user: { role: "ADMIN" } };
   if (p === "/api/auth/logout") return { ok: true };
   if (p === "/api/admin/stats") {
-    return { date: url.searchParams.get("date"), appointments: 64, byStatus: { ARRIVED: 31, PENDING: 12, NO_SHOW: 4, CANCELLED: 3 }, urgent: 6, activeDoctors: 12 };
+    return { date: url.searchParams.get("date"), appointments: 64, byStatus: { ARRIVED: 31, PENDING: 12, NO_SHOW: 4, CANCELLED: 3 }, urgent: 6, activeDoctors: 12, freeSlots: 38 };
   }
   if (p === "/api/admin/appointments") {
     state.rows ??= appointments(url.searchParams.get("date") ?? new Date().toISOString().slice(0, 10));
