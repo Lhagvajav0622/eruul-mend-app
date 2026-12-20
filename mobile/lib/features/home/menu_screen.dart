@@ -42,7 +42,7 @@ class _MenuScreenState extends State<MenuScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(children: [Icon(icon, size: 16, color: c.iconSecondary), const SizedBox(width: 6), Text(label, style: TeadText.labelSmall.copyWith(color: c.textSecondary))]),
+                Row(children: [Icon(icon, size: 16, color: c.iconSecondary), const SizedBox(width: 6), Expanded(child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(label, maxLines: 1, style: TeadText.labelSmall.copyWith(color: c.textSecondary))))]),
                 const SizedBox(height: 4),
                 FittedBox(
                   fit: BoxFit.scaleDown,

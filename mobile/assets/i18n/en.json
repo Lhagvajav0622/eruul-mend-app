@@ -425,6 +425,8 @@
   "no_med_in_photo": "No medication name could be read. Take a closer photo of the label in good light.",
   "no_med_reminders": "No medication reminders",
   "no_med_reminders_body": "Add your medication and we will remind you here when it is time.",
+  "no_medications_hint": "Add a medication and we will remind you when to take it.",
+  "no_medications_yet": "No medications yet",
   "no_need_to_fill_in_again": "No need to fill in again",
   "no_notifications": "No notifications yet",
   "no_notifications_body": "Visit reminders, medication times and AI check-ins will show up here.",

@@ -31,6 +31,11 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
     setState(() => _data = _load());
   }
 
+  Future<void> _add() async {
+    await context.push('/health/meds/add');
+    if (mounted) setState(() => _data = _load());
+  }
+
   /// "Өдөрт 1 · 08:00" эсвэл "5 хоног · 08:00, 13:00"
   String _dosage(Medication m) {
     final times = m.times.join(', ');
@@ -131,7 +136,11 @@ class _MyMedsScreenState extends State<MyMedsScreen> {
               children: [
                 SectionHeader(title: context.tr('active_4', {'4': '${active.length}'})),
                 const SizedBox(height: 12),
+                if (meds.isEmpty) EmptyState(icon: TeadIcons.pill, title: context.t('no_medications_yet'), body: context.t('no_medications_hint')),
                 for (final m in active) ...[_card(m, doses), const SizedBox(height: 12)],
+                const SizedBox(height: 4),
+                TeadButton(label: context.t('add_medication'), icon: TeadIcons.plus, onPressed: _add),
+                const SizedBox(height: 12),
                 if (finished.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   SectionHeader(title: context.t('finished')),
