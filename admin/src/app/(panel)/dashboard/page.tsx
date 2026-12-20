@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api, type AdminAppointment, type Stats } from "@/lib/api";
-import { Icon, Page, StatusBadge, Urgency, hhmm, todayIso, useToast } from "@/components/ui";
+import { Icon, Page, StatusBadge, Urgency, hhmm, mmdd, todayIso, useToast } from "@/components/ui";
 
 /** A2 Хянах самбар - Anujin */
 export default function Dashboard() {
   const [stats, setStats] = useState<Stats>();
   const [rows, setRows] = useState<AdminAppointment[]>([]);
+  const [later, setLater] = useState<AdminAppointment[]>([]);
   const [error, setError] = useState<string>();
   const [toast, show] = useToast();
 
   const load = () => {
     api<Stats>("/api/admin/stats").then(setStats).catch((e) => setError(e.message));
     api<AdminAppointment[]>(`/api/admin/appointments?date=${todayIso()}`).then(setRows).catch((e) => setError(e.message));
+    api<AdminAppointment[]>(`/api/admin/appointments?from=${todayIso()}`).then(setLater).catch(() => setLater([]));
   };
   useEffect(load, []);
 
@@ -39,7 +41,12 @@ export default function Dashboard() {
     { label: "Цуцалсан", value: stats?.byStatus.CANCELLED ?? 0, note: share(stats?.byStatus.CANCELLED ?? 0), tone: "error" },
     { label: "Яаралтай", value: stats?.urgent, note: "AI үнэлгээгээр", tone: "" },
   ];
-  const upcoming = rows.filter((r) => r.status === "CONFIRMED" || r.status === "PENDING").slice(0, 6);
+  // Өнөөдрийн үлдсэн үзлэг, дутвал дараагийн өдрүүдийнхээр нөхнө
+  const open = (r: AdminAppointment) => r.status === "CONFIRMED" || r.status === "PENDING";
+  const today = rows.filter(open);
+  const seen = new Set(today.map((r) => r.id));
+  const upcoming = [...today, ...later.filter((r) => open(r) && !seen.has(r.id))].slice(0, 6);
+  const isToday = (iso: string) => mmdd(iso) === mmdd(new Date().toISOString());
   // Эмч бүрийн өнөөдрийн ачаалал: 09-17 цагт 20 минутын 24 цагаас хэд нь захиалагдсан
   const perDoctor = new Map<string, number>();
   for (const r of rows) if (r.status !== "CANCELLED") perDoctor.set(r.doctor.name, (perDoctor.get(r.doctor.name) ?? 0) + 1);
@@ -92,7 +99,10 @@ export default function Dashboard() {
             <tbody>
               {upcoming.map((r) => (
                 <tr key={r.id}>
-                  <td>{hhmm(r.startsAt)}</td>
+                  <td>
+                    {hhmm(r.startsAt)}
+                    {!isToday(r.startsAt) && <span className="sub">{mmdd(r.startsAt)}</span>}
+                  </td>
                   <td>
                     <strong>{r.patient.name ?? r.patient.phone}</strong>
                     <span className="sub">{r.patient.registerNo}</span>
@@ -107,14 +117,17 @@ export default function Dashboard() {
                     <StatusBadge status={r.status} />
                   </td>
                   <td>
-                    <button className="btn btn-secondary btn-sm" onClick={() => arrived(r.id)}>
-                      Ирсэн
-                    </button>
+                    {isToday(r.startsAt) && (
+                      <button className="btn btn-secondary btn-sm" onClick={() => arrived(r.id)}>
+                        Ирсэн
+                      </button>
+                    )}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          {!upcoming.length && <p className="muted" style={{ marginTop: 12 }}>Удахгүй болох үзлэг алга</p>}
         </section>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
