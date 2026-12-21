@@ -436,6 +436,8 @@
   "no_past_bookings": "No past bookings",
   "no_reply_try_again": "No reply. Tap send again.",
   "no_results_for_cardiologist": "No results for “cardiologist”",
+  "no_unpaid_booking": "No unpaid booking",
+  "no_unpaid_booking_body": "It may already be paid or expired. Check your bookings.",
   "no_upcoming_bookings": "No upcoming bookings",
   "no_visit_reminders": "No visit notifications",
   "no_visit_reminders_body": "Book a visit and we will remind you here beforehand.",

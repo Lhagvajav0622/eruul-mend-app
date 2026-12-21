@@ -32,6 +32,9 @@ class _PayScreenState extends State<PayScreen> {
   /// Товч дээр эргэлдэх дүрс зөвхөн хэрэглэгч дарсан үед (3 секунд тутмын шалгалтад биш)
   bool _busy = false;
   bool _showQr = false;
+
+  /// Хуудас дахин ачаалагдсан үед (банкны аппаас буцах г.м.) захиалгыг серверээс сэргээж байна
+  bool _restoring = false;
   String? _error;
 
   BookingDraft get _draft => BookingDraft.instance;
@@ -49,7 +52,28 @@ class _PayScreenState extends State<PayScreen> {
     super.dispose();
   }
 
+  /// Санах ойд байсан захиалгын мэдээлэл алга болсон бол төлөгдөөгүй захиалгыг серверээс олж үргэлжлүүлнэ
+  Future<bool> _restore() async {
+    setState(() => _restoring = true);
+    try {
+      final list = await AppScope.read(context).api.myAppointments();
+      final pending = list.where((a) => a.status == 'PENDING' && a.doctor != null).firstOrNull;
+      if (pending == null) return false;
+      _draft
+        ..doctor = pending.doctor
+        ..slot = Slot(pending.startsAt, pending.startsAt.add(const Duration(minutes: 20)))
+        ..created = pending;
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      if (mounted) setState(() => _restoring = false);
+    }
+  }
+
   Future<void> _start() async {
+    if ((_draft.doctor == null || _draft.slot == null) && !await _restore()) return;
+    if (!mounted) return;
     final d = _draft.doctor;
     final slot = _draft.slot;
     if (d == null || slot == null) return;
@@ -164,7 +188,14 @@ class _PayScreenState extends State<PayScreen> {
     final d = _draft.doctor;
     final slot = _draft.slot;
     if (d == null || slot == null) {
-      return TeadPage(title: context.t('payment'), children: [TeadButton(label: context.t('choose_doctor'), onPressed: () => context.go('/book'))]);
+      if (_restoring) {
+        return TeadPage(title: context.t('payment'), children: const [SizedBox(height: 80), Center(child: CircularProgressIndicator())]);
+      }
+      return TeadPage(title: context.t('payment'), children: [
+        EmptyState(icon: TeadIcons.calendar, title: context.t('no_unpaid_booking'), body: context.t('no_unpaid_booking_body')),
+        TeadButton(label: context.t('my_bookings'), type: TeadButtonType.secondary, onPressed: () => context.go('/book/mine')),
+        TeadButton(label: context.t('choose_doctor'), onPressed: () => context.go('/book')),
+      ]);
     }
 
     final body = switch (_stage) {
