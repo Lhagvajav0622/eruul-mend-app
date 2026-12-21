@@ -34,7 +34,7 @@ class _PayScreenState extends State<PayScreen> {
   bool _showQr = false;
 
   /// Хуудас дахин ачаалагдсан үед (банкны аппаас буцах г.м.) захиалгыг серверээс сэргээж байна
-  bool _restoring = false;
+  bool _restoring = BookingDraft.instance.doctor == null;
   String? _error;
 
   BookingDraft get _draft => BookingDraft.instance;
