@@ -33,7 +33,8 @@ class WelcomeScreen extends StatelessWidget {
         ),
       ],
       bottom: [
-        TeadButton(label: context.t('get_started'), onPressed: () => context.push('/onboarding/what')),
+        // Нэвтэрсний дараа танилцуулах алхмууд үргэлжилнэ
+        TeadButton(label: context.t('sign_in'), onPressed: () => context.push('/login?next=${Uri.encodeComponent('/onboarding/what')}')),
         TeadButton(
           label: context.t('check_symptoms'),
           icon: TeadIcons.assistant,
