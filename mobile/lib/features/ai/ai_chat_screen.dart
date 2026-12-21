@@ -65,7 +65,16 @@ class _AiChatScreenState extends State<AiChatScreen> {
     ];
     try {
       final app = AppScope.read(context);
-      final res = await app.api.chatTriage(_s.id!, history, guestToken: _s.guestToken);
+      // Хариу ирээгүй (сүлжээ тасалдсан, сервер удсан) бол нэг удаа чимээгүй дахин илгээнэ
+      Map<String, dynamic> res;
+      try {
+        res = await app.api.chatTriage(_s.id!, history, guestToken: _s.guestToken);
+      } on ApiException {
+        rethrow;
+      } catch (_) {
+        await Future<void>.delayed(const Duration(milliseconds: 1200));
+        res = await app.api.chatTriage(_s.id!, history, guestToken: _s.guestToken);
+      }
       if (!mounted) return;
       _s.answers.putIfAbsent('symptom', () => history.first['content']!);
       final reply = res['reply'] as String?;
@@ -90,7 +99,14 @@ class _AiChatScreenState extends State<AiChatScreen> {
     } on ApiException catch (e) {
       setState(() => _error = e.message ?? e.code);
     } catch (_) {
-      if (mounted) setState(() => _error = context.t('check_your_connection_and_try_again'));
+      // Илгээгдээгүй бичвэрийг талбарт буцааж тавина: дахин бичих шаардлагагүй, давхардахгүй
+      if (mounted) {
+        setState(() {
+          if (_messages.isNotEmpty && _messages.last.$2 && _messages.last.$1 == text) _messages.removeLast();
+          _input.text = text;
+          _error = context.t('no_reply_try_again');
+        });
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }
